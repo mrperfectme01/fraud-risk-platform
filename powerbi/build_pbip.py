@@ -9,6 +9,7 @@ and Report (4 pages). Open the .pbip in Power BI Desktop, click Refresh, then Fi
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from pathlib import Path
 
@@ -32,9 +33,9 @@ MEASURES = {
         ("Legit Transactions", "CALCULATE ( [Total Transactions], fact_fraud_decisions[is_fraud] = 0 )", INT),
         ("Total Value", "SUM ( fact_fraud_decisions[amount] )", MONEY),
         ("Fraud Value", "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1 )", MONEY),
-        ("Fraud Loss", 'CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "allow" )', MONEY),
-        ("Fraud Value Blocked", 'CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "block" )', MONEY),
-        ("Fraud Value Challenged", 'CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "step_up" )', MONEY),
+        ("Fraud Loss", 'CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "allow" ) + 0', MONEY),
+        ("Fraud Value Blocked", 'CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "block" ) + 0', MONEY),
+        ("Fraud Value Challenged", 'CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "step_up" ) + 0', MONEY),
         ("Fraud Loss Rate (bps)", "DIVIDE ( [Fraud Loss], [Total Value] ) * 10000", "0.000"),
         ("Fraud Interception Rate", 'DIVIDE ( CALCULATE ( [Fraud Transactions], fact_fraud_decisions[decision] <> "allow" ), [Fraud Transactions] )', PCT),
         ("False Decline Rate", 'DIVIDE ( CALCULATE ( [Legit Transactions], fact_fraud_decisions[decision] = "block" ), [Legit Transactions] )', PCT),
@@ -57,10 +58,16 @@ COLUMN_FORMATS = {"precision": PCT, "fraud_recall": PCT, "legit_hit_rate": "0.00
                   "cum_conversions_captured_pct": PCT, "cum_customers_pct": PCT, "false_decline_rate": PCT,
                   "propensity": "0.000", "lift": '0.00"x"', "amount": MONEY, "fraud_amount_hit": MONEY}
 
+BASE_THEME = "CY26SU11"   # Power BI's built-in base theme, vendored in theme/base/
 BLUE, ORANGE = "#257de0", "#f47230"
 THEME = {"name": "Fraud Risk 360",
          "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
          "background": "#ffffff", "foreground": "#191919", "tableAccent": "#257de0"}
+
+
+def stable_id(*parts: str) -> str:
+    """Deterministic GUID so regenerating the project gives clean diffs."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "frp-pbip/" + "/".join(parts)))
 
 
 # ----------------------------------------------------------------------------- semantic model
@@ -89,15 +96,15 @@ def table_def(name: str) -> dict:
          f'    Typed = Table.TransformColumnTypes(Promoted, {{{transforms}}}, "en-US")\nin\n    Typed')
     cols = []
     for c, dt, _ in types:
-        col = {"name": c, "dataType": dt, "sourceColumn": c, "lineageTag": str(uuid.uuid4()),
+        col = {"name": c, "dataType": dt, "sourceColumn": c, "lineageTag": stable_id(name, c),
                "summarizeBy": "none" if (dt == "string" or c in NO_SUMMARIZE) else "sum"}
         if c in COLUMN_FORMATS:
             col["formatString"] = COLUMN_FORMATS[c]
         cols.append(col)
-    t = {"name": name, "lineageTag": str(uuid.uuid4()), "columns": cols,
+    t = {"name": name, "lineageTag": stable_id(name), "columns": cols,
          "partitions": [{"name": name, "mode": "import", "source": {"type": "m", "expression": m}}]}
     if name in MEASURES:
-        t["measures"] = [{"name": n, "expression": e, "formatString": f, "lineageTag": str(uuid.uuid4())}
+        t["measures"] = [{"name": n, "expression": e, "formatString": f, "lineageTag": stable_id(name, "measure", n)}
                          for n, e, f in MEASURES[name]]
     return t
 
@@ -110,7 +117,7 @@ def model_bim() -> dict:
         "sourceQueryCulture": "en-US",
         "dataAccessOptions": {"legacyRedirects": True, "returnErrorValuesAsNull": True},
         "tables": [table_def(t) for t in TABLES],
-        "expressions": [{"name": "DataFolder", "kind": "m", "lineageTag": str(uuid.uuid4()),
+        "expressions": [{"name": "DataFolder", "kind": "m", "lineageTag": stable_id("DataFolder"),
                          "expression": f'"{folder}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]'}],
         "annotations": [{"name": "PBI_QueryOrder", "value": json.dumps(["DataFolder"] + TABLES)}],
     }}
@@ -128,11 +135,11 @@ def F(table: str, prop: str, kind: str = "col") -> tuple:
 
 class Page:
     def __init__(self, display_name: str, ordinal: int):
-        self.name = "ReportSection" + uuid.uuid4().hex[:20]
+        self.name = "ReportSection" + stable_id("page", display_name).replace("-", "")[:20]
         self.display_name, self.ordinal, self.visuals = display_name, ordinal, []
 
     def _add(self, x, y, w, h, single: dict) -> None:
-        cfg = {"name": uuid.uuid4().hex[:20],
+        cfg = {"name": stable_id("visual", self.display_name, str(len(self.visuals))).replace("-", "")[:20],
                "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": len(self.visuals) * 1000,
                                                   "width": w, "height": h, "tabOrder": len(self.visuals) * 1000}}],
                "singleVisual": single}
@@ -191,7 +198,8 @@ class Page:
 
     def slicer(self, x, y, w, h, field, title):
         self.visual("slicer", x, y, w, h, {"Values": [field]}, title=title,
-                    extra_objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}]})
+                    extra_objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}],
+                                   "header": [{"properties": {"show": lit("false")}}]})
 
     def section(self) -> dict:
         return {"name": self.name, "displayName": self.display_name, "displayOption": 1, "ordinal": self.ordinal,
@@ -210,8 +218,8 @@ def report() -> dict:
     pages = []
 
     p = Page("Fraud Risk Overview", 0)
-    p.text(24, 12, 900, 44, "Fraud Risk Overview")
-    p.text(24, 54, 900, 30, "Out-of-time test period of PaySim, scored by the model + RBI-mapped rule engine",
+    p.text(24, 4, 900, 58, "Fraud Risk Overview")
+    p.text(24, 54, 1000, 38, "Out-of-time test period of PaySim, scored by the model + RBI-mapped rule engine",
            size="11pt", bold=False, color="#666666")
     p.slicer(1056, 12, 200, 72, F(FD, "type"), "Transaction type")
     cards_row(p, [F(FD, "Fraud Loss", "measure"), F(FD, "Fraud Value Blocked", "measure"),
@@ -226,10 +234,11 @@ def report() -> dict:
     pages.append(p)
 
     p = Page("Fraud Patterns (SQL)", 1)
-    p.text(24, 12, 1000, 44, "Fraud Patterns: SQL profiling of 6.36M transactions")
+    p.text(24, 4, 1000, 58, "Fraud Patterns: SQL profiling of 6.36M transactions")
     p.visual("clusteredBarChart", 24, 72, 608, 310,
              {"Category": [F("profile_fraud_by_type", "type")], "Y": [F("profile_fraud_by_type", "fraud_count", "sum")]},
-             title="Fraud count by transaction type", color=BLUE, labels=True)
+             title="Fraud count by transaction type", color=BLUE, labels=True,
+             order_by=(F("profile_fraud_by_type", "fraud_count", "sum"), 2))
     p.visual("clusteredColumnChart", 648, 72, 608, 310,
              {"Category": [F("profile_fraud_by_amount_band", "amount_band")],
               "Y": [F("profile_fraud_by_amount_band", "fraud_rate_pct", "sum")]},
@@ -245,8 +254,8 @@ def report() -> dict:
     pages.append(p)
 
     p = Page("Controls & Compliance", 2)
-    p.text(24, 12, 1000, 44, "Controls & Compliance")
-    p.text(24, 54, 1100, 30, "Each control is mapped to the RBI Master Direction on Digital Payment Security Controls (2021); "
+    p.text(24, 4, 1000, 58, "Controls & Compliance")
+    p.text(24, 54, 1200, 38, "Each control is mapped to the RBI Master Direction on Digital Payment Security Controls (2021); "
            "every decision is written to a hash-chained audit trail", size="11pt", bold=False, color="#666666")
     p.visual("tableEx", 24, 92, 1232, 330,
              {"Values": [F("control_effectiveness", c) for c in
@@ -256,15 +265,17 @@ def report() -> dict:
              order_by=(F("control_effectiveness", "control_id"), 1))
     p.visual("clusteredBarChart", 24, 438, 608, 262,
              {"Category": [F("control_effectiveness", "control")], "Y": [F("control_effectiveness", "fraud_recall", "sum")]},
-             title="Share of fraud each control catches", color=BLUE, labels=True)
+             title="Share of fraud each control catches", color=BLUE, labels=True,
+             order_by=(F("control_effectiveness", "fraud_recall", "sum"), 2))
     p.visual("clusteredBarChart", 648, 438, 608, 262,
              {"Category": [F("control_effectiveness", "control")], "Y": [F("control_effectiveness", "legit_hit_rate", "sum")]},
-             title="Customer friction: share of legit traffic each control hits", color=BLUE, labels=True)
+             title="Customer friction: share of legit traffic each control hits", color=BLUE, labels=True,
+             order_by=(F("control_effectiveness", "legit_hit_rate", "sum"), 2))
     pages.append(p)
 
     p = Page("Customer 360 & Cross-sell", 3)
-    p.text(24, 12, 900, 44, "Customer 360: Cross-sell Leads")
-    p.text(24, 54, 900, 30, "Term-deposit propensity on UCI Bank Marketing (45,211 customers), out-of-fold scores",
+    p.text(24, 4, 900, 58, "Customer 360: Cross-sell Leads")
+    p.text(24, 54, 1000, 38, "Term-deposit propensity on UCI Bank Marketing (45,211 customers), out-of-fold scores",
            size="11pt", bold=False, color="#666666")
     p.slicer(1056, 12, 200, 72, F(LD, "priority"), "Lead priority")
     cards_row(p, [F(LD, "Leads", "measure"), F(LD, "Base Conversion Rate", "measure"), F(LD, "Hot Leads", "measure"),
@@ -276,14 +287,18 @@ def report() -> dict:
              {"Category": [F("campaign_lift", "decile")], "Y": [F("campaign_lift", "cum_conversions_captured_pct", "sum")]},
              title="Cumulative conversions captured (gains)", color=BLUE, labels=True)
     p.visual("tableEx", 856, 220, 400, 480,
-             {"Values": [F(LD, c) for c in ["rank", "customer_ref", "age_band", "job", "propensity", "priority",
-                                            "suggested_channel"]]},
+             {"Values": [F(LD, c) for c in ["rank", "customer_ref", "age_band", "propensity", "priority"]]},
              title="Ranked leads for relationship managers", order_by=(F(LD, "rank"), 1))
     pages.append(p)
 
-    cfg = {"version": "5.43", "activeSectionIndex": 0, "defaultDrillFilterOtherVisuals": True,
+    cfg = {"version": "5.43", "activeSectionIndex": int(os.environ.get("PBI_ACTIVE_PAGE", 0)), "defaultDrillFilterOtherVisuals": True,
+           "themeCollection": {"baseTheme": {"name": BASE_THEME, "version": "5.43", "type": 2}},
            "settings": {"useNewFilterPaneExperience": True, "allowChangeFilterTypes": True}}
-    return {"config": json.dumps(cfg), "layoutOptimization": 0, "sections": [pg.section() for pg in pages]}
+    return {"config": json.dumps(cfg), "layoutOptimization": 0,
+            "resourcePackages": [{"resourcePackage": {
+                "name": "SharedResources", "type": 2, "disabled": False,
+                "items": [{"name": BASE_THEME, "path": f"BaseThemes/{BASE_THEME}.json", "type": 202}]}}],
+            "sections": [pg.section() for pg in pages]}
 
 
 def write(path: Path, obj) -> None:
@@ -302,6 +317,9 @@ def main() -> None:
     write(rp / "definition.pbir", {"version": "1.0", "datasetReference": {
         "byPath": {"path": f"../{NAME}.SemanticModel"}, "byConnection": None}})
     write(rp / "report.json", report())
+    theme_dst = rp / "StaticResources" / "SharedResources" / "BaseThemes" / f"{BASE_THEME}.json"
+    theme_dst.parent.mkdir(parents=True, exist_ok=True)
+    theme_dst.write_bytes((HERE / "theme" / "base" / f"{BASE_THEME}.json").read_bytes())
     write(HERE / "theme" / "fraud_risk_theme.json", THEME)
     print(f"Wrote {HERE / (NAME + '.pbip')}  (data folder: {DATA})")
 

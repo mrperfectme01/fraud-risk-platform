@@ -1,9 +1,25 @@
 {
-  "config": "{\"version\": \"5.43\", \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true}}",
+  "config": "{\"version\": \"5.43\", \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"themeCollection\": {\"baseTheme\": {\"name\": \"CY26SU11\", \"version\": \"5.43\", \"type\": 2}}, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true}}",
   "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "SharedResources",
+        "type": 2,
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY26SU11",
+            "path": "BaseThemes/CY26SU11.json",
+            "type": 202
+          }
+        ]
+      }
+    }
+  ],
   "sections": [
     {
-      "name": "ReportSectiond248df3edaec4b3587d7",
+      "name": "ReportSection6a96894fd46655bc85c1",
       "displayName": "Fraud Risk Overview",
       "displayOption": 1,
       "ordinal": 0,
@@ -14,20 +30,20 @@
       "visualContainers": [
         {
           "x": 24,
-          "y": 12,
+          "y": 4,
           "z": 0,
           "width": 900,
-          "height": 44,
-          "config": "{\"name\": \"f23cd75117654de5b7c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 12, \"z\": 0, \"width\": 900, \"height\": 44, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Fraud Risk Overview\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 58,
+          "config": "{\"name\": \"00cbb6806af4577daa5c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 4, \"z\": 0, \"width\": 900, \"height\": 58, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Fraud Risk Overview\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
           "x": 24,
           "y": 54,
           "z": 1000,
-          "width": 900,
-          "height": 30,
-          "config": "{\"name\": \"2461480776364a148fc1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 54, \"z\": 1000, \"width\": 900, \"height\": 30, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Out-of-time test period of PaySim, scored by the model + RBI-mapped rule engine\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#666666\"}}]}]}}]}}}",
+          "width": 1000,
+          "height": 38,
+          "config": "{\"name\": \"8bf527a46fce5b6da3e1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 54, \"z\": 1000, \"width\": 1000, \"height\": 38, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Out-of-time test period of PaySim, scored by the model + RBI-mapped rule engine\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#666666\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
@@ -36,7 +52,7 @@
           "z": 2000,
           "width": 200,
           "height": 72,
-          "config": "{\"name\": \"cd5e070fb5324a0aacd4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1056, \"y\": 12, \"z\": 2000, \"width\": 200, \"height\": 72, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.type\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"type\"}, \"Name\": \"fact_fraud_decisions.type\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Transaction type'\"}}}}}]}}}",
+          "config": "{\"name\": \"3a4091237aaf5c0d8a2f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1056, \"y\": 12, \"z\": 2000, \"width\": 200, \"height\": 72, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.type\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"type\"}, \"Name\": \"fact_fraud_decisions.type\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Transaction type'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -45,7 +61,7 @@
           "z": 3000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"e0d92f1790224e2c98cd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 96, \"z\": 3000, \"width\": 233, \"height\": 104, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Loss\"}, \"Name\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"3ef2f80f291d5e888066\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 96, \"z\": 3000, \"width\": 233, \"height\": 104, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Loss\"}, \"Name\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -54,7 +70,7 @@
           "z": 4000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"3737399fb51b471b9cea\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 273, \"y\": 96, \"z\": 4000, \"width\": 233, \"height\": 104, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Value Blocked\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Value Blocked\"}, \"Name\": \"fact_fraud_decisions.Fraud Value Blocked\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"d9e6cef7c0065192a7fc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 273, \"y\": 96, \"z\": 4000, \"width\": 233, \"height\": 104, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Value Blocked\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Value Blocked\"}, \"Name\": \"fact_fraud_decisions.Fraud Value Blocked\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -63,7 +79,7 @@
           "z": 5000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"3c1b4958aa0a464ea859\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 522, \"y\": 96, \"z\": 5000, \"width\": 233, \"height\": 104, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Interception Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Interception Rate\"}, \"Name\": \"fact_fraud_decisions.Fraud Interception Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"9bea81c76db452d6ad53\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 522, \"y\": 96, \"z\": 5000, \"width\": 233, \"height\": 104, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Interception Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Interception Rate\"}, \"Name\": \"fact_fraud_decisions.Fraud Interception Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -72,7 +88,7 @@
           "z": 6000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"141276159a2143749a1f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 771, \"y\": 96, \"z\": 6000, \"width\": 233, \"height\": 104, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.False Decline Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"False Decline Rate\"}, \"Name\": \"fact_fraud_decisions.False Decline Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"9ccba3ed82635592bf81\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 771, \"y\": 96, \"z\": 6000, \"width\": 233, \"height\": 104, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.False Decline Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"False Decline Rate\"}, \"Name\": \"fact_fraud_decisions.False Decline Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -81,7 +97,7 @@
           "z": 7000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"43e7080f8ff64621a74a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 96, \"z\": 7000, \"width\": 233, \"height\": 104, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Step-up Friction Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Step-up Friction Rate\"}, \"Name\": \"fact_fraud_decisions.Step-up Friction Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"c9a193a463745a7ba435\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 96, \"z\": 7000, \"width\": 233, \"height\": 104, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.Step-up Friction Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Step-up Friction Rate\"}, \"Name\": \"fact_fraud_decisions.Step-up Friction Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -90,7 +106,7 @@
           "z": 8000,
           "width": 800,
           "height": 480,
-          "config": "{\"name\": \"569980d010724ff180a7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 220, \"z\": 8000, \"width\": 800, \"height\": 480, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_fraud_decisions.day\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Value Blocked\"}, {\"queryRef\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"day\"}, \"Name\": \"fact_fraud_decisions.day\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Value Blocked\"}, \"Name\": \"fact_fraud_decisions.Fraud Value Blocked\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Loss\"}, \"Name\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud value by simulated day: blocked vs lost'\"}}}}}]}}}",
+          "config": "{\"name\": \"3a066ad4138c5352a8e5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 220, \"z\": 8000, \"width\": 800, \"height\": 480, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_fraud_decisions.day\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_fraud_decisions.Fraud Value Blocked\"}, {\"queryRef\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"day\"}, \"Name\": \"fact_fraud_decisions.day\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Value Blocked\"}, \"Name\": \"fact_fraud_decisions.Fraud Value Blocked\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fraud Loss\"}, \"Name\": \"fact_fraud_decisions.Fraud Loss\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud value by simulated day: blocked vs lost'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -99,13 +115,13 @@
           "z": 9000,
           "width": 416,
           "height": 480,
-          "config": "{\"name\": \"707d30152a404152a718\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 840, \"y\": 220, \"z\": 9000, \"width\": 416, \"height\": 480, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.outcome\"}, {\"queryRef\": \"fact_fraud_decisions.Total Transactions\"}, {\"queryRef\": \"fact_fraud_decisions.Total Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"outcome\"}, \"Name\": \"fact_fraud_decisions.outcome\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Transactions\"}, \"Name\": \"fact_fraud_decisions.Total Transactions\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Value\"}, \"Name\": \"fact_fraud_decisions.Total Value\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Decision outcomes'\"}}}}}]}}}",
+          "config": "{\"name\": \"ed73b6d41e015807a97d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 840, \"y\": 220, \"z\": 9000, \"width\": 416, \"height\": 480, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_fraud_decisions.outcome\"}, {\"queryRef\": \"fact_fraud_decisions.Total Transactions\"}, {\"queryRef\": \"fact_fraud_decisions.Total Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_fraud_decisions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"outcome\"}, \"Name\": \"fact_fraud_decisions.outcome\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Transactions\"}, \"Name\": \"fact_fraud_decisions.Total Transactions\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Value\"}, \"Name\": \"fact_fraud_decisions.Total Value\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Decision outcomes'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]
     },
     {
-      "name": "ReportSection089e7ee0eb09489ca4a3",
+      "name": "ReportSection2aafeafb85065166a056",
       "displayName": "Fraud Patterns (SQL)",
       "displayOption": 1,
       "ordinal": 1,
@@ -116,11 +132,11 @@
       "visualContainers": [
         {
           "x": 24,
-          "y": 12,
+          "y": 4,
           "z": 0,
           "width": 1000,
-          "height": 44,
-          "config": "{\"name\": \"4d8d445380d448699c4a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 12, \"z\": 0, \"width\": 1000, \"height\": 44, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Fraud Patterns: SQL profiling of 6.36M transactions\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 58,
+          "config": "{\"name\": \"f67f5290e8a85d98976b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 4, \"z\": 0, \"width\": 1000, \"height\": 58, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Fraud Patterns: SQL profiling of 6.36M transactions\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
@@ -129,7 +145,7 @@
           "z": 1000,
           "width": 608,
           "height": 310,
-          "config": "{\"name\": \"1c7d2993530b43a5beb7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 72, \"z\": 1000, \"width\": 608, \"height\": 310, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"profile_fraud_by_type.type\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(profile_fraud_by_type.fraud_count)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_fraud_by_type\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"type\"}, \"Name\": \"profile_fraud_by_type.type\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_count\"}}, \"Function\": 0}, \"Name\": \"Sum(profile_fraud_by_type.fraud_count)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud count by transaction type'\"}}}}}]}}}",
+          "config": "{\"name\": \"c5f889740c595ca9a54f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 72, \"z\": 1000, \"width\": 608, \"height\": 310, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"profile_fraud_by_type.type\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(profile_fraud_by_type.fraud_count)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_fraud_by_type\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"type\"}, \"Name\": \"profile_fraud_by_type.type\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_count\"}}, \"Function\": 0}, \"Name\": \"Sum(profile_fraud_by_type.fraud_count)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_count\"}}, \"Function\": 0}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud count by transaction type'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -138,7 +154,7 @@
           "z": 2000,
           "width": 608,
           "height": 310,
-          "config": "{\"name\": \"b37f20d76103418fb5aa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 72, \"z\": 2000, \"width\": 608, \"height\": 310, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"profile_fraud_by_amount_band.amount_band\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(profile_fraud_by_amount_band.fraud_rate_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_fraud_by_amount_band\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"amount_band\"}, \"Name\": \"profile_fraud_by_amount_band.amount_band\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_rate_pct\"}}, \"Function\": 0}, \"Name\": \"Sum(profile_fraud_by_amount_band.fraud_rate_pct)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud rate % by amount band (TRANSFER + CASH_OUT)'\"}}}}}]}}}",
+          "config": "{\"name\": \"c55acf59b5515d4db88b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 72, \"z\": 2000, \"width\": 608, \"height\": 310, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"profile_fraud_by_amount_band.amount_band\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(profile_fraud_by_amount_band.fraud_rate_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_fraud_by_amount_band\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"amount_band\"}, \"Name\": \"profile_fraud_by_amount_band.amount_band\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_rate_pct\"}}, \"Function\": 0}, \"Name\": \"Sum(profile_fraud_by_amount_band.fraud_rate_pct)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud rate % by amount band (TRANSFER + CASH_OUT)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -147,7 +163,7 @@
           "z": 3000,
           "width": 608,
           "height": 302,
-          "config": "{\"name\": \"a987bbdbb99348da9335\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 398, \"z\": 3000, \"width\": 608, \"height\": 302, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"profile_fraud_by_hour_of_day.hour_of_day\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(profile_fraud_by_hour_of_day.fraud_rate_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_fraud_by_hour_of_day\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hour_of_day\"}, \"Name\": \"profile_fraud_by_hour_of_day.hour_of_day\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_rate_pct\"}}, \"Function\": 0}, \"Name\": \"Sum(profile_fraud_by_hour_of_day.fraud_rate_pct)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud rate % by hour of day'\"}}}}}]}}}",
+          "config": "{\"name\": \"12728a266a705bdbbedb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 398, \"z\": 3000, \"width\": 608, \"height\": 302, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"profile_fraud_by_hour_of_day.hour_of_day\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(profile_fraud_by_hour_of_day.fraud_rate_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_fraud_by_hour_of_day\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hour_of_day\"}, \"Name\": \"profile_fraud_by_hour_of_day.hour_of_day\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_rate_pct\"}}, \"Function\": 0}, \"Name\": \"Sum(profile_fraud_by_hour_of_day.fraud_rate_pct)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fraud rate % by hour of day'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -156,13 +172,13 @@
           "z": 4000,
           "width": 608,
           "height": 302,
-          "config": "{\"name\": \"cd08fa34be444d7896fe\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 398, \"z\": 4000, \"width\": 608, \"height\": 302, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"profile_balance_anomalies.anomaly\"}, {\"queryRef\": \"profile_balance_anomalies.txns_flagged\"}, {\"queryRef\": \"profile_balance_anomalies.frauds_flagged\"}, {\"queryRef\": \"profile_balance_anomalies.fraud_rate_when_flagged_pct\"}, {\"queryRef\": \"profile_balance_anomalies.share_of_all_fraud_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_balance_anomalies\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"anomaly\"}, \"Name\": \"profile_balance_anomalies.anomaly\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"txns_flagged\"}, \"Name\": \"profile_balance_anomalies.txns_flagged\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"frauds_flagged\"}, \"Name\": \"profile_balance_anomalies.frauds_flagged\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_rate_when_flagged_pct\"}, \"Name\": \"profile_balance_anomalies.fraud_rate_when_flagged_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"share_of_all_fraud_pct\"}, \"Name\": \"profile_balance_anomalies.share_of_all_fraud_pct\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Balance anomalies (TRANSFER + CASH_OUT)'\"}}}}}]}}}",
+          "config": "{\"name\": \"0f6d37bebee151698177\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 398, \"z\": 4000, \"width\": 608, \"height\": 302, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"profile_balance_anomalies.anomaly\"}, {\"queryRef\": \"profile_balance_anomalies.txns_flagged\"}, {\"queryRef\": \"profile_balance_anomalies.frauds_flagged\"}, {\"queryRef\": \"profile_balance_anomalies.fraud_rate_when_flagged_pct\"}, {\"queryRef\": \"profile_balance_anomalies.share_of_all_fraud_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"profile_balance_anomalies\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"anomaly\"}, \"Name\": \"profile_balance_anomalies.anomaly\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"txns_flagged\"}, \"Name\": \"profile_balance_anomalies.txns_flagged\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"frauds_flagged\"}, \"Name\": \"profile_balance_anomalies.frauds_flagged\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_rate_when_flagged_pct\"}, \"Name\": \"profile_balance_anomalies.fraud_rate_when_flagged_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"share_of_all_fraud_pct\"}, \"Name\": \"profile_balance_anomalies.share_of_all_fraud_pct\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Balance anomalies (TRANSFER + CASH_OUT)'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]
     },
     {
-      "name": "ReportSection19d23ce4a57f40e2bfd6",
+      "name": "ReportSection0a42334292b253ce8288",
       "displayName": "Controls & Compliance",
       "displayOption": 1,
       "ordinal": 2,
@@ -173,20 +189,20 @@
       "visualContainers": [
         {
           "x": 24,
-          "y": 12,
+          "y": 4,
           "z": 0,
           "width": 1000,
-          "height": 44,
-          "config": "{\"name\": \"30c4fc55d17d463ca9b4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 12, \"z\": 0, \"width\": 1000, \"height\": 44, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Controls & Compliance\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 58,
+          "config": "{\"name\": \"1c3df154ed9152e6a341\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 4, \"z\": 0, \"width\": 1000, \"height\": 58, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Controls & Compliance\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
           "x": 24,
           "y": 54,
           "z": 1000,
-          "width": 1100,
-          "height": 30,
-          "config": "{\"name\": \"3c87aa5b67b64025bdac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 54, \"z\": 1000, \"width\": 1100, \"height\": 30, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Each control is mapped to the RBI Master Direction on Digital Payment Security Controls (2021); every decision is written to a hash-chained audit trail\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#666666\"}}]}]}}]}}}",
+          "width": 1200,
+          "height": 38,
+          "config": "{\"name\": \"02200cb489005519ab45\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 54, \"z\": 1000, \"width\": 1200, \"height\": 38, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Each control is mapped to the RBI Master Direction on Digital Payment Security Controls (2021); every decision is written to a hash-chained audit trail\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#666666\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
@@ -195,7 +211,7 @@
           "z": 2000,
           "width": 1232,
           "height": 330,
-          "config": "{\"name\": \"223c101d037548fe929f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 92, \"z\": 2000, \"width\": 1232, \"height\": 330, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"control_effectiveness.control_id\"}, {\"queryRef\": \"control_effectiveness.control\"}, {\"queryRef\": \"control_effectiveness.action\"}, {\"queryRef\": \"control_effectiveness.rbi_area\"}, {\"queryRef\": \"control_effectiveness.hits\"}, {\"queryRef\": \"control_effectiveness.fraud_hits\"}, {\"queryRef\": \"control_effectiveness.legit_hits\"}, {\"queryRef\": \"control_effectiveness.precision\"}, {\"queryRef\": \"control_effectiveness.fraud_recall\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"control_effectiveness\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control_id\"}, \"Name\": \"control_effectiveness.control_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control\"}, \"Name\": \"control_effectiveness.control\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"action\"}, \"Name\": \"control_effectiveness.action\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rbi_area\"}, \"Name\": \"control_effectiveness.rbi_area\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hits\"}, \"Name\": \"control_effectiveness.hits\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_hits\"}, \"Name\": \"control_effectiveness.fraud_hits\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"legit_hits\"}, \"Name\": \"control_effectiveness.legit_hits\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"precision\"}, \"Name\": \"control_effectiveness.precision\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_recall\"}, \"Name\": \"control_effectiveness.fraud_recall\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control_id\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Control effectiveness on the test period'\"}}}}}]}}}",
+          "config": "{\"name\": \"cdc2f99d9d4152ecaf03\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 92, \"z\": 2000, \"width\": 1232, \"height\": 330, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"control_effectiveness.control_id\"}, {\"queryRef\": \"control_effectiveness.control\"}, {\"queryRef\": \"control_effectiveness.action\"}, {\"queryRef\": \"control_effectiveness.rbi_area\"}, {\"queryRef\": \"control_effectiveness.hits\"}, {\"queryRef\": \"control_effectiveness.fraud_hits\"}, {\"queryRef\": \"control_effectiveness.legit_hits\"}, {\"queryRef\": \"control_effectiveness.precision\"}, {\"queryRef\": \"control_effectiveness.fraud_recall\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"control_effectiveness\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control_id\"}, \"Name\": \"control_effectiveness.control_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control\"}, \"Name\": \"control_effectiveness.control\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"action\"}, \"Name\": \"control_effectiveness.action\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rbi_area\"}, \"Name\": \"control_effectiveness.rbi_area\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hits\"}, \"Name\": \"control_effectiveness.hits\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_hits\"}, \"Name\": \"control_effectiveness.fraud_hits\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"legit_hits\"}, \"Name\": \"control_effectiveness.legit_hits\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"precision\"}, \"Name\": \"control_effectiveness.precision\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_recall\"}, \"Name\": \"control_effectiveness.fraud_recall\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control_id\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Control effectiveness on the test period'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -204,7 +220,7 @@
           "z": 3000,
           "width": 608,
           "height": 262,
-          "config": "{\"name\": \"543a184d592a45cd8e07\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 438, \"z\": 3000, \"width\": 608, \"height\": 262, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"control_effectiveness.control\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(control_effectiveness.fraud_recall)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"control_effectiveness\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control\"}, \"Name\": \"control_effectiveness.control\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_recall\"}}, \"Function\": 0}, \"Name\": \"Sum(control_effectiveness.fraud_recall)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Share of fraud each control catches'\"}}}}}]}}}",
+          "config": "{\"name\": \"232d467cc5025bd982ed\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 438, \"z\": 3000, \"width\": 608, \"height\": 262, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"control_effectiveness.control\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(control_effectiveness.fraud_recall)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"control_effectiveness\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control\"}, \"Name\": \"control_effectiveness.control\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_recall\"}}, \"Function\": 0}, \"Name\": \"Sum(control_effectiveness.fraud_recall)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"fraud_recall\"}}, \"Function\": 0}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Share of fraud each control catches'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -213,13 +229,13 @@
           "z": 4000,
           "width": 608,
           "height": 262,
-          "config": "{\"name\": \"3dcaa81ee48242309706\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 438, \"z\": 4000, \"width\": 608, \"height\": 262, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"control_effectiveness.control\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(control_effectiveness.legit_hit_rate)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"control_effectiveness\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control\"}, \"Name\": \"control_effectiveness.control\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"legit_hit_rate\"}}, \"Function\": 0}, \"Name\": \"Sum(control_effectiveness.legit_hit_rate)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer friction: share of legit traffic each control hits'\"}}}}}]}}}",
+          "config": "{\"name\": \"947a6827dcb355bb91c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 438, \"z\": 4000, \"width\": 608, \"height\": 262, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"control_effectiveness.control\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(control_effectiveness.legit_hit_rate)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"control_effectiveness\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"control\"}, \"Name\": \"control_effectiveness.control\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"legit_hit_rate\"}}, \"Function\": 0}, \"Name\": \"Sum(control_effectiveness.legit_hit_rate)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"legit_hit_rate\"}}, \"Function\": 0}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer friction: share of legit traffic each control hits'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]
     },
     {
-      "name": "ReportSection1d0fff8bef6b4417a1bb",
+      "name": "ReportSection85eea615b3e451dbb94f",
       "displayName": "Customer 360 & Cross-sell",
       "displayOption": 1,
       "ordinal": 3,
@@ -230,20 +246,20 @@
       "visualContainers": [
         {
           "x": 24,
-          "y": 12,
+          "y": 4,
           "z": 0,
           "width": 900,
-          "height": 44,
-          "config": "{\"name\": \"6e93633eb7f64e789bad\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 12, \"z\": 0, \"width\": 900, \"height\": 44, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Customer 360: Cross-sell Leads\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "height": 58,
+          "config": "{\"name\": \"6b198cb92310501484f6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 4, \"z\": 0, \"width\": 900, \"height\": 58, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Customer 360: Cross-sell Leads\", \"textStyle\": {\"fontSize\": \"20pt\", \"color\": \"#191919\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
           "x": 24,
           "y": 54,
           "z": 1000,
-          "width": 900,
-          "height": 30,
-          "config": "{\"name\": \"5091fb584ced48079fac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 54, \"z\": 1000, \"width\": 900, \"height\": 30, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Term-deposit propensity on UCI Bank Marketing (45,211 customers), out-of-fold scores\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#666666\"}}]}]}}]}}}",
+          "width": 1000,
+          "height": 38,
+          "config": "{\"name\": \"6825d142f517522f9b70\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 54, \"z\": 1000, \"width\": 1000, \"height\": 38, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Term-deposit propensity on UCI Bank Marketing (45,211 customers), out-of-fold scores\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#666666\"}}]}]}}]}}}",
           "filters": "[]"
         },
         {
@@ -252,7 +268,7 @@
           "z": 2000,
           "width": 200,
           "height": 72,
-          "config": "{\"name\": \"e42331ec0de544ebbb70\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1056, \"y\": 12, \"z\": 2000, \"width\": 200, \"height\": 72, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.priority\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"priority\"}, \"Name\": \"fact_leads.priority\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lead priority'\"}}}}}]}}}",
+          "config": "{\"name\": \"bf91c0a54aaf5cacabcc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1056, \"y\": 12, \"z\": 2000, \"width\": 200, \"height\": 72, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.priority\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"priority\"}, \"Name\": \"fact_leads.priority\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lead priority'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -261,7 +277,7 @@
           "z": 3000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"92d7a87e532845469056\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 96, \"z\": 3000, \"width\": 233, \"height\": 104, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Leads\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Leads\"}, \"Name\": \"fact_leads.Leads\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"dd8c34959a7e5c14bf38\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 96, \"z\": 3000, \"width\": 233, \"height\": 104, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Leads\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Leads\"}, \"Name\": \"fact_leads.Leads\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -270,7 +286,7 @@
           "z": 4000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"31c5e756d7a542eb9f3e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 273, \"y\": 96, \"z\": 4000, \"width\": 233, \"height\": 104, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Base Conversion Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Base Conversion Rate\"}, \"Name\": \"fact_leads.Base Conversion Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"89fc690529855223bbd7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 273, \"y\": 96, \"z\": 4000, \"width\": 233, \"height\": 104, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Base Conversion Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Base Conversion Rate\"}, \"Name\": \"fact_leads.Base Conversion Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -279,7 +295,7 @@
           "z": 5000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"b7360983d0a74cbeb656\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 522, \"y\": 96, \"z\": 5000, \"width\": 233, \"height\": 104, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Hot Leads\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Hot Leads\"}, \"Name\": \"fact_leads.Hot Leads\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"51d4f46f3795538b968e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 522, \"y\": 96, \"z\": 5000, \"width\": 233, \"height\": 104, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Hot Leads\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Hot Leads\"}, \"Name\": \"fact_leads.Hot Leads\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -288,7 +304,7 @@
           "z": 6000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"5a8055b9ed5c4ceaa6e9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 771, \"y\": 96, \"z\": 6000, \"width\": 233, \"height\": 104, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Hot Lead Conversion Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Hot Lead Conversion Rate\"}, \"Name\": \"fact_leads.Hot Lead Conversion Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"7d2f76dd94a35bc7af0f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 771, \"y\": 96, \"z\": 6000, \"width\": 233, \"height\": 104, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Hot Lead Conversion Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Hot Lead Conversion Rate\"}, \"Name\": \"fact_leads.Hot Lead Conversion Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -297,7 +313,7 @@
           "z": 7000,
           "width": 233,
           "height": 104,
-          "config": "{\"name\": \"b07987a5a5284b5aa696\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 96, \"z\": 7000, \"width\": 233, \"height\": 104, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Hot Lead Lift\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Hot Lead Lift\"}, \"Name\": \"fact_leads.Hot Lead Lift\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
+          "config": "{\"name\": \"a32b75a911675ecbabd4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 96, \"z\": 7000, \"width\": 233, \"height\": 104, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.Hot Lead Lift\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Hot Lead Lift\"}, \"Name\": \"fact_leads.Hot Lead Lift\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}}}",
           "filters": "[]"
         },
         {
@@ -306,7 +322,7 @@
           "z": 8000,
           "width": 400,
           "height": 480,
-          "config": "{\"name\": \"ed199a7976bb4abea622\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 220, \"z\": 8000, \"width\": 400, \"height\": 480, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"campaign_lift.decile\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(campaign_lift.conversion_rate)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"campaign_lift\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"decile\"}, \"Name\": \"campaign_lift.decile\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"conversion_rate\"}}, \"Function\": 0}, \"Name\": \"Sum(campaign_lift.conversion_rate)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Conversion rate by propensity decile (hold-out)'\"}}}}}]}}}",
+          "config": "{\"name\": \"dde65869010e5206967d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 220, \"z\": 8000, \"width\": 400, \"height\": 480, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"campaign_lift.decile\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(campaign_lift.conversion_rate)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"campaign_lift\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"decile\"}, \"Name\": \"campaign_lift.decile\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"conversion_rate\"}}, \"Function\": 0}, \"Name\": \"Sum(campaign_lift.conversion_rate)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Conversion rate by propensity decile (hold-out)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -315,7 +331,7 @@
           "z": 9000,
           "width": 400,
           "height": 480,
-          "config": "{\"name\": \"f3b855b004b74658921a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 220, \"z\": 9000, \"width\": 400, \"height\": 480, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"campaign_lift.decile\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(campaign_lift.cum_conversions_captured_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"campaign_lift\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"decile\"}, \"Name\": \"campaign_lift.decile\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cum_conversions_captured_pct\"}}, \"Function\": 0}, \"Name\": \"Sum(campaign_lift.cum_conversions_captured_pct)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cumulative conversions captured (gains)'\"}}}}}]}}}",
+          "config": "{\"name\": \"abc163754b095440ab72\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 220, \"z\": 9000, \"width\": 400, \"height\": 480, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"campaign_lift.decile\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(campaign_lift.cum_conversions_captured_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"campaign_lift\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"decile\"}, \"Name\": \"campaign_lift.decile\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cum_conversions_captured_pct\"}}, \"Function\": 0}, \"Name\": \"Sum(campaign_lift.cum_conversions_captured_pct)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257de0'\"}}}}}}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cumulative conversions captured (gains)'\"}}}}}]}}}",
           "filters": "[]"
         },
         {
@@ -324,7 +340,7 @@
           "z": 10000,
           "width": 400,
           "height": 480,
-          "config": "{\"name\": \"665b1264085a4e1da932\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 220, \"z\": 10000, \"width\": 400, \"height\": 480, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.rank\"}, {\"queryRef\": \"fact_leads.customer_ref\"}, {\"queryRef\": \"fact_leads.age_band\"}, {\"queryRef\": \"fact_leads.job\"}, {\"queryRef\": \"fact_leads.propensity\"}, {\"queryRef\": \"fact_leads.priority\"}, {\"queryRef\": \"fact_leads.suggested_channel\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank\"}, \"Name\": \"fact_leads.rank\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"customer_ref\"}, \"Name\": \"fact_leads.customer_ref\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"age_band\"}, \"Name\": \"fact_leads.age_band\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"job\"}, \"Name\": \"fact_leads.job\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"propensity\"}, \"Name\": \"fact_leads.propensity\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"priority\"}, \"Name\": \"fact_leads.priority\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"suggested_channel\"}, \"Name\": \"fact_leads.suggested_channel\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ranked leads for relationship managers'\"}}}}}]}}}",
+          "config": "{\"name\": \"8b9ec4479ba65fc5893e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 220, \"z\": 10000, \"width\": 400, \"height\": 480, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_leads.rank\"}, {\"queryRef\": \"fact_leads.customer_ref\"}, {\"queryRef\": \"fact_leads.age_band\"}, {\"queryRef\": \"fact_leads.propensity\"}, {\"queryRef\": \"fact_leads.priority\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_leads\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank\"}, \"Name\": \"fact_leads.rank\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"customer_ref\"}, \"Name\": \"fact_leads.customer_ref\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"age_band\"}, \"Name\": \"fact_leads.age_band\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"propensity\"}, \"Name\": \"fact_leads.propensity\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"priority\"}, \"Name\": \"fact_leads.priority\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ranked leads for relationship managers'\"}}}}}]}}}",
           "filters": "[]"
         }
       ]

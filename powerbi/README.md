@@ -6,6 +6,7 @@ The dashboard is a **Power BI Project** (`FraudRisk360.pbip`), generated from co
 FraudRisk360.pbip                      ← double-click to open in Power BI Desktop
 FraudRisk360.SemanticModel/model.bim   ← 11 tables (Power Query over powerbi/data/*.csv) + 22 DAX measures
 FraudRisk360.Report/report.json        ← 4 report pages, 31 visuals
+theme/base/CY26SU11.json               ← Power BI base theme the report references
 theme/fraud_risk_theme.json            ← colour-blind-safe palette (optional)
 measures.dax                           ← the measures, readable
 ```

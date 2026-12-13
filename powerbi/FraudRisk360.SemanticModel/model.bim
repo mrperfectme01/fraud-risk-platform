@@ -11,34 +11,34 @@
     "tables": [
       {
         "name": "fact_fraud_decisions",
-        "lineageTag": "f6d9bc77-7d6e-44a8-ae1b-185b1c23e310",
+        "lineageTag": "54cce468-7b7c-552f-a0ec-890b1469c145",
         "columns": [
           {
             "name": "txn_key",
             "dataType": "int64",
             "sourceColumn": "txn_key",
-            "lineageTag": "876e1cfe-827f-4561-b3ee-dd632e5ca0b3",
+            "lineageTag": "f382097c-57ec-532e-9113-44cbb2b590e6",
             "summarizeBy": "none"
           },
           {
             "name": "step",
             "dataType": "int64",
             "sourceColumn": "step",
-            "lineageTag": "552dc08c-2348-42eb-adde-32b4f28afa85",
+            "lineageTag": "73d8a983-ecad-55ac-9e27-b607e695c904",
             "summarizeBy": "none"
           },
           {
             "name": "type",
             "dataType": "string",
             "sourceColumn": "type",
-            "lineageTag": "6b6abe56-d4d7-4c6e-8ed2-cceaf3856af2",
+            "lineageTag": "a416c0a7-4648-5034-b0e8-7f84e868f61e",
             "summarizeBy": "none"
           },
           {
             "name": "amount",
             "dataType": "double",
             "sourceColumn": "amount",
-            "lineageTag": "ab490ff4-b9c8-4d31-9143-02b991a8aad5",
+            "lineageTag": "4d6300f7-e3b7-5332-96bb-dedd9619cb99",
             "summarizeBy": "sum",
             "formatString": "#,0"
           },
@@ -46,56 +46,56 @@
             "name": "customer_ref",
             "dataType": "string",
             "sourceColumn": "customer_ref",
-            "lineageTag": "edb509ec-e138-48fa-bcc6-3b00d0db55b8",
+            "lineageTag": "11514c55-de2e-50f1-826b-e8731ca6fa0f",
             "summarizeBy": "none"
           },
           {
             "name": "is_fraud",
             "dataType": "int64",
             "sourceColumn": "is_fraud",
-            "lineageTag": "ef69a1b2-afd3-45b0-b8e4-3b9353e34425",
+            "lineageTag": "729561b5-de9d-562d-9c43-1d25ee127ebb",
             "summarizeBy": "none"
           },
           {
             "name": "risk_score",
             "dataType": "double",
             "sourceColumn": "risk_score",
-            "lineageTag": "e38c2626-6645-4b48-84af-a65931dcdb81",
+            "lineageTag": "0229ad5f-5d57-5aa5-ae7c-ce561ccc65a7",
             "summarizeBy": "sum"
           },
           {
             "name": "decision",
             "dataType": "string",
             "sourceColumn": "decision",
-            "lineageTag": "34548226-862b-430b-ae21-91b99395be4b",
+            "lineageTag": "a80ae1fb-4f95-542f-ad25-58c20d7e77cd",
             "summarizeBy": "none"
           },
           {
             "name": "reasons",
             "dataType": "string",
             "sourceColumn": "reasons",
-            "lineageTag": "f8b53e87-c3f5-4be3-b547-ceaf432475cf",
+            "lineageTag": "bc2b1bea-1bdd-5bab-86d4-47ff5904b366",
             "summarizeBy": "none"
           },
           {
             "name": "day",
             "dataType": "int64",
             "sourceColumn": "day",
-            "lineageTag": "4eb34809-775e-4212-a853-ce87ab201e48",
+            "lineageTag": "57def0a2-ec2b-5382-9d7d-e1ad509c75ae",
             "summarizeBy": "none"
           },
           {
             "name": "hour_of_day",
             "dataType": "int64",
             "sourceColumn": "hour_of_day",
-            "lineageTag": "c508875f-d537-42dd-a5b0-4cfea4a04682",
+            "lineageTag": "ace7420f-13e0-5bd9-824f-7af68fbc9d1f",
             "summarizeBy": "none"
           },
           {
             "name": "outcome",
             "dataType": "string",
             "sourceColumn": "outcome",
-            "lineageTag": "493a16cc-4439-4cac-929a-4d8d1b3da2e9",
+            "lineageTag": "1f4e4479-bb67-51ce-bc7b-0d85de1f0d74",
             "summarizeBy": "none"
           }
         ],
@@ -114,161 +114,161 @@
             "name": "Total Transactions",
             "expression": "COUNTROWS ( fact_fraud_decisions )",
             "formatString": "#,0",
-            "lineageTag": "98e2d8a3-3ed4-42aa-a356-0d6db90dfffd"
+            "lineageTag": "8c7a9c9b-9c53-57a9-a559-4aad5c5d6dac"
           },
           {
             "name": "Fraud Transactions",
             "expression": "CALCULATE ( [Total Transactions], fact_fraud_decisions[is_fraud] = 1 )",
             "formatString": "#,0",
-            "lineageTag": "53698658-3ed6-4dd0-8bd9-eebd2c838d6c"
+            "lineageTag": "7276acdf-eb67-59f7-b54c-c09557f1779b"
           },
           {
             "name": "Legit Transactions",
             "expression": "CALCULATE ( [Total Transactions], fact_fraud_decisions[is_fraud] = 0 )",
             "formatString": "#,0",
-            "lineageTag": "23a17714-2962-4ac8-b506-361d6c53ed40"
+            "lineageTag": "e99b8128-c649-57ac-8cc1-59ebf5978125"
           },
           {
             "name": "Total Value",
             "expression": "SUM ( fact_fraud_decisions[amount] )",
             "formatString": "#,0",
-            "lineageTag": "d62cbc3c-90ae-402c-a911-8e46ab62eb42"
+            "lineageTag": "ce7b81d4-9419-5367-b356-8c09bece5b73"
           },
           {
             "name": "Fraud Value",
             "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1 )",
             "formatString": "#,0",
-            "lineageTag": "afad548e-9e81-4b5d-9599-d539e3c0a1e5"
+            "lineageTag": "0429dfe8-6a9c-556c-b70f-10c95a590271"
           },
           {
             "name": "Fraud Loss",
-            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"allow\" )",
+            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"allow\" ) + 0",
             "formatString": "#,0",
-            "lineageTag": "ce2758fb-ad7b-439a-9b76-98304ae5cdfa"
+            "lineageTag": "c6df5c62-b09d-5a4e-9fdd-13194fde2541"
           },
           {
             "name": "Fraud Value Blocked",
-            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"block\" )",
+            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"block\" ) + 0",
             "formatString": "#,0",
-            "lineageTag": "84599e9b-5a74-4b63-be32-5131cb4fb6f5"
+            "lineageTag": "474c4d7d-1bf3-5589-af21-bca7d61a6029"
           },
           {
             "name": "Fraud Value Challenged",
-            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"step_up\" )",
+            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"step_up\" ) + 0",
             "formatString": "#,0",
-            "lineageTag": "0a9208b3-007c-404e-8ce2-2386c4f33393"
+            "lineageTag": "8accfbcd-387d-59ec-942a-afcd5ceb00db"
           },
           {
             "name": "Fraud Loss Rate (bps)",
             "expression": "DIVIDE ( [Fraud Loss], [Total Value] ) * 10000",
             "formatString": "0.000",
-            "lineageTag": "19373d26-6623-4806-b723-48e1021e8dfa"
+            "lineageTag": "27337253-f644-5490-8a06-99bfb807a0f6"
           },
           {
             "name": "Fraud Interception Rate",
             "expression": "DIVIDE ( CALCULATE ( [Fraud Transactions], fact_fraud_decisions[decision] <> \"allow\" ), [Fraud Transactions] )",
             "formatString": "0.00%",
-            "lineageTag": "fde46cfc-eca2-4f96-9fb5-e196524050a6"
+            "lineageTag": "d8d7f36f-ac9e-5631-9928-cdcb6c1402c2"
           },
           {
             "name": "False Decline Rate",
             "expression": "DIVIDE ( CALCULATE ( [Legit Transactions], fact_fraud_decisions[decision] = \"block\" ), [Legit Transactions] )",
             "formatString": "0.00%",
-            "lineageTag": "6dc86b42-6265-47c3-be5d-927756ccd6b4"
+            "lineageTag": "b9289d8a-cc50-5c9b-ae9e-fd2547804482"
           },
           {
             "name": "Step-up Friction Rate",
             "expression": "DIVIDE ( CALCULATE ( [Legit Transactions], fact_fraud_decisions[decision] = \"step_up\" ), [Legit Transactions] )",
             "formatString": "0.00%",
-            "lineageTag": "afe0d14f-fa20-4de3-b840-1b4c7168ec31"
+            "lineageTag": "ba31f481-50a1-5556-8135-871273f642b7"
           },
           {
             "name": "Block Precision",
             "expression": "DIVIDE ( CALCULATE ( [Fraud Transactions], fact_fraud_decisions[decision] = \"block\" ), CALCULATE ( [Total Transactions], fact_fraud_decisions[decision] = \"block\" ) )",
             "formatString": "0.00%",
-            "lineageTag": "4fd82561-406c-4d34-834d-b97034844066"
+            "lineageTag": "9872b0f2-6d05-5373-ad7b-02760fbdb87a"
           }
         ]
       },
       {
         "name": "fraud_kpi_daily",
-        "lineageTag": "ec78f43c-b96d-4396-a737-a0709d070867",
+        "lineageTag": "8a61899d-4fab-5c31-a2a6-39dffa335abc",
         "columns": [
           {
             "name": "day",
             "dataType": "int64",
             "sourceColumn": "day",
-            "lineageTag": "b8b829db-f9b8-4eec-abfe-88efecdc6686",
+            "lineageTag": "a3da236c-a708-5e79-bffe-a63100ae38e5",
             "summarizeBy": "none"
           },
           {
             "name": "txns",
             "dataType": "int64",
             "sourceColumn": "txns",
-            "lineageTag": "592555aa-1627-4c5b-9ca1-3f1208f3d21b",
+            "lineageTag": "31db68ed-3019-5254-aeff-d58c9dca9169",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_txns",
             "dataType": "int64",
             "sourceColumn": "fraud_txns",
-            "lineageTag": "da81c8ee-6cf3-4c0b-8b92-ceaa0dbf4dec",
+            "lineageTag": "849ad68b-8fef-5a56-ba59-db353808554a",
             "summarizeBy": "sum"
           },
           {
             "name": "legit_txns",
             "dataType": "int64",
             "sourceColumn": "legit_txns",
-            "lineageTag": "348923d1-693d-49c5-9229-cfd25e399c42",
+            "lineageTag": "f04bd10b-746d-5276-b5a8-75209a01eb7c",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_amount",
             "dataType": "double",
             "sourceColumn": "fraud_amount",
-            "lineageTag": "5297ddc4-5284-42f2-a9ee-68cf6e65f2c6",
+            "lineageTag": "3b45e64e-e02c-5555-aa40-75d818229177",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_loss",
             "dataType": "double",
             "sourceColumn": "fraud_loss",
-            "lineageTag": "50ec2bc6-7e7a-4fe8-b0cb-a928b713f66d",
+            "lineageTag": "df244446-02e6-58b4-a354-3e1cda528931",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_prevented",
             "dataType": "double",
             "sourceColumn": "fraud_prevented",
-            "lineageTag": "fff3d406-57c0-4383-9c5c-1a185eb42428",
+            "lineageTag": "8486e2a1-117e-5dad-b73c-8ad3b1289deb",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_challenged",
             "dataType": "double",
             "sourceColumn": "fraud_challenged",
-            "lineageTag": "96f7e996-57ca-4073-9d77-a75d2ef4fe55",
+            "lineageTag": "1450c3a5-1f5e-5605-8e84-5d5528dc2ba9",
             "summarizeBy": "sum"
           },
           {
             "name": "legit_declined",
             "dataType": "int64",
             "sourceColumn": "legit_declined",
-            "lineageTag": "b08b34ad-fa65-4601-819b-72181916ebec",
+            "lineageTag": "319a5046-895d-573e-85de-972db54a4dc6",
             "summarizeBy": "sum"
           },
           {
             "name": "legit_challenged",
             "dataType": "int64",
             "sourceColumn": "legit_challenged",
-            "lineageTag": "f0b022d9-aaae-4285-b0ca-d4d1fe60d3fe",
+            "lineageTag": "d7ecbadf-6e54-52f5-b4e6-3325f76adf1c",
             "summarizeBy": "sum"
           },
           {
             "name": "false_decline_rate",
             "dataType": "double",
             "sourceColumn": "false_decline_rate",
-            "lineageTag": "a20b9021-51bc-4a9e-bd4e-422f4658f162",
+            "lineageTag": "db0c3800-7158-5a65-913e-11e4c23eaa09",
             "summarizeBy": "sum",
             "formatString": "0.00%"
           },
@@ -276,7 +276,7 @@
             "name": "fraud_loss_rate_bps",
             "dataType": "double",
             "sourceColumn": "fraud_loss_rate_bps",
-            "lineageTag": "b8e8ce78-dc82-4ad5-ab8c-c7cbf012d98a",
+            "lineageTag": "a38a6b5f-2277-5930-8f07-dc5da33b4043",
             "summarizeBy": "sum"
           }
         ],
@@ -293,62 +293,62 @@
       },
       {
         "name": "control_effectiveness",
-        "lineageTag": "9208725a-dced-4348-a2db-f62c52d04982",
+        "lineageTag": "cb87397a-d0ad-548c-80f7-c068346e64d4",
         "columns": [
           {
             "name": "control_id",
             "dataType": "string",
             "sourceColumn": "control_id",
-            "lineageTag": "6da4dadf-9b7a-4b46-8dcc-ce71b900c0e9",
+            "lineageTag": "2c78f361-4291-50f9-b940-26aed921c5b8",
             "summarizeBy": "none"
           },
           {
             "name": "control",
             "dataType": "string",
             "sourceColumn": "control",
-            "lineageTag": "3590a000-366c-4893-b2dd-290a97ad5e08",
+            "lineageTag": "92ffeabc-383a-575e-a1ef-7bd4aebc6680",
             "summarizeBy": "none"
           },
           {
             "name": "action",
             "dataType": "string",
             "sourceColumn": "action",
-            "lineageTag": "f25bb39a-9fb3-4c44-9102-6504f2a2e0cd",
+            "lineageTag": "2afa3bcc-895f-5a04-bc5c-7fa99fedacc3",
             "summarizeBy": "none"
           },
           {
             "name": "rbi_area",
             "dataType": "string",
             "sourceColumn": "rbi_area",
-            "lineageTag": "64d62d91-9ecb-4ffe-99f9-61341a6650eb",
+            "lineageTag": "4dc78a28-d4ed-5c6f-81f0-c53df477833c",
             "summarizeBy": "none"
           },
           {
             "name": "hits",
             "dataType": "int64",
             "sourceColumn": "hits",
-            "lineageTag": "ee4db8d4-06cc-44e9-9a45-6ccb7a15217f",
+            "lineageTag": "43dbfb56-9857-5fde-95fc-d8f291a71dad",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_hits",
             "dataType": "int64",
             "sourceColumn": "fraud_hits",
-            "lineageTag": "226baa0e-a61e-4563-ad8f-fdaa3dfba4a3",
+            "lineageTag": "63e15858-53a6-575a-b0d3-6255e583d098",
             "summarizeBy": "sum"
           },
           {
             "name": "legit_hits",
             "dataType": "int64",
             "sourceColumn": "legit_hits",
-            "lineageTag": "11402f98-b434-405b-90b2-e81517b65d4d",
+            "lineageTag": "a3f8f8dd-6d75-5b39-932c-f6327b6a1f9e",
             "summarizeBy": "sum"
           },
           {
             "name": "precision",
             "dataType": "double",
             "sourceColumn": "precision",
-            "lineageTag": "94ec2494-617f-45fc-a3e4-c8e63573a6ec",
+            "lineageTag": "e9ce7355-e90a-50e1-b67f-56602ed0987d",
             "summarizeBy": "sum",
             "formatString": "0.00%"
           },
@@ -356,7 +356,7 @@
             "name": "fraud_recall",
             "dataType": "double",
             "sourceColumn": "fraud_recall",
-            "lineageTag": "32844cb5-5779-43dc-abe5-2e1560958ba8",
+            "lineageTag": "7385342b-fe44-5d68-abcc-1dca53117311",
             "summarizeBy": "sum",
             "formatString": "0.00%"
           },
@@ -364,7 +364,7 @@
             "name": "legit_hit_rate",
             "dataType": "double",
             "sourceColumn": "legit_hit_rate",
-            "lineageTag": "2e171cb9-d98c-48df-bd2a-a8478d92e64b",
+            "lineageTag": "04cc8293-8720-586d-916a-55d24930819c",
             "summarizeBy": "sum",
             "formatString": "0.0000%"
           },
@@ -372,7 +372,7 @@
             "name": "fraud_amount_hit",
             "dataType": "double",
             "sourceColumn": "fraud_amount_hit",
-            "lineageTag": "a62957a7-33c4-4f97-8450-bd8cf7bf7ec9",
+            "lineageTag": "7ab0a12e-e84f-5ac8-b2bf-68cea27daceb",
             "summarizeBy": "sum",
             "formatString": "#,0"
           }
@@ -390,55 +390,55 @@
       },
       {
         "name": "fact_leads",
-        "lineageTag": "9da5c491-6981-4a33-ba03-621bbd1e6e3a",
+        "lineageTag": "6e36f8dd-b1c2-5b1b-9543-6a6840eb0467",
         "columns": [
           {
             "name": "customer_ref",
             "dataType": "string",
             "sourceColumn": "customer_ref",
-            "lineageTag": "6899ce53-6c7a-485a-b4e2-53ce0ab9c1be",
+            "lineageTag": "0b0f9b52-4566-5f1a-a852-92adaeec3e70",
             "summarizeBy": "none"
           },
           {
             "name": "job",
             "dataType": "string",
             "sourceColumn": "job",
-            "lineageTag": "3dc77ea6-252e-4e92-a053-047cd0ae697b",
+            "lineageTag": "6ea066d4-d6fe-543d-ae20-db96690e580b",
             "summarizeBy": "none"
           },
           {
             "name": "balance",
             "dataType": "int64",
             "sourceColumn": "balance",
-            "lineageTag": "b1c42064-3755-40d1-b3b7-28fb470bbb44",
+            "lineageTag": "39a4b6fe-33bd-55ee-afaa-95c45ec5fd3b",
             "summarizeBy": "sum"
           },
           {
             "name": "housing",
             "dataType": "string",
             "sourceColumn": "housing",
-            "lineageTag": "fd602c1b-1a77-4d0d-8d21-3d4e828e44c9",
+            "lineageTag": "873c30fa-99a3-5598-973a-be50107bd9cc",
             "summarizeBy": "none"
           },
           {
             "name": "loan",
             "dataType": "string",
             "sourceColumn": "loan",
-            "lineageTag": "8d2d0261-b467-4e9c-8004-e85597dea920",
+            "lineageTag": "eb95fb2a-17a9-5b01-a819-2a6b3683b611",
             "summarizeBy": "none"
           },
           {
             "name": "age_band",
             "dataType": "string",
             "sourceColumn": "age_band",
-            "lineageTag": "6fa5371a-dc09-40da-a317-d074eacf4aff",
+            "lineageTag": "90c97530-56cf-5228-8c5e-445cb74f2b03",
             "summarizeBy": "none"
           },
           {
             "name": "propensity",
             "dataType": "double",
             "sourceColumn": "propensity",
-            "lineageTag": "3feda4de-8911-4c5f-8411-9f77c2cc3faf",
+            "lineageTag": "4d4d8a51-7583-5d8b-a0bd-e6e3cb770876",
             "summarizeBy": "sum",
             "formatString": "0.000"
           },
@@ -446,49 +446,49 @@
             "name": "converted",
             "dataType": "int64",
             "sourceColumn": "converted",
-            "lineageTag": "340f5715-0d3a-4b68-b0ce-7db6245131d6",
+            "lineageTag": "1984ec00-4ab7-5d53-b03d-729f7fda9df4",
             "summarizeBy": "none"
           },
           {
             "name": "rank",
             "dataType": "int64",
             "sourceColumn": "rank",
-            "lineageTag": "a41904e4-be74-4503-9cbc-6df4cb5fbbdf",
+            "lineageTag": "858e31c5-95a4-54b8-bf09-e153a5b05e50",
             "summarizeBy": "none"
           },
           {
             "name": "decile",
             "dataType": "int64",
             "sourceColumn": "decile",
-            "lineageTag": "48b5d33f-d61b-4c0b-b93a-2f791bbac71b",
+            "lineageTag": "bad3934e-22eb-5446-acc9-0b8cd638f385",
             "summarizeBy": "none"
           },
           {
             "name": "priority",
             "dataType": "string",
             "sourceColumn": "priority",
-            "lineageTag": "de5147a4-a205-41f2-809c-5b120e078842",
+            "lineageTag": "b2c35470-5468-5e6e-9e8f-119a9cb13104",
             "summarizeBy": "none"
           },
           {
             "name": "next_best_offer",
             "dataType": "string",
             "sourceColumn": "next_best_offer",
-            "lineageTag": "b6a7818f-7e5d-44e1-b66a-36b885e0d23f",
+            "lineageTag": "e74cc987-6c9e-50e1-bf6e-30a9036cfafa",
             "summarizeBy": "none"
           },
           {
             "name": "suggested_channel",
             "dataType": "string",
             "sourceColumn": "suggested_channel",
-            "lineageTag": "79a3a818-9378-4f96-875c-779895241913",
+            "lineageTag": "3dc6f99b-b11e-5229-9475-e4db51e405c3",
             "summarizeBy": "none"
           },
           {
             "name": "prior_campaign_success",
             "dataType": "int64",
             "sourceColumn": "prior_campaign_success",
-            "lineageTag": "9a622e2f-32ce-40e4-b36f-60cbceb05f12",
+            "lineageTag": "a236dc9a-f015-5b3a-9b08-041ac1d8e558",
             "summarizeBy": "none"
           }
         ],
@@ -507,102 +507,102 @@
             "name": "Leads",
             "expression": "COUNTROWS ( fact_leads )",
             "formatString": "#,0",
-            "lineageTag": "77c52196-c5bf-4367-a4d7-07c3c465814d"
+            "lineageTag": "ffd4ee05-c345-5891-b129-e0c46b5390b5"
           },
           {
             "name": "Conversions",
             "expression": "SUM ( fact_leads[converted] )",
             "formatString": "#,0",
-            "lineageTag": "6d4defb9-2654-4f37-b64f-53d1472e9b38"
+            "lineageTag": "96de3cf1-a1c0-5cb4-aa51-6bb7d771fbda"
           },
           {
             "name": "Conversion Rate",
             "expression": "DIVIDE ( [Conversions], [Leads] )",
             "formatString": "0.00%",
-            "lineageTag": "5d9315a3-5a6e-4bfd-ade0-251a528477ef"
+            "lineageTag": "93d6d562-300d-5b00-bfc8-e3925ffbc7bb"
           },
           {
             "name": "Base Conversion Rate",
             "expression": "CALCULATE ( [Conversion Rate], ALL ( fact_leads ) )",
             "formatString": "0.00%",
-            "lineageTag": "ec5ea95d-64e1-431b-9cf1-871f3ab2aef0"
+            "lineageTag": "1fa45ec8-2587-561c-8706-2cf689b2806d"
           },
           {
             "name": "Lift vs Base",
             "expression": "DIVIDE ( [Conversion Rate], [Base Conversion Rate] )",
             "formatString": "0.00\"x\"",
-            "lineageTag": "ef50b2b7-057e-486a-a58e-4b2959fb2880"
+            "lineageTag": "3992138c-09b1-5b93-8319-337839ba824c"
           },
           {
             "name": "Hot Leads",
             "expression": "CALCULATE ( [Leads], fact_leads[priority] = \"Hot\" )",
             "formatString": "#,0",
-            "lineageTag": "4755edd4-1e7b-43dc-b809-853defa417a4"
+            "lineageTag": "09c9ea66-0751-55a3-a7eb-2bc62572ac02"
           },
           {
             "name": "Hot Lead Conversion Rate",
             "expression": "CALCULATE ( [Conversion Rate], fact_leads[priority] = \"Hot\" )",
             "formatString": "0.00%",
-            "lineageTag": "25a542be-0487-453b-86c3-30d531c6394c"
+            "lineageTag": "ca426272-f2fc-5964-8614-feba4f90c883"
           },
           {
             "name": "Hot Lead Lift",
             "expression": "DIVIDE ( [Hot Lead Conversion Rate], [Base Conversion Rate] )",
             "formatString": "0.00\"x\"",
-            "lineageTag": "4f136b76-465f-462e-9670-29ef61c01a0b"
+            "lineageTag": "04e0269f-8b0b-5a7a-8d93-fc2ea6addcf6"
           },
           {
             "name": "Avg Propensity",
             "expression": "AVERAGE ( fact_leads[propensity] )",
             "formatString": "0.000",
-            "lineageTag": "52f40aa4-7b48-47fe-9b1d-4d4ce2f7f197"
+            "lineageTag": "f7c2d5f4-0c71-523d-ac21-a88353bc559f"
           }
         ]
       },
       {
         "name": "campaign_lift",
-        "lineageTag": "fd41b836-862e-4b19-840d-3ae1f093ab45",
+        "lineageTag": "2bd479c9-2110-5eb9-bf0e-a0b9a3f71210",
         "columns": [
           {
             "name": "decile",
             "dataType": "int64",
             "sourceColumn": "decile",
-            "lineageTag": "e87a64a5-083f-4d8e-b362-3bd5f46d75ab",
+            "lineageTag": "bd300646-43d0-5a8c-9895-4970071e71cf",
             "summarizeBy": "none"
           },
           {
             "name": "customers",
             "dataType": "int64",
             "sourceColumn": "customers",
-            "lineageTag": "4373e3b7-9197-415e-b0fb-bf877710609a",
+            "lineageTag": "74b6cfbb-07da-54f6-aa31-ef693eeb8416",
             "summarizeBy": "sum"
           },
           {
             "name": "conversions",
             "dataType": "int64",
             "sourceColumn": "conversions",
-            "lineageTag": "13f90e93-27d1-40bd-952b-b0665fa05fb5",
+            "lineageTag": "d6c32fde-d342-57be-a330-ead6f7a31a95",
             "summarizeBy": "sum"
           },
           {
             "name": "min_score",
             "dataType": "double",
             "sourceColumn": "min_score",
-            "lineageTag": "e16bab68-c356-40de-8c4d-0a0174c9b5b3",
+            "lineageTag": "4cf2e37e-2325-5b93-a116-4430f3b66a43",
             "summarizeBy": "sum"
           },
           {
             "name": "max_score",
             "dataType": "double",
             "sourceColumn": "max_score",
-            "lineageTag": "880fcf75-0763-4109-a352-bb63cfa84026",
+            "lineageTag": "fcb1d5e2-1c08-5f6c-94d4-573801810581",
             "summarizeBy": "sum"
           },
           {
             "name": "conversion_rate",
             "dataType": "double",
             "sourceColumn": "conversion_rate",
-            "lineageTag": "7a17a774-cf65-44b1-941e-34f9ad926a94",
+            "lineageTag": "25e522d4-2cda-5c8e-9d8e-b1ba2f9addd5",
             "summarizeBy": "sum",
             "formatString": "0.00%"
           },
@@ -610,7 +610,7 @@
             "name": "lift",
             "dataType": "double",
             "sourceColumn": "lift",
-            "lineageTag": "8d66a365-ddec-4354-91b5-30ca1e45386f",
+            "lineageTag": "dd059b8c-2295-5558-96d1-8ca664b5746c",
             "summarizeBy": "sum",
             "formatString": "0.00\"x\""
           },
@@ -618,7 +618,7 @@
             "name": "cum_customers_pct",
             "dataType": "double",
             "sourceColumn": "cum_customers_pct",
-            "lineageTag": "3d42720a-645a-4b49-9bfa-383dbca94dfa",
+            "lineageTag": "a57a4e6b-2397-5762-ba5d-7d77a083ee70",
             "summarizeBy": "sum",
             "formatString": "0.00%"
           },
@@ -626,7 +626,7 @@
             "name": "cum_conversions_captured_pct",
             "dataType": "double",
             "sourceColumn": "cum_conversions_captured_pct",
-            "lineageTag": "ce457cbe-a744-4f3e-844a-a2d8757ae9ee",
+            "lineageTag": "52ed7dd4-f411-581d-a3f4-0958d6f14ce9",
             "summarizeBy": "sum",
             "formatString": "0.00%"
           }
@@ -644,27 +644,27 @@
       },
       {
         "name": "model_metrics",
-        "lineageTag": "981e6c6e-367a-4766-a269-a002e7e2285a",
+        "lineageTag": "17791df7-8ea3-50c8-a483-819f93662d87",
         "columns": [
           {
             "name": "model",
             "dataType": "string",
             "sourceColumn": "model",
-            "lineageTag": "dc3726f6-6647-438c-afcb-70aa9cfa1f08",
+            "lineageTag": "687d1f5d-c067-51bb-9a68-9d61ef347926",
             "summarizeBy": "none"
           },
           {
             "name": "metric",
             "dataType": "string",
             "sourceColumn": "metric",
-            "lineageTag": "d042c296-bb37-4e1e-ac5b-fe2d3cb71c58",
+            "lineageTag": "a613258a-5403-5a77-b336-563b5eddc2c3",
             "summarizeBy": "none"
           },
           {
             "name": "value",
             "dataType": "double",
             "sourceColumn": "value",
-            "lineageTag": "f38df73f-7bb1-4651-a890-95c79e291bda",
+            "lineageTag": "701dc96c-c5be-50d5-8cc1-1c63daafcc83",
             "summarizeBy": "sum"
           }
         ],
@@ -681,62 +681,62 @@
       },
       {
         "name": "profile_fraud_by_type",
-        "lineageTag": "4ce51e47-0e5c-4b99-8fe9-f72f367384f7",
+        "lineageTag": "771bdf47-254b-5aca-b47c-d3bf90f1ff60",
         "columns": [
           {
             "name": "type",
             "dataType": "string",
             "sourceColumn": "type",
-            "lineageTag": "d177c31e-46ad-4b9f-ac1d-804662b23ed7",
+            "lineageTag": "97723507-7f5e-574e-a197-3e3c8727ebe9",
             "summarizeBy": "none"
           },
           {
             "name": "txn_count",
             "dataType": "int64",
             "sourceColumn": "txn_count",
-            "lineageTag": "88ebb8fd-0a3f-4ca0-ba5d-e2da955743a6",
+            "lineageTag": "5f4234b9-91e4-575d-9ae6-079eb293c4c8",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_count",
             "dataType": "int64",
             "sourceColumn": "fraud_count",
-            "lineageTag": "05c44b08-c1fd-4a06-a7dd-2699b4f2435e",
+            "lineageTag": "41fde234-575e-5d3f-b0b6-c679d7b5fcbc",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_rate_pct",
             "dataType": "double",
             "sourceColumn": "fraud_rate_pct",
-            "lineageTag": "14b060ca-fd5e-4e50-b4bf-faa2e4968d18",
+            "lineageTag": "b2b4e7c0-0ff8-5b73-b6e5-80767bda5ef6",
             "summarizeBy": "sum"
           },
           {
             "name": "total_amount",
             "dataType": "double",
             "sourceColumn": "total_amount",
-            "lineageTag": "5e0b7f43-fd22-41e6-87a1-a58c482c975a",
+            "lineageTag": "2eeafbcd-efc8-5e6b-a7ed-f15ee30ff9a6",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_amount",
             "dataType": "double",
             "sourceColumn": "fraud_amount",
-            "lineageTag": "1170f0f7-e9f4-4993-a7b0-b44297ed3b8d",
+            "lineageTag": "53842b16-d610-598a-94ae-6ab9deeb8aff",
             "summarizeBy": "sum"
           },
           {
             "name": "avg_fraud_amount",
             "dataType": "double",
             "sourceColumn": "avg_fraud_amount",
-            "lineageTag": "1932766f-d104-4567-b2ed-e83129e4b4e0",
+            "lineageTag": "d0095ea7-7f69-5114-81e7-52f4b3fcfb70",
             "summarizeBy": "sum"
           },
           {
             "name": "avg_legit_amount",
             "dataType": "double",
             "sourceColumn": "avg_legit_amount",
-            "lineageTag": "9e83b8c4-71b7-4cf3-8d38-2b9de874ac98",
+            "lineageTag": "acef6ab1-9092-5b17-ad68-cf2272f4bcd5",
             "summarizeBy": "sum"
           }
         ],
@@ -753,41 +753,41 @@
       },
       {
         "name": "profile_fraud_by_amount_band",
-        "lineageTag": "e606ce41-958b-4ea8-bbff-de555530d085",
+        "lineageTag": "b49a7061-9e3d-5634-ad9d-5f4dbfb98ec2",
         "columns": [
           {
             "name": "amount_band",
             "dataType": "string",
             "sourceColumn": "amount_band",
-            "lineageTag": "b5931da7-0ef6-40b0-afc3-76aa943dfaef",
+            "lineageTag": "9c3d3a5e-b4c2-5b4a-a761-83602a965a10",
             "summarizeBy": "none"
           },
           {
             "name": "txn_count",
             "dataType": "int64",
             "sourceColumn": "txn_count",
-            "lineageTag": "e835cae5-7130-48c3-af04-297c018528b2",
+            "lineageTag": "93da022b-e62f-5365-a28d-3c5ae13439c0",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_count",
             "dataType": "int64",
             "sourceColumn": "fraud_count",
-            "lineageTag": "394839c1-6fea-4425-887b-c94ff4e3b453",
+            "lineageTag": "dd24e893-72bb-5619-86d4-25b72e1c2aa7",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_rate_pct",
             "dataType": "double",
             "sourceColumn": "fraud_rate_pct",
-            "lineageTag": "ed23eddf-341a-4573-9006-1dd78a750b9d",
+            "lineageTag": "083c60d9-05a2-5675-a25f-7234742e9bf5",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_amount",
             "dataType": "double",
             "sourceColumn": "fraud_amount",
-            "lineageTag": "9bd6cad6-c646-43f7-add5-dc136dbe01be",
+            "lineageTag": "fe8b37d2-b307-5909-b3de-213276f5ee2b",
             "summarizeBy": "sum"
           }
         ],
@@ -804,41 +804,41 @@
       },
       {
         "name": "profile_balance_anomalies",
-        "lineageTag": "76f07eef-c1f0-44c5-9ffc-e3f649f87e7f",
+        "lineageTag": "03b7330b-a070-577e-98a0-d75248d818d7",
         "columns": [
           {
             "name": "anomaly",
             "dataType": "string",
             "sourceColumn": "anomaly",
-            "lineageTag": "80a0aa0d-ab40-49e6-8a08-ebd0f1a98f14",
+            "lineageTag": "be74d146-f309-592c-9b98-64175203d126",
             "summarizeBy": "none"
           },
           {
             "name": "txns_flagged",
             "dataType": "int64",
             "sourceColumn": "txns_flagged",
-            "lineageTag": "9da7ae0e-56ab-4319-ba52-6788581eca49",
+            "lineageTag": "012edd18-259f-5584-ac50-bd496aab7644",
             "summarizeBy": "sum"
           },
           {
             "name": "frauds_flagged",
             "dataType": "int64",
             "sourceColumn": "frauds_flagged",
-            "lineageTag": "1ee2cbb1-e7b5-4cf7-9c68-32023a8034e3",
+            "lineageTag": "5d6ada7f-f598-59d3-a683-22417312ccc8",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_rate_when_flagged_pct",
             "dataType": "double",
             "sourceColumn": "fraud_rate_when_flagged_pct",
-            "lineageTag": "3a0cc8c5-fda6-4599-8da1-9b2d40878225",
+            "lineageTag": "57c05020-8847-5599-a16f-d408771df08f",
             "summarizeBy": "sum"
           },
           {
             "name": "share_of_all_fraud_pct",
             "dataType": "double",
             "sourceColumn": "share_of_all_fraud_pct",
-            "lineageTag": "7ecad3cb-cccb-4b50-9ddc-6fdf75495bac",
+            "lineageTag": "5a7e2434-514c-52f4-b0af-0463edfad348",
             "summarizeBy": "sum"
           }
         ],
@@ -855,34 +855,34 @@
       },
       {
         "name": "profile_fraud_by_hour_of_day",
-        "lineageTag": "d3c35dec-44aa-4b88-814e-619c24df5acc",
+        "lineageTag": "6ce9572b-1cb0-5a49-93ff-5390aedf5679",
         "columns": [
           {
             "name": "hour_of_day",
             "dataType": "int64",
             "sourceColumn": "hour_of_day",
-            "lineageTag": "e427d4bb-dec6-45d4-af19-62d2fcfb18c3",
+            "lineageTag": "5ca4118d-b8ab-5a0e-b845-a3b3c617d9ce",
             "summarizeBy": "none"
           },
           {
             "name": "txn_count",
             "dataType": "int64",
             "sourceColumn": "txn_count",
-            "lineageTag": "9a7d1623-dab6-4489-990d-ddf98f7c6c8d",
+            "lineageTag": "62ce8614-91a7-5947-a3fa-acd6b5c580cd",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_count",
             "dataType": "int64",
             "sourceColumn": "fraud_count",
-            "lineageTag": "89ff8374-2eff-4156-a671-21f7d473c3e2",
+            "lineageTag": "035560ef-15a2-588a-8315-ef1b518705bb",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_rate_pct",
             "dataType": "double",
             "sourceColumn": "fraud_rate_pct",
-            "lineageTag": "6a12c522-4d56-4570-831a-651be7683660",
+            "lineageTag": "b557131c-c322-5319-96db-052cc4d3c7d2",
             "summarizeBy": "sum"
           }
         ],
@@ -899,55 +899,55 @@
       },
       {
         "name": "profile_dataset_overview",
-        "lineageTag": "dbc71107-19b2-4a6d-80da-718562a590ef",
+        "lineageTag": "24a7f7ea-ce12-5a44-a530-490d3ca31d7f",
         "columns": [
           {
             "name": "txn_count",
             "dataType": "int64",
             "sourceColumn": "txn_count",
-            "lineageTag": "0773b3cc-fd3e-4af9-8f14-4e9c5e56e622",
+            "lineageTag": "fecae674-7b59-5a8d-9ac8-028d069430fe",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_count",
             "dataType": "int64",
             "sourceColumn": "fraud_count",
-            "lineageTag": "c2a3e94a-86ed-4636-8f4b-226142edbe57",
+            "lineageTag": "105c9fe7-8a49-5db2-bc49-70e964b2c124",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_rate_pct",
             "dataType": "double",
             "sourceColumn": "fraud_rate_pct",
-            "lineageTag": "e8f3cfe1-ae29-43b6-b204-a387db3975f2",
+            "lineageTag": "9ef47e23-4116-5814-af33-f7751069692f",
             "summarizeBy": "sum"
           },
           {
             "name": "total_amount",
             "dataType": "double",
             "sourceColumn": "total_amount",
-            "lineageTag": "5b57a219-1b29-45d8-927e-6ab322b9def6",
+            "lineageTag": "0d58eedc-21ae-5d45-a4d2-77982decb900",
             "summarizeBy": "sum"
           },
           {
             "name": "fraud_amount",
             "dataType": "double",
             "sourceColumn": "fraud_amount",
-            "lineageTag": "820ab304-55fe-437f-b5df-cf5261400ac4",
+            "lineageTag": "df32e70b-b104-5d61-b29a-476827f3eabf",
             "summarizeBy": "sum"
           },
           {
             "name": "first_step",
             "dataType": "int64",
             "sourceColumn": "first_step",
-            "lineageTag": "c9feeaac-2493-4477-ae0b-d3f7aa13a569",
+            "lineageTag": "0e247207-bb02-5ebc-ad17-e55b79063c30",
             "summarizeBy": "none"
           },
           {
             "name": "last_step",
             "dataType": "int64",
             "sourceColumn": "last_step",
-            "lineageTag": "7dd1bc0c-5afe-44dc-b5b7-884b48e81b64",
+            "lineageTag": "5d509a46-ccb6-544d-80ab-42d6df0e62a6",
             "summarizeBy": "none"
           }
         ],
@@ -967,7 +967,7 @@
       {
         "name": "DataFolder",
         "kind": "m",
-        "lineageTag": "2586f1de-1585-41e1-aa24-3c7674fda864",
+        "lineageTag": "ba568304-d6fb-5352-b396-cb744f782cbc",
         "expression": "\"C:\\Users\\as023\\fraud-risk-platform\\powerbi\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
       }
     ],

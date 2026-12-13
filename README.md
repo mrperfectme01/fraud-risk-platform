@@ -8,6 +8,16 @@ An end-to-end analytics platform for digital payments:
 4. **Customer 360:** a cross-sell propensity model on UCI Bank Marketing (45,211 customers) that ranks next-best-offer leads for relationship managers.
 5. **KPIs:** Power BI tables and DAX for fraud loss, false-decline rate and campaign conversion.
 
+![Fraud Risk Overview](docs/images/01_fraud_overview.png)
+
+<details>
+<summary>More dashboard pages: Fraud Patterns, Controls & Compliance, Customer 360</summary>
+
+![Fraud Patterns](docs/images/02_fraud_patterns.png)
+![Controls & Compliance](docs/images/03_controls_compliance.png)
+![Customer 360](docs/images/04_customer360.png)
+</details>
+
 ```
 raw CSV ──► prepare (HMAC pseudonymise, minimise) ──► parquet ──┬─► SQLite + SQL profiling ──► reports/sql
                                                                 ├─► fraud model + thresholds ──► models/ ──► Flask API ──► audit chain
