@@ -1,0 +1,2 @@
+txn_count,fraud_count,fraud_rate_pct,total_amount,fraud_amount,first_step,last_step
+6362620,8213,0.1291,1144392944759.77,12056415427.84,1,743

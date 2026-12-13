@@ -17,7 +17,8 @@ from .controls import CONTROLS, decide
 from .features import OUTFLOW_TYPES, TX_TYPES, build_features
 from .privacy import pseudonymise
 
-REQUIRED_NUMERIC = ["amount", "oldbalanceOrg", "newbalanceOrig", "oldbalanceDest", "newbalanceDest"]
+REQUIRED_NUMERIC = ["amount", "oldbalanceOrg", "oldbalanceDest"]
+OPTIONAL_NUMERIC = ["newbalanceOrig", "newbalanceDest"]   # post-payment; accepted, not used for decisions
 CONTROL_NAMES = {c.id: c.name for c in CONTROLS}
 
 
@@ -33,7 +34,7 @@ def validate(txn: dict) -> list[str]:
     step = txn.get("step")
     if not isinstance(step, int) or isinstance(step, bool) or step < 1:
         errors.append("step must be a positive integer (simulation hour)")
-    for f in REQUIRED_NUMERIC:
+    for f in REQUIRED_NUMERIC + [o for o in OPTIONAL_NUMERIC if o in txn]:
         v = txn.get(f)
         if not isinstance(v, (int, float)) or isinstance(v, bool) or not np.isfinite(v) or v < 0:
             errors.append(f"{f} must be a non-negative number")

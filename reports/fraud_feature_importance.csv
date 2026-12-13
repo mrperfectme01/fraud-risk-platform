@@ -1,0 +1,16 @@
+feature,importance
+orig_drained,0.8470177637657939
+amount,0.005804396977533137
+oldbalanceOrg,0.002302836055598667
+log_amount,0.0
+type_PAYMENT,0.0
+type_DEBIT,0.0
+amount_to_balance,-3.700743415417188e-17
+dest_zero_balance_pre,-3.700743415417188e-17
+type_CASH_IN,-3.700743415417188e-17
+orig_zero_balance_pre,-7.401486830834377e-17
+oldbalanceDest,-1.1102230246251565e-16
+hour_of_day,-1.1102230246251565e-16
+dest_is_merchant,-1.1102230246251565e-16
+type_CASH_OUT,-1.1102230246251565e-16
+type_TRANSFER,-1.1102230246251565e-16

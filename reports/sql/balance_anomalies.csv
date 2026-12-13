@@ -1,0 +1,6 @@
+anomaly,txns_flagged,frauds_flagged,fraud_rate_when_flagged_pct,share_of_all_fraud_pct
+orig_fully_drained,8018,8018,100.0,97.63
+orig_balance_mismatch,2500051,45,0.002,0.55
+orig_zero_balance,1308582,41,0.003,0.5
+dest_balance_not_updated,5776,4070,70.464,49.56
+dest_balance_mismatch,628237,4640,0.739,56.5

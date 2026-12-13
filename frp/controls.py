@@ -37,7 +37,7 @@ CONTROLS: list[Control] = [
             "step_up", "Authentication framework: risk-based additional factor of authentication "
                        "for high-value transactions"),
     Control("C02", "Full-balance drain",
-            f"TRANSFER/CASH_OUT taking >= {config.DRAIN_RATIO:.0%} of a non-zero balance, leaving ~0",
+            f"TRANSFER/CASH_OUT taking >= {config.DRAIN_RATIO:.0%} of the available (pre-payment) balance",
             "step_up", "Fraud risk management: monitoring of transactions for unusual behaviour"),
     Control("C03", "Velocity (soft)",
             f"> {config.VELOCITY_SOFT} outflows by one customer within the same hour",
@@ -78,14 +78,12 @@ def control_hits(df: pd.DataFrame, scores: np.ndarray, t_step_up: float, t_block
     typ = df["type"].astype(str).to_numpy()
     amt = df["amount"].to_numpy(float)
     old = df["oldbalanceOrg"].to_numpy(float)
-    new = df["newbalanceOrig"].to_numpy(float)
     big_types = np.isin(typ, ["TRANSFER", "CASH_OUT"])
     hour_cnt = df["hour_txn_count"].to_numpy() if "hour_txn_count" in df else np.zeros(len(df))
     day_cum = df["day_cum_amount"].to_numpy(float) if "day_cum_amount" in df else np.zeros(len(df))
     return {
         "C01": big_types & (amt >= config.HIGH_VALUE_LIMIT),
-        "C02": big_types & (old > 0) & (amt >= config.DRAIN_RATIO * old) & (amt <= old + 0.01)
-               & (new < 0.01),
+        "C02": big_types & (old > 0) & (amt >= config.DRAIN_RATIO * old) & (amt <= old + 0.01),
         "C03": hour_cnt > config.VELOCITY_SOFT,
         "C04": hour_cnt > config.VELOCITY_HARD,
         "C05": day_cum > config.DAILY_CUMULATIVE_LIMIT,

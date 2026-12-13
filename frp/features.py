@@ -7,19 +7,28 @@ import pandas as pd
 TX_TYPES = ["CASH_IN", "CASH_OUT", "DEBIT", "PAYMENT", "TRANSFER"]
 OUTFLOW_TYPES = ["CASH_OUT", "DEBIT", "PAYMENT", "TRANSFER"]
 
-FEATURES = ["amount", "log_amount", "oldbalanceOrg", "newbalanceOrig", "oldbalanceDest",
-            "newbalanceDest", "err_balance_orig", "err_balance_dest", "amount_to_balance",
-            "orig_drained", "orig_zero_balance", "dest_zero_both", "dest_is_merchant",
+# Production features: only what is known at authorisation time, BEFORE the payment posts.
+FEATURES = ["amount", "log_amount", "oldbalanceOrg", "oldbalanceDest", "amount_to_balance",
+            "orig_drained", "orig_zero_balance_pre", "dest_zero_balance_pre", "dest_is_merchant",
             "hour_of_day"] + [f"type_{t}" for t in TX_TYPES]
 
+# Benchmark only: adds post-transaction balances. In PaySim these encode how the simulator
+# books fraud vs legit (target leakage) and they do not exist when a real-time decision is made.
+POST_TXN_FEATURES = ["newbalanceOrig", "newbalanceDest", "err_balance_orig", "err_balance_dest",
+                     "orig_zero_balance", "dest_zero_both"]
+ALL_FEATURES = FEATURES + POST_TXN_FEATURES
 
-def build_features(df: pd.DataFrame) -> pd.DataFrame:
+
+def build_features(df: pd.DataFrame, features: list[str] = FEATURES) -> pd.DataFrame:
+    zeros = pd.Series(0.0, index=df.index)
     amt = df["amount"].astype(float)
     old_o = df["oldbalanceOrg"].astype(float)
-    new_o = df["newbalanceOrig"].astype(float)
+    new_o = df["newbalanceOrig"].astype(float) if "newbalanceOrig" in df else zeros
     old_d = df["oldbalanceDest"].astype(float)
-    new_d = df["newbalanceDest"].astype(float)
+    new_d = df["newbalanceDest"].astype(float) if "newbalanceDest" in df else zeros
     X = pd.DataFrame(index=df.index)
+    X["orig_zero_balance_pre"] = (old_o == 0).astype(np.int8)
+    X["dest_zero_balance_pre"] = (old_d == 0).astype(np.int8)
     X["amount"] = amt
     X["log_amount"] = np.log1p(amt)
     X["oldbalanceOrg"] = old_o
@@ -37,7 +46,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     typ = df["type"].astype(str)
     for t in TX_TYPES:
         X[f"type_{t}"] = (typ == t).astype(np.int8)
-    return X[FEATURES]
+    return X[features]
 
 
 def add_behavioural_state(df: pd.DataFrame) -> pd.DataFrame:

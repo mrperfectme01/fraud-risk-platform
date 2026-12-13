@@ -1,0 +1,9 @@
+control_id,control,action,rbi_area,hits,fraud_hits,legit_hits,precision,fraud_recall,legit_hit_rate,fraud_amount_hit
+C01,High-value outflow,step_up,Authentication framework: risk-based additional factor of authentication for high-value transactions,1062,400,662,0.3766,0.0998,0.000697,3413939630.41
+C02,Full-balance drain,step_up,Fraud risk management: monitoring of transactions for unusual behaviour,5500,3897,1603,0.7085,0.9723,0.001687,5356121798.22
+C03,Velocity (soft),step_up,Fraud risk management: velocity checks,0,0,0,0.0,0.0,0.0,0.0
+C04,Velocity (hard),block,Fraud risk management: velocity checks,0,0,0,0.0,0.0,0.0,0.0
+C05,Daily cumulative limit,step_up,Fraud risk management: transaction limits,23,0,23,0.0,0.0,2.4e-05,0.0
+C06,Mule-account watchlist,step_up,Fraud risk management: negative lists / beneficiary risk,4153,12,4141,0.0029,0.003,0.004357,7963273.16
+M01,ML risk score: step-up band,step_up,Fraud risk management: risk-based transaction monitoring,14682,4007,10675,0.2729,0.9998,0.011232,6323023093.64
+M02,ML risk score: block band,block,Fraud risk management: real-time declining of high-risk transactions,4961,4007,954,0.8077,0.9998,0.001004,6323023093.64

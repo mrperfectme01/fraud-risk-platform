@@ -50,6 +50,7 @@ Every report records its data source (real or synthetic) at the top.
  "nameOrig": "C840083671", "oldbalanceOrg": 181000.0, "newbalanceOrig": 0.0,
  "nameDest": "C38997010", "oldbalanceDest": 0.0, "newbalanceDest": 0.0}
 ```
+`newbalanceOrig` / `newbalanceDest` are optional. They're accepted for PaySim compatibility but not used for decisions.
 Response:
 ```json
 {"decision": "block", "risk_score": 0.921359,
@@ -72,7 +73,7 @@ Response:
 
 ### Fraud model: recall at a fixed false-positive budget
 * Out-of-time split on `step` (70/15/15), so the model always scores a later period than it was trained on.
-* Features: amount, balances, balance-arithmetic errors (`err_balance_orig/dest`), amount-to-balance ratio, drain and zero-balance flags, merchant destination, hour of day, transaction type.
+* **Pre-transaction features only:** amount, balances before the payment, amount-to-balance ratio, full-balance drain flag, zero-balance flags, merchant destination, hour of day and transaction type. Post-payment balances (`newbalanceOrig/Dest`) don't exist at decision time and leak the label in PaySim, so they appear only in a labelled, non-deployable benchmark.
 * `HistGradientBoostingClassifier` is compared against a logistic-regression baseline.
 * **Threshold tuning:** on the validation period, choose the score threshold that challenges at most **1%** of legitimate transactions (step-up) and blocks at most **0.1%** (block). Then report fraud recall at those thresholds on the untouched test period. Budgets are set in `frp/config.py` or with the `FRP_FPR_*` env vars.
 
@@ -115,21 +116,28 @@ The decision is the most severe action among the controls that fire. `reports/co
 ### Power BI
 `powerbi/data/*.csv` + `powerbi/measures.dax` + `powerbi/README.md` (step-by-step build of 4 pages: Fraud Overview, Fraud Patterns, Controls & Compliance, Customer 360).
 
-## Results from a verification run
+## Results (full PaySim, 6,362,620 transactions; UCI Bank Marketing, 45,211 customers)
 
-These numbers come from a 500k-row **synthetic** run plus the **real** UCI data. Regenerate them on the real PaySim file before quoting fraud numbers anywhere.
+Out-of-time test period: 954,393 transactions, 4,008 frauds.
 
 | Metric | Value |
 |---|---|
-| Fraud model test ROC-AUC (synthetic) | 0.996 |
-| Fraud recall @ 1% FPR / @ 0.1% FPR (synthetic) | 91.5% / 46.0% |
-| Engine false-decline rate (synthetic) | 0.11% |
-| API latency p50 / p95 | 43 ms / 49 ms |
-| Propensity hold-out ROC-AUC (**real UCI**) | 0.805 |
-| Propensity top-decile lift (**real UCI**) | 4.48× |
+| Fraud recall @ 1% / 0.1% false-positive budget | 99.98% / 99.98% |
+| Decision engine: fraud value blocked | 6.32 bn of 6.32 bn (loss 0.40 m) |
+| Decision engine: false-decline rate / step-up friction | 0.10% / 1.68% |
+| API replay of 1,000 test transactions | 100/100 fraud blocked, 0/900 legit blocked, audit chain valid |
+| Propensity hold-out ROC-AUC | 0.805 (CV-selected gradient boosting vs 0.764 logistic) |
+| Propensity top-decile lift / top-20% capture | 4.48× / 63.3% of conversions from 20% of calls |
+
+### Key findings (read before quoting the fraud numbers)
+* **PaySim fraud is mechanical.** 97.6% of frauds move the account's *exact* full balance, and no genuine TRANSFER/CASH_OUT does. Of the 195 frauds that don't, 145 are exactly 10,000,000 (the simulator's per-transfer cap) and 41 come from zero-balance accounts. Near-perfect scores are therefore a property of the simulator: any sensible model, or the single drain rule C02 (97.2% recall), gets there.
+* **Leakage was found and removed.** Post-payment balances look predictive (only 0.5% of frauds show a balance-arithmetic mismatch, against 90.6% of genuine transfers), but they don't exist when a real-time decision is made. The deployed model excludes them; the benchmark in the model card shows the leaky result for comparison.
+* **Control review.** `control_effectiveness.csv` shows the mule-watchlist control (C06) has 0.3% precision on PaySim, because destination accounts are shared with genuine payers. It adds most of the step-up friction (1.68% vs a 1.0% model budget), so the evidence supports retiring or tightening it.
+* Expect much lower numbers on real bank data; the pipeline, threshold method and controls carry over unchanged.
 
 ## Limitations
-* PaySim is simulated. Balance-error features are very strong there partly because of how the simulator writes balances, so expect lower performance on real ledgers.
+* PaySim is simulated, and its fraud follows a few fixed patterns (see Key findings).
+* The PaySim CSV used here was a public mirror (Hugging Face) of the Kaggle file (`ealaxi/paysim1`), verified by row count (6,362,620), fraud count (8,213) and flagged count (16).
 * Velocity rules rarely fire on PaySim because customer IDs seldom repeat; they matter in live traffic. In production the in-memory behaviour state would move to Redis.
 * The audit chain detects tampering but doesn't prevent it. In production, anchor head hashes to WORM storage or a SIEM.
 * Bank Marketing has a single product (term deposit), so "next-best-offer" is propensity-ranked for that product.
