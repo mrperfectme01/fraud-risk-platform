@@ -1,0 +1,7 @@
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+pyarrow>=17
+joblib>=1.4
+flask>=3.0
+pytest>=8.0

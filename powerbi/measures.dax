@@ -1,0 +1,60 @@
+// ---------- Fraud KPIs (table: fact_fraud_decisions) ----------
+Total Transactions = COUNTROWS ( fact_fraud_decisions )
+
+Fraud Transactions = CALCULATE ( [Total Transactions], fact_fraud_decisions[is_fraud] = 1 )
+
+Legit Transactions = CALCULATE ( [Total Transactions], fact_fraud_decisions[is_fraud] = 0 )
+
+Total Value = SUM ( fact_fraud_decisions[amount] )
+
+Fraud Value = CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1 )
+
+Fraud Loss =
+CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "allow" )
+
+Fraud Prevented (Blocked) =
+CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "block" )
+
+Fraud Challenged (Step-up) =
+CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = "step_up" )
+
+Fraud Loss Rate (bps) = DIVIDE ( [Fraud Loss], [Total Value] ) * 10000
+
+Fraud Interception Rate =
+DIVIDE (
+    CALCULATE ( [Fraud Transactions], fact_fraud_decisions[decision] <> "allow" ),
+    [Fraud Transactions]
+)
+
+False Decline Rate =
+DIVIDE (
+    CALCULATE ( [Legit Transactions], fact_fraud_decisions[decision] = "block" ),
+    [Legit Transactions]
+)
+
+Step-up Friction Rate =
+DIVIDE (
+    CALCULATE ( [Legit Transactions], fact_fraud_decisions[decision] = "step_up" ),
+    [Legit Transactions]
+)
+
+Block Precision =
+DIVIDE (
+    CALCULATE ( [Fraud Transactions], fact_fraud_decisions[decision] = "block" ),
+    CALCULATE ( [Total Transactions], fact_fraud_decisions[decision] = "block" )
+)
+
+// ---------- Campaign / cross-sell KPIs (table: fact_leads) ----------
+Leads = COUNTROWS ( fact_leads )
+
+Conversions = SUM ( fact_leads[converted] )
+
+Conversion Rate = DIVIDE ( [Conversions], [Leads] )
+
+Base Conversion Rate = CALCULATE ( [Conversion Rate], ALL ( fact_leads ) )
+
+Lift vs Base = DIVIDE ( [Conversion Rate], [Base Conversion Rate] )
+
+Hot Leads = CALCULATE ( [Leads], fact_leads[priority] = "Hot" )
+
+Avg Propensity = AVERAGE ( fact_leads[propensity] )
