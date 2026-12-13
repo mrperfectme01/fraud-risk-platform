@@ -13,6 +13,7 @@ import subprocess
 import sys
 import urllib.request
 import zipfile
+from pathlib import Path
 
 from . import config
 from .data_sources import find_paysim_raw, generate_synthetic_paysim
@@ -51,7 +52,8 @@ def download_paysim() -> None:
     if find_paysim_raw():
         print(f"[paysim] already present: {find_paysim_raw()}")
         return
-    kaggle = shutil.which("kaggle")
+    venv_kaggle = Path(sys.executable).parent / ("kaggle.exe" if sys.platform == "win32" else "kaggle")
+    kaggle = str(venv_kaggle) if venv_kaggle.exists() else shutil.which("kaggle")
     if not kaggle:
         sys.exit(
             "[paysim] Kaggle CLI not found. Either:\n"
