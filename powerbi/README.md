@@ -1,54 +1,48 @@
-# Power BI dashboard: build guide
+# Power BI dashboard
 
-The pipeline writes every table the dashboard needs to `powerbi/data/`. A `.pbix` file is binary
-and can't be generated from code, so you build the report once in Power BI Desktop (about 20
-minutes) and click **Refresh** after each pipeline run.
+The dashboard is a **Power BI Project** (`FraudRisk360.pbip`), generated from code by `build_pbip.py`:
 
-## 1. Load data
-Power BI Desktop → **Get data → Text/CSV** → load each file in `powerbi/data/`:
+```
+FraudRisk360.pbip                      ← double-click to open in Power BI Desktop
+FraudRisk360.SemanticModel/model.bim   ← 11 tables (Power Query over powerbi/data/*.csv) + 22 DAX measures
+FraudRisk360.Report/report.json        ← 4 report pages, 31 visuals
+theme/fraud_risk_theme.json            ← colour-blind-safe palette (optional)
+measures.dax                           ← the measures, readable
+```
 
-| Table | Grain | Used for |
-|---|---|---|
-| `fact_fraud_decisions` | one row per test-period transaction | fraud KPIs, decision mix, outcomes |
-| `fraud_kpi_daily` | one row per simulated day | trend lines |
-| `control_effectiveness` | one row per control | RBI control performance |
-| `profile_*` | SQL profiling outputs | fraud-pattern page |
-| `fact_leads` | one row per customer (ranked) | RM lead list |
-| `campaign_lift` | one row per decile | gains / lift chart |
-| `model_metrics` | key-value | KPI cards for model quality |
+## Open it (3 steps)
+1. Install **Power BI Desktop** (free) from the Microsoft Store.
+2. Double-click `FraudRisk360.pbip`, then click **Home → Refresh** to load about 1M rows from `powerbi/data/`.
+3. Optional: **View → Themes → Browse for themes** → `theme/fraud_risk_theme.json`.
 
-No relationships are required: each page uses one fact table. Optionally relate
-`fraud_kpi_daily[day]` 1→* `fact_fraud_decisions[day]`.
+Then **File → Save as** gives you a single `.pbix`, if you want one.
 
-## 2. Measures
-Create a blank table named `_Measures` (Enter data → OK), then add each measure from
-`measures.dax` (Modeling → New measure, paste one at a time).
+**If the data is in a different folder** (for example, on another PC after cloning the repo): **Home → Transform data → Edit parameters → DataFolder**, set the full path to `powerbi\data`, then click Refresh. Running `python powerbi/build_pbip.py` on that machine also resets the path.
 
-Formats: rates as percentage (2 dp), values as whole number with thousands separator.
+## Pages
 
-## 3. Pages
+| Page | Visuals |
+|---|---|
+| **Fraud Risk Overview** | KPI cards: Fraud Loss, Fraud Value Blocked, Fraud Interception Rate, False Decline Rate, Step-up Friction Rate · daily blocked-vs-lost fraud value · decision-outcome table · transaction-type slicer |
+| **Fraud Patterns (SQL)** | fraud count by type · fraud rate by amount band · fraud rate by hour · balance-anomaly table (all from `sql/fraud_profiling.sql`) |
+| **Controls & Compliance** | control-effectiveness table with RBI Master Direction mapping · fraud caught per control · legit-traffic friction per control |
+| **Customer 360 & Cross-sell** | KPI cards: Leads, Base Conversion Rate, Hot Leads, Hot Lead Conversion Rate, Hot Lead Lift · conversion by decile · gains curve · ranked RM lead table · priority slicer |
 
-**Page 1: Fraud Risk Overview**
-* Cards: Fraud Loss, Fraud Prevented (Blocked), Fraud Interception Rate, False Decline Rate, Step-up Friction Rate
-* Line chart: `fraud_kpi_daily[day]` vs fraud_loss, fraud_prevented
-* Stacked bar: `fact_fraud_decisions[type]` by `outcome`
-* Slicers: type, decision
+## Expected card values (check after Refresh)
 
-**Page 2: Fraud Patterns (SQL)**
-* Clustered bar: `profile_fraud_by_type` (fraud_rate_pct by type)
-* Column: `profile_fraud_by_amount_band` (fraud_count by amount_band)
-* Table: `profile_balance_anomalies`
-* Line: `profile_fraud_by_hour_of_day`
+| Card | Value |
+|---|---|
+| Fraud Loss | 399,045 |
+| Fraud Value Blocked | 6,323,023,094 (Power BI shows 6.32bn) |
+| Fraud Interception Rate | 99.98% |
+| False Decline Rate | 0.10% |
+| Step-up Friction Rate | 1.68% |
+| Leads / Base Conversion Rate | 45,211 / 11.70% |
+| Hot Leads / Hot Lead Conversion Rate / Hot Lead Lift | 4,522 / 50.82% / 4.34x |
 
-**Page 3: Controls & Compliance**
-* Table: `control_effectiveness` (control_id, control, action, rbi_area, hits, fraud_hits, precision, fraud_recall)
-* Bar: legit_hit_rate by control (the customer-friction cost of each control)
-
-**Page 4: Customer 360 / Cross-sell**
-* Cards: Leads, Conversion Rate, Lift vs Base (filtered to priority = Hot)
-* Combo chart: `campaign_lift[decile]`: conversion_rate (columns), cum_conversions_captured_pct (line)
-* Table: top leads from `fact_leads` sorted by rank (customer_ref, age_band, job, propensity, priority, suggested_channel)
-* Slicers: priority, job, age_band
-
-## 4. Refresh
-After `python -m frp.pipeline`, open the `.pbix` and click **Home → Refresh**.
+## Rebuild after a new pipeline run
+```powershell
+.\.venv\Scripts\python -m frp.pipeline
+.\.venv\Scripts\python powerbi\build_pbip.py   # only needed if tables or columns changed
+```
+Then click **Refresh** in Power BI Desktop. Note that `build_pbip.py` overwrites any manual layout edits you made to the report.

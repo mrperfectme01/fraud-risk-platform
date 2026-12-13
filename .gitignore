@@ -4,6 +4,9 @@ __pycache__/
 data/
 models/
 powerbi/data/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
 reports/
 *.pbix.bak
 .kaggle/

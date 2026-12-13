@@ -1,0 +1,981 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "fact_fraud_decisions",
+        "lineageTag": "f6d9bc77-7d6e-44a8-ae1b-185b1c23e310",
+        "columns": [
+          {
+            "name": "txn_key",
+            "dataType": "int64",
+            "sourceColumn": "txn_key",
+            "lineageTag": "876e1cfe-827f-4561-b3ee-dd632e5ca0b3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "step",
+            "dataType": "int64",
+            "sourceColumn": "step",
+            "lineageTag": "552dc08c-2348-42eb-adde-32b4f28afa85",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "lineageTag": "6b6abe56-d4d7-4c6e-8ed2-cceaf3856af2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "amount",
+            "dataType": "double",
+            "sourceColumn": "amount",
+            "lineageTag": "ab490ff4-b9c8-4d31-9143-02b991a8aad5",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "customer_ref",
+            "dataType": "string",
+            "sourceColumn": "customer_ref",
+            "lineageTag": "edb509ec-e138-48fa-bcc6-3b00d0db55b8",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_fraud",
+            "dataType": "int64",
+            "sourceColumn": "is_fraud",
+            "lineageTag": "ef69a1b2-afd3-45b0-b8e4-3b9353e34425",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_score",
+            "dataType": "double",
+            "sourceColumn": "risk_score",
+            "lineageTag": "e38c2626-6645-4b48-84af-a65931dcdb81",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "decision",
+            "dataType": "string",
+            "sourceColumn": "decision",
+            "lineageTag": "34548226-862b-430b-ae21-91b99395be4b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reasons",
+            "dataType": "string",
+            "sourceColumn": "reasons",
+            "lineageTag": "f8b53e87-c3f5-4be3-b547-ceaf432475cf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day",
+            "dataType": "int64",
+            "sourceColumn": "day",
+            "lineageTag": "4eb34809-775e-4212-a853-ce87ab201e48",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour_of_day",
+            "dataType": "int64",
+            "sourceColumn": "hour_of_day",
+            "lineageTag": "c508875f-d537-42dd-a5b0-4cfea4a04682",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "outcome",
+            "dataType": "string",
+            "sourceColumn": "outcome",
+            "lineageTag": "493a16cc-4439-4cac-929a-4d8d1b3da2e9",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_fraud_decisions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_fraud_decisions.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"txn_key\", Int64.Type}, {\"step\", Int64.Type}, {\"type\", type text}, {\"amount\", type number}, {\"customer_ref\", type text}, {\"is_fraud\", Int64.Type}, {\"risk_score\", type number}, {\"decision\", type text}, {\"reasons\", type text}, {\"day\", Int64.Type}, {\"hour_of_day\", Int64.Type}, {\"outcome\", type text}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Transactions",
+            "expression": "COUNTROWS ( fact_fraud_decisions )",
+            "formatString": "#,0",
+            "lineageTag": "98e2d8a3-3ed4-42aa-a356-0d6db90dfffd"
+          },
+          {
+            "name": "Fraud Transactions",
+            "expression": "CALCULATE ( [Total Transactions], fact_fraud_decisions[is_fraud] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "53698658-3ed6-4dd0-8bd9-eebd2c838d6c"
+          },
+          {
+            "name": "Legit Transactions",
+            "expression": "CALCULATE ( [Total Transactions], fact_fraud_decisions[is_fraud] = 0 )",
+            "formatString": "#,0",
+            "lineageTag": "23a17714-2962-4ac8-b506-361d6c53ed40"
+          },
+          {
+            "name": "Total Value",
+            "expression": "SUM ( fact_fraud_decisions[amount] )",
+            "formatString": "#,0",
+            "lineageTag": "d62cbc3c-90ae-402c-a911-8e46ab62eb42"
+          },
+          {
+            "name": "Fraud Value",
+            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "afad548e-9e81-4b5d-9599-d539e3c0a1e5"
+          },
+          {
+            "name": "Fraud Loss",
+            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"allow\" )",
+            "formatString": "#,0",
+            "lineageTag": "ce2758fb-ad7b-439a-9b76-98304ae5cdfa"
+          },
+          {
+            "name": "Fraud Value Blocked",
+            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"block\" )",
+            "formatString": "#,0",
+            "lineageTag": "84599e9b-5a74-4b63-be32-5131cb4fb6f5"
+          },
+          {
+            "name": "Fraud Value Challenged",
+            "expression": "CALCULATE ( [Total Value], fact_fraud_decisions[is_fraud] = 1, fact_fraud_decisions[decision] = \"step_up\" )",
+            "formatString": "#,0",
+            "lineageTag": "0a9208b3-007c-404e-8ce2-2386c4f33393"
+          },
+          {
+            "name": "Fraud Loss Rate (bps)",
+            "expression": "DIVIDE ( [Fraud Loss], [Total Value] ) * 10000",
+            "formatString": "0.000",
+            "lineageTag": "19373d26-6623-4806-b723-48e1021e8dfa"
+          },
+          {
+            "name": "Fraud Interception Rate",
+            "expression": "DIVIDE ( CALCULATE ( [Fraud Transactions], fact_fraud_decisions[decision] <> \"allow\" ), [Fraud Transactions] )",
+            "formatString": "0.00%",
+            "lineageTag": "fde46cfc-eca2-4f96-9fb5-e196524050a6"
+          },
+          {
+            "name": "False Decline Rate",
+            "expression": "DIVIDE ( CALCULATE ( [Legit Transactions], fact_fraud_decisions[decision] = \"block\" ), [Legit Transactions] )",
+            "formatString": "0.00%",
+            "lineageTag": "6dc86b42-6265-47c3-be5d-927756ccd6b4"
+          },
+          {
+            "name": "Step-up Friction Rate",
+            "expression": "DIVIDE ( CALCULATE ( [Legit Transactions], fact_fraud_decisions[decision] = \"step_up\" ), [Legit Transactions] )",
+            "formatString": "0.00%",
+            "lineageTag": "afe0d14f-fa20-4de3-b840-1b4c7168ec31"
+          },
+          {
+            "name": "Block Precision",
+            "expression": "DIVIDE ( CALCULATE ( [Fraud Transactions], fact_fraud_decisions[decision] = \"block\" ), CALCULATE ( [Total Transactions], fact_fraud_decisions[decision] = \"block\" ) )",
+            "formatString": "0.00%",
+            "lineageTag": "4fd82561-406c-4d34-834d-b97034844066"
+          }
+        ]
+      },
+      {
+        "name": "fraud_kpi_daily",
+        "lineageTag": "ec78f43c-b96d-4396-a737-a0709d070867",
+        "columns": [
+          {
+            "name": "day",
+            "dataType": "int64",
+            "sourceColumn": "day",
+            "lineageTag": "b8b829db-f9b8-4eec-abfe-88efecdc6686",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "txns",
+            "dataType": "int64",
+            "sourceColumn": "txns",
+            "lineageTag": "592555aa-1627-4c5b-9ca1-3f1208f3d21b",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_txns",
+            "dataType": "int64",
+            "sourceColumn": "fraud_txns",
+            "lineageTag": "da81c8ee-6cf3-4c0b-8b92-ceaa0dbf4dec",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "legit_txns",
+            "dataType": "int64",
+            "sourceColumn": "legit_txns",
+            "lineageTag": "348923d1-693d-49c5-9229-cfd25e399c42",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_amount",
+            "dataType": "double",
+            "sourceColumn": "fraud_amount",
+            "lineageTag": "5297ddc4-5284-42f2-a9ee-68cf6e65f2c6",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_loss",
+            "dataType": "double",
+            "sourceColumn": "fraud_loss",
+            "lineageTag": "50ec2bc6-7e7a-4fe8-b0cb-a928b713f66d",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_prevented",
+            "dataType": "double",
+            "sourceColumn": "fraud_prevented",
+            "lineageTag": "fff3d406-57c0-4383-9c5c-1a185eb42428",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_challenged",
+            "dataType": "double",
+            "sourceColumn": "fraud_challenged",
+            "lineageTag": "96f7e996-57ca-4073-9d77-a75d2ef4fe55",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "legit_declined",
+            "dataType": "int64",
+            "sourceColumn": "legit_declined",
+            "lineageTag": "b08b34ad-fa65-4601-819b-72181916ebec",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "legit_challenged",
+            "dataType": "int64",
+            "sourceColumn": "legit_challenged",
+            "lineageTag": "f0b022d9-aaae-4285-b0ca-d4d1fe60d3fe",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "false_decline_rate",
+            "dataType": "double",
+            "sourceColumn": "false_decline_rate",
+            "lineageTag": "a20b9021-51bc-4a9e-bd4e-422f4658f162",
+            "summarizeBy": "sum",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "fraud_loss_rate_bps",
+            "dataType": "double",
+            "sourceColumn": "fraud_loss_rate_bps",
+            "lineageTag": "b8e8ce78-dc82-4ad5-ab8c-c7cbf012d98a",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fraud_kpi_daily",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\fraud_kpi_daily.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"day\", Int64.Type}, {\"txns\", Int64.Type}, {\"fraud_txns\", Int64.Type}, {\"legit_txns\", Int64.Type}, {\"fraud_amount\", type number}, {\"fraud_loss\", type number}, {\"fraud_prevented\", type number}, {\"fraud_challenged\", type number}, {\"legit_declined\", Int64.Type}, {\"legit_challenged\", Int64.Type}, {\"false_decline_rate\", type number}, {\"fraud_loss_rate_bps\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "control_effectiveness",
+        "lineageTag": "9208725a-dced-4348-a2db-f62c52d04982",
+        "columns": [
+          {
+            "name": "control_id",
+            "dataType": "string",
+            "sourceColumn": "control_id",
+            "lineageTag": "6da4dadf-9b7a-4b46-8dcc-ce71b900c0e9",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "control",
+            "dataType": "string",
+            "sourceColumn": "control",
+            "lineageTag": "3590a000-366c-4893-b2dd-290a97ad5e08",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "action",
+            "dataType": "string",
+            "sourceColumn": "action",
+            "lineageTag": "f25bb39a-9fb3-4c44-9102-6504f2a2e0cd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rbi_area",
+            "dataType": "string",
+            "sourceColumn": "rbi_area",
+            "lineageTag": "64d62d91-9ecb-4ffe-99f9-61341a6650eb",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hits",
+            "dataType": "int64",
+            "sourceColumn": "hits",
+            "lineageTag": "ee4db8d4-06cc-44e9-9a45-6ccb7a15217f",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_hits",
+            "dataType": "int64",
+            "sourceColumn": "fraud_hits",
+            "lineageTag": "226baa0e-a61e-4563-ad8f-fdaa3dfba4a3",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "legit_hits",
+            "dataType": "int64",
+            "sourceColumn": "legit_hits",
+            "lineageTag": "11402f98-b434-405b-90b2-e81517b65d4d",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "precision",
+            "dataType": "double",
+            "sourceColumn": "precision",
+            "lineageTag": "94ec2494-617f-45fc-a3e4-c8e63573a6ec",
+            "summarizeBy": "sum",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "fraud_recall",
+            "dataType": "double",
+            "sourceColumn": "fraud_recall",
+            "lineageTag": "32844cb5-5779-43dc-abe5-2e1560958ba8",
+            "summarizeBy": "sum",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "legit_hit_rate",
+            "dataType": "double",
+            "sourceColumn": "legit_hit_rate",
+            "lineageTag": "2e171cb9-d98c-48df-bd2a-a8478d92e64b",
+            "summarizeBy": "sum",
+            "formatString": "0.0000%"
+          },
+          {
+            "name": "fraud_amount_hit",
+            "dataType": "double",
+            "sourceColumn": "fraud_amount_hit",
+            "lineageTag": "a62957a7-33c4-4f97-8450-bd8cf7bf7ec9",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "control_effectiveness",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\control_effectiveness.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"control_id\", type text}, {\"control\", type text}, {\"action\", type text}, {\"rbi_area\", type text}, {\"hits\", Int64.Type}, {\"fraud_hits\", Int64.Type}, {\"legit_hits\", Int64.Type}, {\"precision\", type number}, {\"fraud_recall\", type number}, {\"legit_hit_rate\", type number}, {\"fraud_amount_hit\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_leads",
+        "lineageTag": "9da5c491-6981-4a33-ba03-621bbd1e6e3a",
+        "columns": [
+          {
+            "name": "customer_ref",
+            "dataType": "string",
+            "sourceColumn": "customer_ref",
+            "lineageTag": "6899ce53-6c7a-485a-b4e2-53ce0ab9c1be",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "job",
+            "dataType": "string",
+            "sourceColumn": "job",
+            "lineageTag": "3dc77ea6-252e-4e92-a053-047cd0ae697b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "balance",
+            "dataType": "int64",
+            "sourceColumn": "balance",
+            "lineageTag": "b1c42064-3755-40d1-b3b7-28fb470bbb44",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "housing",
+            "dataType": "string",
+            "sourceColumn": "housing",
+            "lineageTag": "fd602c1b-1a77-4d0d-8d21-3d4e828e44c9",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "loan",
+            "dataType": "string",
+            "sourceColumn": "loan",
+            "lineageTag": "8d2d0261-b467-4e9c-8004-e85597dea920",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_band",
+            "dataType": "string",
+            "sourceColumn": "age_band",
+            "lineageTag": "6fa5371a-dc09-40da-a317-d074eacf4aff",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "propensity",
+            "dataType": "double",
+            "sourceColumn": "propensity",
+            "lineageTag": "3feda4de-8911-4c5f-8411-9f77c2cc3faf",
+            "summarizeBy": "sum",
+            "formatString": "0.000"
+          },
+          {
+            "name": "converted",
+            "dataType": "int64",
+            "sourceColumn": "converted",
+            "lineageTag": "340f5715-0d3a-4b68-b0ce-7db6245131d6",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rank",
+            "dataType": "int64",
+            "sourceColumn": "rank",
+            "lineageTag": "a41904e4-be74-4503-9cbc-6df4cb5fbbdf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "decile",
+            "dataType": "int64",
+            "sourceColumn": "decile",
+            "lineageTag": "48b5d33f-d61b-4c0b-b93a-2f791bbac71b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "priority",
+            "dataType": "string",
+            "sourceColumn": "priority",
+            "lineageTag": "de5147a4-a205-41f2-809c-5b120e078842",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "next_best_offer",
+            "dataType": "string",
+            "sourceColumn": "next_best_offer",
+            "lineageTag": "b6a7818f-7e5d-44e1-b66a-36b885e0d23f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "suggested_channel",
+            "dataType": "string",
+            "sourceColumn": "suggested_channel",
+            "lineageTag": "79a3a818-9378-4f96-875c-779895241913",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_campaign_success",
+            "dataType": "int64",
+            "sourceColumn": "prior_campaign_success",
+            "lineageTag": "9a622e2f-32ce-40e4-b36f-60cbceb05f12",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_leads",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_leads.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"customer_ref\", type text}, {\"job\", type text}, {\"balance\", Int64.Type}, {\"housing\", type text}, {\"loan\", type text}, {\"age_band\", type text}, {\"propensity\", type number}, {\"converted\", Int64.Type}, {\"rank\", Int64.Type}, {\"decile\", Int64.Type}, {\"priority\", type text}, {\"next_best_offer\", type text}, {\"suggested_channel\", type text}, {\"prior_campaign_success\", Int64.Type}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Leads",
+            "expression": "COUNTROWS ( fact_leads )",
+            "formatString": "#,0",
+            "lineageTag": "77c52196-c5bf-4367-a4d7-07c3c465814d"
+          },
+          {
+            "name": "Conversions",
+            "expression": "SUM ( fact_leads[converted] )",
+            "formatString": "#,0",
+            "lineageTag": "6d4defb9-2654-4f37-b64f-53d1472e9b38"
+          },
+          {
+            "name": "Conversion Rate",
+            "expression": "DIVIDE ( [Conversions], [Leads] )",
+            "formatString": "0.00%",
+            "lineageTag": "5d9315a3-5a6e-4bfd-ade0-251a528477ef"
+          },
+          {
+            "name": "Base Conversion Rate",
+            "expression": "CALCULATE ( [Conversion Rate], ALL ( fact_leads ) )",
+            "formatString": "0.00%",
+            "lineageTag": "ec5ea95d-64e1-431b-9cf1-871f3ab2aef0"
+          },
+          {
+            "name": "Lift vs Base",
+            "expression": "DIVIDE ( [Conversion Rate], [Base Conversion Rate] )",
+            "formatString": "0.00\"x\"",
+            "lineageTag": "ef50b2b7-057e-486a-a58e-4b2959fb2880"
+          },
+          {
+            "name": "Hot Leads",
+            "expression": "CALCULATE ( [Leads], fact_leads[priority] = \"Hot\" )",
+            "formatString": "#,0",
+            "lineageTag": "4755edd4-1e7b-43dc-b809-853defa417a4"
+          },
+          {
+            "name": "Hot Lead Conversion Rate",
+            "expression": "CALCULATE ( [Conversion Rate], fact_leads[priority] = \"Hot\" )",
+            "formatString": "0.00%",
+            "lineageTag": "25a542be-0487-453b-86c3-30d531c6394c"
+          },
+          {
+            "name": "Hot Lead Lift",
+            "expression": "DIVIDE ( [Hot Lead Conversion Rate], [Base Conversion Rate] )",
+            "formatString": "0.00\"x\"",
+            "lineageTag": "4f136b76-465f-462e-9670-29ef61c01a0b"
+          },
+          {
+            "name": "Avg Propensity",
+            "expression": "AVERAGE ( fact_leads[propensity] )",
+            "formatString": "0.000",
+            "lineageTag": "52f40aa4-7b48-47fe-9b1d-4d4ce2f7f197"
+          }
+        ]
+      },
+      {
+        "name": "campaign_lift",
+        "lineageTag": "fd41b836-862e-4b19-840d-3ae1f093ab45",
+        "columns": [
+          {
+            "name": "decile",
+            "dataType": "int64",
+            "sourceColumn": "decile",
+            "lineageTag": "e87a64a5-083f-4d8e-b362-3bd5f46d75ab",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customers",
+            "dataType": "int64",
+            "sourceColumn": "customers",
+            "lineageTag": "4373e3b7-9197-415e-b0fb-bf877710609a",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "conversions",
+            "dataType": "int64",
+            "sourceColumn": "conversions",
+            "lineageTag": "13f90e93-27d1-40bd-952b-b0665fa05fb5",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "min_score",
+            "dataType": "double",
+            "sourceColumn": "min_score",
+            "lineageTag": "e16bab68-c356-40de-8c4d-0a0174c9b5b3",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "max_score",
+            "dataType": "double",
+            "sourceColumn": "max_score",
+            "lineageTag": "880fcf75-0763-4109-a352-bb63cfa84026",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "conversion_rate",
+            "dataType": "double",
+            "sourceColumn": "conversion_rate",
+            "lineageTag": "7a17a774-cf65-44b1-941e-34f9ad926a94",
+            "summarizeBy": "sum",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "lift",
+            "dataType": "double",
+            "sourceColumn": "lift",
+            "lineageTag": "8d66a365-ddec-4354-91b5-30ca1e45386f",
+            "summarizeBy": "sum",
+            "formatString": "0.00\"x\""
+          },
+          {
+            "name": "cum_customers_pct",
+            "dataType": "double",
+            "sourceColumn": "cum_customers_pct",
+            "lineageTag": "3d42720a-645a-4b49-9bfa-383dbca94dfa",
+            "summarizeBy": "sum",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "cum_conversions_captured_pct",
+            "dataType": "double",
+            "sourceColumn": "cum_conversions_captured_pct",
+            "lineageTag": "ce457cbe-a744-4f3e-844a-a2d8757ae9ee",
+            "summarizeBy": "sum",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "campaign_lift",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\campaign_lift.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"decile\", Int64.Type}, {\"customers\", Int64.Type}, {\"conversions\", Int64.Type}, {\"min_score\", type number}, {\"max_score\", type number}, {\"conversion_rate\", type number}, {\"lift\", type number}, {\"cum_customers_pct\", type number}, {\"cum_conversions_captured_pct\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "model_metrics",
+        "lineageTag": "981e6c6e-367a-4766-a269-a002e7e2285a",
+        "columns": [
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "lineageTag": "dc3726f6-6647-438c-afcb-70aa9cfa1f08",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "lineageTag": "d042c296-bb37-4e1e-ac5b-fe2d3cb71c58",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value",
+            "dataType": "double",
+            "sourceColumn": "value",
+            "lineageTag": "f38df73f-7bb1-4651-a890-95c79e291bda",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "model_metrics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\model_metrics.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"model\", type text}, {\"metric\", type text}, {\"value\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "profile_fraud_by_type",
+        "lineageTag": "4ce51e47-0e5c-4b99-8fe9-f72f367384f7",
+        "columns": [
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "lineageTag": "d177c31e-46ad-4b9f-ac1d-804662b23ed7",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "txn_count",
+            "dataType": "int64",
+            "sourceColumn": "txn_count",
+            "lineageTag": "88ebb8fd-0a3f-4ca0-ba5d-e2da955743a6",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_count",
+            "dataType": "int64",
+            "sourceColumn": "fraud_count",
+            "lineageTag": "05c44b08-c1fd-4a06-a7dd-2699b4f2435e",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "fraud_rate_pct",
+            "lineageTag": "14b060ca-fd5e-4e50-b4bf-faa2e4968d18",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_amount",
+            "dataType": "double",
+            "sourceColumn": "total_amount",
+            "lineageTag": "5e0b7f43-fd22-41e6-87a1-a58c482c975a",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_amount",
+            "dataType": "double",
+            "sourceColumn": "fraud_amount",
+            "lineageTag": "1170f0f7-e9f4-4993-a7b0-b44297ed3b8d",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "avg_fraud_amount",
+            "dataType": "double",
+            "sourceColumn": "avg_fraud_amount",
+            "lineageTag": "1932766f-d104-4567-b2ed-e83129e4b4e0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "avg_legit_amount",
+            "dataType": "double",
+            "sourceColumn": "avg_legit_amount",
+            "lineageTag": "9e83b8c4-71b7-4cf3-8d38-2b9de874ac98",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "profile_fraud_by_type",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\profile_fraud_by_type.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"type\", type text}, {\"txn_count\", Int64.Type}, {\"fraud_count\", Int64.Type}, {\"fraud_rate_pct\", type number}, {\"total_amount\", type number}, {\"fraud_amount\", type number}, {\"avg_fraud_amount\", type number}, {\"avg_legit_amount\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "profile_fraud_by_amount_band",
+        "lineageTag": "e606ce41-958b-4ea8-bbff-de555530d085",
+        "columns": [
+          {
+            "name": "amount_band",
+            "dataType": "string",
+            "sourceColumn": "amount_band",
+            "lineageTag": "b5931da7-0ef6-40b0-afc3-76aa943dfaef",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "txn_count",
+            "dataType": "int64",
+            "sourceColumn": "txn_count",
+            "lineageTag": "e835cae5-7130-48c3-af04-297c018528b2",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_count",
+            "dataType": "int64",
+            "sourceColumn": "fraud_count",
+            "lineageTag": "394839c1-6fea-4425-887b-c94ff4e3b453",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "fraud_rate_pct",
+            "lineageTag": "ed23eddf-341a-4573-9006-1dd78a750b9d",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_amount",
+            "dataType": "double",
+            "sourceColumn": "fraud_amount",
+            "lineageTag": "9bd6cad6-c646-43f7-add5-dc136dbe01be",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "profile_fraud_by_amount_band",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\profile_fraud_by_amount_band.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"amount_band\", type text}, {\"txn_count\", Int64.Type}, {\"fraud_count\", Int64.Type}, {\"fraud_rate_pct\", type number}, {\"fraud_amount\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "profile_balance_anomalies",
+        "lineageTag": "76f07eef-c1f0-44c5-9ffc-e3f649f87e7f",
+        "columns": [
+          {
+            "name": "anomaly",
+            "dataType": "string",
+            "sourceColumn": "anomaly",
+            "lineageTag": "80a0aa0d-ab40-49e6-8a08-ebd0f1a98f14",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "txns_flagged",
+            "dataType": "int64",
+            "sourceColumn": "txns_flagged",
+            "lineageTag": "9da7ae0e-56ab-4319-ba52-6788581eca49",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "frauds_flagged",
+            "dataType": "int64",
+            "sourceColumn": "frauds_flagged",
+            "lineageTag": "1ee2cbb1-e7b5-4cf7-9c68-32023a8034e3",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_rate_when_flagged_pct",
+            "dataType": "double",
+            "sourceColumn": "fraud_rate_when_flagged_pct",
+            "lineageTag": "3a0cc8c5-fda6-4599-8da1-9b2d40878225",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "share_of_all_fraud_pct",
+            "dataType": "double",
+            "sourceColumn": "share_of_all_fraud_pct",
+            "lineageTag": "7ecad3cb-cccb-4b50-9ddc-6fdf75495bac",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "profile_balance_anomalies",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\profile_balance_anomalies.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"anomaly\", type text}, {\"txns_flagged\", Int64.Type}, {\"frauds_flagged\", Int64.Type}, {\"fraud_rate_when_flagged_pct\", type number}, {\"share_of_all_fraud_pct\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "profile_fraud_by_hour_of_day",
+        "lineageTag": "d3c35dec-44aa-4b88-814e-619c24df5acc",
+        "columns": [
+          {
+            "name": "hour_of_day",
+            "dataType": "int64",
+            "sourceColumn": "hour_of_day",
+            "lineageTag": "e427d4bb-dec6-45d4-af19-62d2fcfb18c3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "txn_count",
+            "dataType": "int64",
+            "sourceColumn": "txn_count",
+            "lineageTag": "9a7d1623-dab6-4489-990d-ddf98f7c6c8d",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_count",
+            "dataType": "int64",
+            "sourceColumn": "fraud_count",
+            "lineageTag": "89ff8374-2eff-4156-a671-21f7d473c3e2",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "fraud_rate_pct",
+            "lineageTag": "6a12c522-4d56-4570-831a-651be7683660",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "profile_fraud_by_hour_of_day",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\profile_fraud_by_hour_of_day.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"hour_of_day\", Int64.Type}, {\"txn_count\", Int64.Type}, {\"fraud_count\", Int64.Type}, {\"fraud_rate_pct\", type number}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "profile_dataset_overview",
+        "lineageTag": "dbc71107-19b2-4a6d-80da-718562a590ef",
+        "columns": [
+          {
+            "name": "txn_count",
+            "dataType": "int64",
+            "sourceColumn": "txn_count",
+            "lineageTag": "0773b3cc-fd3e-4af9-8f14-4e9c5e56e622",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_count",
+            "dataType": "int64",
+            "sourceColumn": "fraud_count",
+            "lineageTag": "c2a3e94a-86ed-4636-8f4b-226142edbe57",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_rate_pct",
+            "dataType": "double",
+            "sourceColumn": "fraud_rate_pct",
+            "lineageTag": "e8f3cfe1-ae29-43b6-b204-a387db3975f2",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "total_amount",
+            "dataType": "double",
+            "sourceColumn": "total_amount",
+            "lineageTag": "5b57a219-1b29-45d8-927e-6ab322b9def6",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fraud_amount",
+            "dataType": "double",
+            "sourceColumn": "fraud_amount",
+            "lineageTag": "820ab304-55fe-437f-b5df-cf5261400ac4",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "first_step",
+            "dataType": "int64",
+            "sourceColumn": "first_step",
+            "lineageTag": "c9feeaac-2493-4477-ae0b-d3f7aa13a569",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "last_step",
+            "dataType": "int64",
+            "sourceColumn": "last_step",
+            "lineageTag": "7dd1bc0c-5afe-44dc-b5b7-884b48e81b64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "profile_dataset_overview",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Source = Csv.Document(File.Contents(DataFolder & \"\\profile_dataset_overview.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Promoted, {{\"txn_count\", Int64.Type}, {\"fraud_count\", Int64.Type}, {\"fraud_rate_pct\", type number}, {\"total_amount\", type number}, {\"fraud_amount\", type number}, {\"first_step\", Int64.Type}, {\"last_step\", Int64.Type}}, \"en-US\")\nin\n    Typed"
+            }
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "lineageTag": "2586f1de-1585-41e1-aa24-3c7674fda864",
+        "expression": "\"C:\\Users\\as023\\fraud-risk-platform\\powerbi\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"fact_fraud_decisions\", \"fraud_kpi_daily\", \"control_effectiveness\", \"fact_leads\", \"campaign_lift\", \"model_metrics\", \"profile_fraud_by_type\", \"profile_fraud_by_amount_band\", \"profile_balance_anomalies\", \"profile_fraud_by_hour_of_day\", \"profile_dataset_overview\"]"
+      }
+    ]
+  }
+}
