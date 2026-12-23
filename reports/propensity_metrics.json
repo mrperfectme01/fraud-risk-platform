@@ -1,0 +1,18 @@
+{
+  "selected_model": "gbm",
+  "cv": {
+    "logreg": {
+      "cv_roc_auc": 0.7636040900571452,
+      "cv_pr_auc": 0.39745088134927614
+    },
+    "gbm": {
+      "cv_roc_auc": 0.7971607931110118,
+      "cv_pr_auc": 0.4421647667650279
+    }
+  },
+  "holdout_roc_auc": 0.8050391033281922,
+  "holdout_pr_auc": 0.46733969198687264,
+  "base_conversion_rate": 0.11698480458295547,
+  "holdout_top_decile_lift": 4.4766859183907926,
+  "holdout_top_2_deciles_capture": 0.6332703213610587
+}

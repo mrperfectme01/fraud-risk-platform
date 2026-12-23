@@ -71,7 +71,22 @@ def main() -> None:
     res = pd.DataFrame(results)
     print(pd.crosstab(res["isFraud"].map({0: "legit", 1: "fraud"}), res["decision"], margins=True))
     print(f"\nlatency ms: p50 {res.latency_ms.median():.1f}  p95 {res.latency_ms.quantile(0.95):.1f}")
-    print("audit chain:", verify())
+    audit = verify()
+    print("audit chain:", audit)
+    health = (json.loads(urllib.request.urlopen(a.url + "/health").read()) if a.url
+              else client.get("/health").get_json())
+    fraud, legit = res["isFraud"] == 1, res["isFraud"] == 0
+    out = {"model_version": health["model_version"], "mode": "http" if a.url else "in-process", "n": len(res),
+           "fraud": int(fraud.sum()), "legit": int(legit.sum()),
+           "fraud_blocked": int((fraud & (res.decision == "block")).sum()),
+           "fraud_stepped_up": int((fraud & (res.decision == "step_up")).sum()),
+           "fraud_allowed": int((fraud & (res.decision == "allow")).sum()),
+           "legit_blocked": int((legit & (res.decision == "block")).sum()),
+           "legit_stepped_up": int((legit & (res.decision == "step_up")).sum()),
+           "latency_ms_p50": float(res.latency_ms.median()), "latency_ms_p95": float(res.latency_ms.quantile(0.95)),
+           "audit_valid": bool(audit["valid"]), "audit_entries": int(audit["entries"])}
+    (config.REPORTS / "api_replay.json").write_text(json.dumps(out, indent=2))
+    print(f"saved {config.REPORTS / 'api_replay.json'}")
 
 
 if __name__ == "__main__":

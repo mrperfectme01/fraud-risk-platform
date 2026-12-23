@@ -1,0 +1,16 @@
+{
+  "model_version": "9d3749cfc7b9",
+  "mode": "in-process",
+  "n": 1000,
+  "fraud": 100,
+  "legit": 900,
+  "fraud_blocked": 100,
+  "fraud_stepped_up": 0,
+  "fraud_allowed": 0,
+  "legit_blocked": 1,
+  "legit_stepped_up": 9,
+  "latency_ms_p50": 73.14,
+  "latency_ms_p95": 76.15100000000001,
+  "audit_valid": true,
+  "audit_entries": 2000
+}

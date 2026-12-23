@@ -1,0 +1,11 @@
+{
+  "rows": 6362620,
+  "frauds": 8213,
+  "fraud_drain_share": 0.976257153293559,
+  "legit_transfer_cashout_drains": 0,
+  "non_drain_frauds": 195,
+  "non_drain_frauds_at_10m_cap": 145,
+  "non_drain_frauds_zero_balance": 41,
+  "post_payment_mismatch_share_fraud": 0.005479118470717156,
+  "post_payment_mismatch_share_legit_transfer_cashout": 0.9050791471713087
+}

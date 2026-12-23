@@ -104,6 +104,7 @@ def run() -> None:
     res["lift_holdout"].to_csv(config.REPORTS / "propensity_lift_holdout.csv", index=False)
     res["lift_all_oof"].to_csv(config.REPORTS / "propensity_lift_oof.csv", index=False)
     (config.MODEL_DIR / "propensity_meta.json").write_text(json.dumps(res["metrics"], indent=2, default=float))
+    (config.REPORTS / "propensity_metrics.json").write_text(json.dumps(res["metrics"], indent=2, default=float))
     m = res["metrics"]
     lt = res["lift_holdout"]
     lines = "\n".join(f"| {int(r.decile)} | {int(r.customers):,} | {int(r.conversions):,} | "

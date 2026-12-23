@@ -18,6 +18,24 @@ POST_TXN_FEATURES = ["newbalanceOrig", "newbalanceDest", "err_balance_orig", "er
                      "orig_zero_balance", "dest_zero_both"]
 ALL_FEATURES = FEATURES + POST_TXN_FEATURES
 
+# Ablations. PaySim fraud almost always moves the account's exact full balance, so these sets
+# remove that giveaway to show what the model learns without it.
+DRAIN_FEATURES = ["orig_drained", "amount_to_balance"]          # encode amount == balance directly
+ORIGIN_BALANCE_FEATURES = ["oldbalanceOrg", "orig_zero_balance_pre"]  # needed to reconstruct it
+FEATURES_NO_DRAIN = [f for f in FEATURES if f not in DRAIN_FEATURES]
+FEATURES_NO_ORIGIN_BALANCE = [f for f in FEATURES_NO_DRAIN if f not in ORIGIN_BALANCE_FEATURES]
+
+
+def drained_mask(df: pd.DataFrame) -> np.ndarray:
+    """True where the payment moves the origin account's exact available balance."""
+    old = df["oldbalanceOrg"].to_numpy(float)
+    return (old > 0) & (np.abs(df["amount"].to_numpy(float) - old) < 0.01)
+
+
+def hard_fraud_mask(df: pd.DataFrame) -> np.ndarray:
+    """Fraud that does NOT follow the full-balance-drain pattern."""
+    return (df["isFraud"].to_numpy() == 1) & ~drained_mask(df)
+
 
 def build_features(df: pd.DataFrame, features: list[str] = FEATURES) -> pd.DataFrame:
     zeros = pd.Series(0.0, index=df.index)

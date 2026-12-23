@@ -44,6 +44,15 @@ DRAIN_RATIO = 0.95
 
 RANDOM_STATE = 42
 
+# LightGBM production model. Trees stop early on validation log-loss (weighted like training).
+LGBM_PARAMS = dict(n_estimators=2000, learning_rate=0.1, num_leaves=63, min_child_samples=100,
+                   subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0,
+                   random_state=RANDOM_STATE, verbose=-1)
+LGBM_EARLY_STOPPING_ROUNDS = 50
+# Class-imbalance candidates for scale_pos_weight: "1", "sqrt" (sqrt of legit:fraud) or "ratio".
+# The one with the best validation recall at the block budget is used.
+IMBALANCE_CANDIDATES = ("1", "sqrt", "ratio")
+
 
 def ensure_dirs() -> None:
     for d in (DATA_RAW, DATA_PROCESSED, AUDIT_DIR, REPORTS, POWERBI_DATA, MODEL_DIR):

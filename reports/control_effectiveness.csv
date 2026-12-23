@@ -5,5 +5,5 @@ C03,Velocity (soft),step_up,Fraud risk management: velocity checks,0,0,0,0.0,0.0
 C04,Velocity (hard),block,Fraud risk management: velocity checks,0,0,0,0.0,0.0,0.0,0.0
 C05,Daily cumulative limit,step_up,Fraud risk management: transaction limits,23,0,23,0.0,0.0,2.4e-05,0.0
 C06,Mule-account watchlist,step_up,Fraud risk management: negative lists / beneficiary risk,4153,12,4141,0.0029,0.003,0.004357,7963273.16
-M01,ML risk score: step-up band,step_up,Fraud risk management: risk-based transaction monitoring,14682,4007,10675,0.2729,0.9998,0.011232,6323023093.64
-M02,ML risk score: block band,block,Fraud risk management: real-time declining of high-risk transactions,4961,4007,954,0.8077,0.9998,0.001004,6323023093.64
+M01,ML risk score: step-up band,step_up,Fraud risk management: risk-based transaction monitoring,13378,4008,9370,0.2996,1.0,0.009859,6323422138.72
+M02,ML risk score: block band,block,Fraud risk management: real-time declining of high-risk transactions,4838,4007,831,0.8282,0.9998,0.000874,6323023093.64

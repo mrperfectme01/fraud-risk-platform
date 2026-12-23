@@ -94,8 +94,12 @@ def control_hits(df: pd.DataFrame, scores: np.ndarray, t_step_up: float, t_block
 
 
 def decide(df: pd.DataFrame, scores: np.ndarray, t_step_up: float, t_block: float,
-           watchlist: set[str]) -> tuple[np.ndarray, np.ndarray, dict[str, np.ndarray]]:
+           watchlist: set[str], disabled: frozenset[str] = frozenset()
+           ) -> tuple[np.ndarray, np.ndarray, dict[str, np.ndarray]]:
+    """`disabled` switches controls off (used for ablations); their hits are reported as all-False."""
     hits = control_hits(df, scores, t_step_up, t_block, watchlist)
+    for cid in disabled:
+        hits[cid] = np.zeros(len(df), dtype=bool)
     sev = np.zeros(len(df), dtype=int)
     reasons = np.full(len(df), "", dtype=object)
     for c in CONTROLS:

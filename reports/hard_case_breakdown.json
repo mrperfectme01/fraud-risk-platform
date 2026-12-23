@@ -1,0 +1,22 @@
+{
+  "hard_frauds": 114,
+  "legit_at_cap": 20,
+  "groups": {
+    "exactly at the 10,000,000 cap": {
+      "frauds": 98,
+      "caught_at_step_up": 98,
+      "caught_at_block": 98
+    },
+    "from a zero-balance account": {
+      "frauds": 13,
+      "caught_at_step_up": 13,
+      "caught_at_block": 13
+    },
+    "neither pattern": {
+      "frauds": 3,
+      "caught_at_step_up": 3,
+      "caught_at_block": 2
+    }
+  },
+  "model_version": "9d3749cfc7b9"
+}

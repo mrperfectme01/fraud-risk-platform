@@ -10,12 +10,12 @@ import argparse
 import sys
 import time
 
-from . import config, powerbi_export, propensity, sql_profile, train_fraud
+from . import config, powerbi_export, propensity, readme_results, sql_profile, train_fraud
 from .data_sources import find_paysim_raw
 from .download import download_bank, make_synthetic
 from .prepare import prepare_bank, prepare_paysim
 
-STEPS = ["prepare", "profile", "train_fraud", "train_propensity", "powerbi"]
+STEPS = ["prepare", "profile", "train_fraud", "train_propensity", "powerbi", "readme"]
 
 
 def main() -> None:
@@ -48,6 +48,8 @@ def main() -> None:
         propensity.run()
     if "powerbi" in steps:
         powerbi_export.run()
+    if "readme" in steps:
+        readme_results.update_readme()
     print(f"\nPipeline finished in {time.time() - t0:.0f}s. Next: python -m frp.api")
 
 

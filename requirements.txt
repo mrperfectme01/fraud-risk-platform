@@ -4,6 +4,8 @@ scikit-learn>=1.5
 pyarrow>=17
 joblib>=1.4
 flask>=3.0
+lightgbm>=4.7
+matplotlib>=3.9
 pytest>=8.0
 kaggle>=1.6   # PaySim download
 six           # undeclared dependency of the kaggle package
