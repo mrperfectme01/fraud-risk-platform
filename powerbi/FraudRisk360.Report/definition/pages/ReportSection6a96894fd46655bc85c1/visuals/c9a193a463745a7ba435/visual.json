@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c9a193a463745a7ba435",
+  "position": {
+    "x": 1020,
+    "y": 96,
+    "z": 7000,
+    "height": 104,
+    "width": 233,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fraud_decisions"
+                    }
+                  },
+                  "Property": "Step-up Friction Rate"
+                }
+              },
+              "queryRef": "fact_fraud_decisions.Step-up Friction Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

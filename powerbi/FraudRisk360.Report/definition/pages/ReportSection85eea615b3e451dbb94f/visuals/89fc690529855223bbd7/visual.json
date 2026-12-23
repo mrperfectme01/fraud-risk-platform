@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "89fc690529855223bbd7",
+  "position": {
+    "x": 273,
+    "y": 96,
+    "z": 4000,
+    "height": 104,
+    "width": 233,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_leads"
+                    }
+                  },
+                  "Property": "Base Conversion Rate"
+                }
+              },
+              "queryRef": "fact_leads.Base Conversion Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

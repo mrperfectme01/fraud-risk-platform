@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0f6d37bebee151698177",
+  "position": {
+    "x": 648,
+    "y": 398,
+    "z": 4000,
+    "height": 302,
+    "width": 608,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profile_balance_anomalies"
+                    }
+                  },
+                  "Property": "anomaly"
+                }
+              },
+              "queryRef": "profile_balance_anomalies.anomaly"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profile_balance_anomalies"
+                    }
+                  },
+                  "Property": "txns_flagged"
+                }
+              },
+              "queryRef": "profile_balance_anomalies.txns_flagged"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profile_balance_anomalies"
+                    }
+                  },
+                  "Property": "frauds_flagged"
+                }
+              },
+              "queryRef": "profile_balance_anomalies.frauds_flagged"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profile_balance_anomalies"
+                    }
+                  },
+                  "Property": "fraud_rate_when_flagged_pct"
+                }
+              },
+              "queryRef": "profile_balance_anomalies.fraud_rate_when_flagged_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profile_balance_anomalies"
+                    }
+                  },
+                  "Property": "share_of_all_fraud_pct"
+                }
+              },
+              "queryRef": "profile_balance_anomalies.share_of_all_fraud_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Balance anomalies (TRANSFER + CASH_OUT)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

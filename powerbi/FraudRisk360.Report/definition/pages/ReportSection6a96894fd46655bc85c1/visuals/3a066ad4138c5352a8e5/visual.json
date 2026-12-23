@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3a066ad4138c5352a8e5",
+  "position": {
+    "x": 24,
+    "y": 220,
+    "z": 8000,
+    "height": 480,
+    "width": 800,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fraud_decisions"
+                    }
+                  },
+                  "Property": "day"
+                }
+              },
+              "queryRef": "fact_fraud_decisions.day",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fraud_decisions"
+                    }
+                  },
+                  "Property": "Fraud Value Blocked"
+                }
+              },
+              "queryRef": "fact_fraud_decisions.Fraud Value Blocked"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fraud_decisions"
+                    }
+                  },
+                  "Property": "Fraud Loss"
+                }
+              },
+              "queryRef": "fact_fraud_decisions.Fraud Loss"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fraud value by simulated day: blocked vs lost'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

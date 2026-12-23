@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9bea81c76db452d6ad53",
+  "position": {
+    "x": 522,
+    "y": 96,
+    "z": 5000,
+    "height": 104,
+    "width": 233,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fraud_decisions"
+                    }
+                  },
+                  "Property": "Fraud Interception Rate"
+                }
+              },
+              "queryRef": "fact_fraud_decisions.Fraud Interception Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7d2f76dd94a35bc7af0f",
+  "position": {
+    "x": 771,
+    "y": 96,
+    "z": 6000,
+    "height": 104,
+    "width": 233,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_leads"
+                    }
+                  },
+                  "Property": "Hot Lead Conversion Rate"
+                }
+              },
+              "queryRef": "fact_leads.Hot Lead Conversion Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

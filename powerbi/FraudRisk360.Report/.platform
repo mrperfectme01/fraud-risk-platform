@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FraudRisk360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "13b8b458-7842-4441-b09c-550d29cf8555"
+  }
+}

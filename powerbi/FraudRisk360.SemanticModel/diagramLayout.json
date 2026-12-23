@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1624.445640126989,
+            "y": 2
+          },
+          "nodeIndex": "campaign_lift",
+          "nodeLineageTag": "2bd479c9-2110-5eb9-bf0e-a0b9a3f71210",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "control_effectiveness",
+          "nodeLineageTag": "cb87397a-d0ad-548c-80f7-c068346e64d4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 406.11141003174725,
+            "y": 0
+          },
+          "nodeIndex": "fact_fraud_decisions",
+          "nodeLineageTag": "54cce468-7b7c-552f-a0ec-890b1469c145",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 812.22282006349451,
+            "y": 0
+          },
+          "nodeIndex": "fact_leads",
+          "nodeLineageTag": "6e36f8dd-b1c2-5b1b-9543-6a6840eb0467",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1218.3342300952418,
+            "y": 0
+          },
+          "nodeIndex": "fraud_kpi_daily",
+          "nodeLineageTag": "8a61899d-4fab-5c31-a2a6-39dffa335abc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4061.1141003174725,
+            "y": 74
+          },
+          "nodeIndex": "model_metrics",
+          "nodeLineageTag": "17791df7-8ea3-50c8-a483-819f93662d87",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2842.7798702222308,
+            "y": 50
+          },
+          "nodeIndex": "profile_balance_anomalies",
+          "nodeLineageTag": "03b7330b-a070-577e-98a0-d75248d818d7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2436.6684601904835,
+            "y": 26
+          },
+          "nodeIndex": "profile_dataset_overview",
+          "nodeLineageTag": "24a7f7ea-ce12-5a44-a530-490d3ca31d7f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3248.891280253978,
+            "y": 50
+          },
+          "nodeIndex": "profile_fraud_by_amount_band",
+          "nodeLineageTag": "b49a7061-9e3d-5634-ad9d-5f4dbfb98ec2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3655.0026902857253,
+            "y": 62
+          },
+          "nodeIndex": "profile_fraud_by_hour_of_day",
+          "nodeLineageTag": "6ce9572b-1cb0-5a49-93ff-5390aedf5679",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2030.5570501587363,
+            "y": 14
+          },
+          "nodeIndex": "profile_fraud_by_type",
+          "nodeLineageTag": "771bdf47-254b-5aca-b47c-d3bf90f1ff60",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

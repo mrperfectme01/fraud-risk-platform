@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cdc2f99d9d4152ecaf03",
+  "position": {
+    "x": 24,
+    "y": 92,
+    "z": 2000,
+    "height": 330,
+    "width": 1232,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "control_id"
+                }
+              },
+              "queryRef": "control_effectiveness.control_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "control"
+                }
+              },
+              "queryRef": "control_effectiveness.control"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "action"
+                }
+              },
+              "queryRef": "control_effectiveness.action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "rbi_area"
+                }
+              },
+              "queryRef": "control_effectiveness.rbi_area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "hits"
+                }
+              },
+              "queryRef": "control_effectiveness.hits"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "fraud_hits"
+                }
+              },
+              "queryRef": "control_effectiveness.fraud_hits"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "legit_hits"
+                }
+              },
+              "queryRef": "control_effectiveness.legit_hits"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "precision"
+                }
+              },
+              "queryRef": "control_effectiveness.precision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_effectiveness"
+                    }
+                  },
+                  "Property": "fraud_recall"
+                }
+              },
+              "queryRef": "control_effectiveness.fraud_recall"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "control_effectiveness"
+                  }
+                },
+                "Property": "control_id"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Control effectiveness on the test period'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
