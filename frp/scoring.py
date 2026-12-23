@@ -1,4 +1,4 @@
-"""Real-time scoring: validate -> pseudonymise -> features -> model -> rules -> decision -> audit."""
+"""Real-time scoring: validate -> pseudonymise -> features -> model -> rules -> decision -> reason codes -> audit."""
 from __future__ import annotations
 
 import threading
@@ -12,6 +12,7 @@ import pandas as pd
 from . import config
 from .audit import AuditTrail
 from .controls import CONTROLS, decide
+from .explain import ReasonExplainer
 from .features import OUTFLOW_TYPES, TX_TYPES, build_features
 from .privacy import pseudonymise
 
@@ -64,8 +65,9 @@ class BehaviourState:
 class FraudScorer:
     """Scores one transaction with a model bundle loaded from the MLflow registry (see registry.load_bundle)."""
 
-    def __init__(self, bundle, audit_db: Path | None = None):
+    def __init__(self, bundle, audit_db: Path | None = None, explain: bool = True):
         self.bundle = bundle
+        self.explainer = ReasonExplainer(bundle.model, bundle.features) if explain else None
         self.model = bundle.model
         self.watchlist = bundle.watchlist
         self.t_step = bundle.thresholds["step_up"]
@@ -82,16 +84,19 @@ class FraudScorer:
         is_out = txn["type"] in OUTFLOW_TYPES
         hour_cnt, day_cum = self.state.peek(cust, txn["step"], float(txn["amount"])) if is_out else (0, 0.0)
         df = pd.DataFrame([row | {"hour_txn_count": hour_cnt, "day_cum_amount": day_cum}])
-        score = float(self.model.predict_proba(build_features(df, self.bundle.features))[:, 1][0])
+        X = build_features(df, self.bundle.features)
+        score = float(self.model.predict_proba(X)[:, 1][0])
         decisions, reasons, _ = decide(df, np.array([score]), self.t_step, self.t_block, self.watchlist)
         decision = str(decisions[0])
         reason_ids = [r for r in str(reasons[0]).split(";") if r]
+        codes = self.explainer.top_reasons(X) if self.explainer and decision in ("step_up", "block") else []
         if is_out:
             self.state.commit(cust, txn["step"], float(txn["amount"]), blocked=decision == "block")
         audit_entry = self.audit.append("payment_decision", {
             "transaction_id": txn_id, "customer_ref": cust, "dest_ref": dest, "type": txn["type"],
             "amount": float(txn["amount"]), "step": txn["step"], "risk_score": round(score, 6),
             "decision": decision, "controls_fired": reason_ids,
+            "reason_codes": [{"code": c["code"], "contribution": c["contribution"]} for c in codes],
             "model_version": self.bundle.model_version, "model_run_id": self.bundle.run_id,
             "model_sha": self.bundle.model_sha})
         return {
@@ -99,6 +104,7 @@ class FraudScorer:
             "decision": decision,
             "risk_score": round(score, 6),
             "reasons": [{"control_id": r, "control": CONTROL_NAMES[r]} for r in reason_ids],
+            "reason_codes": codes,
             "customer_ref": cust,
             "model_version": self.bundle.model_version,
             "audit": {"seq": audit_entry["seq"], "hash": audit_entry["hash"]},

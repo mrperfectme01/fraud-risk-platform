@@ -1,0 +1,173 @@
+{
+  "model_version": "9d3749cfc7b9",
+  "registry_version": "fraud-risk-lgbm/1",
+  "sample": {
+    "frauds": 4008,
+    "legit": 20000
+  },
+  "base_value_logodds": -30.089193079036768,
+  "max_additivity_error": 4.263256414560601e-13,
+  "top3_reason_frequency_on_flagged": {
+    "orig_drained": 3894,
+    "amount": 3819,
+    "log_amount": 2669,
+    "oldbalanceDest": 449,
+    "dest_is_merchant": 275,
+    "hour_of_day": 361,
+    "type_CASH_OUT": 720,
+    "oldbalanceOrg": 220,
+    "amount_to_balance": 114,
+    "type_TRANSFER": 118
+  },
+  "flagged_in_sample": 4213,
+  "examples": [
+    {
+      "case": "fraud, drains the full balance",
+      "type": "TRANSFER",
+      "amount": 187761.76,
+      "risk_score": 1.0,
+      "reason_codes": [
+        {
+          "code": "orig_drained",
+          "description": "Payment empties the sender's entire balance",
+          "value": 1.0,
+          "contribution": 85.6682
+        },
+        {
+          "code": "amount",
+          "description": "Payment amount: 187,761.76",
+          "value": 187761.76,
+          "contribution": 5.5238
+        },
+        {
+          "code": "log_amount",
+          "description": "Payment amount (log scale): 12.14",
+          "value": 12.1429,
+          "contribution": 1.8618
+        }
+      ]
+    },
+    {
+      "case": "fraud, exactly at the 10,000,000 cap",
+      "type": "TRANSFER",
+      "amount": 10000000.0,
+      "risk_score": 0.9999103484179572,
+      "reason_codes": [
+        {
+          "code": "amount",
+          "description": "Payment amount: 10,000,000.00",
+          "value": 10000000.0,
+          "contribution": 17.4742
+        },
+        {
+          "code": "oldbalanceOrg",
+          "description": "Sender's balance before the payment: 21,975,271.77",
+          "value": 21975271.77,
+          "contribution": 8.3403
+        },
+        {
+          "code": "amount_to_balance",
+          "description": "Amount compared with the sender's balance: 0.46x",
+          "value": 0.4551,
+          "contribution": 3.6755
+        }
+      ]
+    },
+    {
+      "case": "fraud, from a zero-balance account",
+      "type": "CASH_OUT",
+      "amount": 0.0,
+      "risk_score": 0.002553874987869434,
+      "reason_codes": [
+        {
+          "code": "amount_to_balance",
+          "description": "Amount compared with the sender's balance: 0.00x",
+          "value": 0.0,
+          "contribution": 7.8624
+        },
+        {
+          "code": "amount",
+          "description": "Payment amount: 0.00",
+          "value": 0.0,
+          "contribution": 6.8077
+        },
+        {
+          "code": "oldbalanceOrg",
+          "description": "Sender's balance before the payment: 0.00",
+          "value": 0.0,
+          "contribution": 2.8253
+        }
+      ]
+    },
+    {
+      "case": "legit, flagged for step-up",
+      "type": "TRANSFER",
+      "amount": 380985.54,
+      "risk_score": 3.83722044155704e-07,
+      "reason_codes": [
+        {
+          "code": "amount",
+          "description": "Payment amount: 380,985.54",
+          "value": 380985.54,
+          "contribution": 5.7168
+        },
+        {
+          "code": "log_amount",
+          "description": "Payment amount (log scale): 12.85",
+          "value": 12.8505,
+          "contribution": 1.9503
+        },
+        {
+          "code": "oldbalanceDest",
+          "description": "Recipient's balance before the payment: 244,008.49",
+          "value": 244008.49,
+          "contribution": 1.9152
+        }
+      ]
+    }
+  ],
+  "latency": {
+    "transactions": 300,
+    "selection": "test-period transactions with model score above the step-up threshold",
+    "shap_call_ms": {
+      "p50": 6.561,
+      "p95": 7.222,
+      "p99": 9.552
+    },
+    "model_predict_ms": {
+      "p50": 2.313,
+      "p95": 3.418,
+      "p99": 3.671
+    },
+    "added_ms": {
+      "p50": 6.814,
+      "p95": 8.365,
+      "p99": 9.958
+    },
+    "score_with_reasons_ms": {
+      "p50": 88.3,
+      "p95": 106.661,
+      "p99": 117.379
+    },
+    "score_without_reasons_ms": {
+      "p50": 76.98,
+      "p95": 99.472,
+      "p99": 109.044
+    },
+    "paired_difference_ms": {
+      "p25": -0.93,
+      "median": 9.21,
+      "p75": 21.032
+    },
+    "machine": {
+      "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+      "logical_cpus": 16,
+      "memory_gb": 15.6,
+      "os": "Windows 11 (10.0.26300)",
+      "python": "3.12.1",
+      "power_source": "battery"
+    },
+    "flagged_decisions_with_codes": 300,
+    "flagged_decisions": 300
+  }
+}

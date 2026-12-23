@@ -5,7 +5,8 @@
 Startup fails unless FRP_PII_SALT is set (fail closed) and the MLflow registry has a model version
 with the `production` alias; that version is the one served.
 
-  POST /v1/score           score one transaction (PaySim schema) -> decision + reasons + audit receipt
+  POST /v1/score           score one transaction (PaySim schema) -> decision + controls fired +
+                           top-3 SHAP reason codes (step-up / block only) + audit receipt
   GET  /v1/controls        control catalogue with RBI Master Direction mapping
   GET  /v1/audit/verify    re-verify the whole hash chain
   POST /v1/audit/anchor    publish the current head hash outside the database

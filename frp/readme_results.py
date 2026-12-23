@@ -57,6 +57,12 @@ def render(reports: Path = config.REPORTS) -> str:
         g = hb["groups"]
         rows.append(("Hard cases by pattern: caught at block budget",
                      "; ".join(f"{k}: {v['caught_at_block']}/{v['frauds']}" for k, v in g.items())))
+    lat = _load("shap_latency.json", reports)
+    if lat and lat.get("model_version") == ev["model_version"]:
+        rows.append(("SHAP reason codes: latency added per step-up / block decision (p50 / p95 / p99)",
+                     f"{lat['added_ms']['p50']:.2f} / {lat['added_ms']['p95']:.2f} / {lat['added_ms']['p99']:.2f} ms "
+                     f"(model scoring alone: {lat['model_predict_ms']['p50']:.2f} / {lat['model_predict_ms']['p95']:.2f} / "
+                     f"{lat['model_predict_ms']['p99']:.2f} ms; power: {lat.get('machine', {}).get('power_source', 'unknown')})"))
     replay = _load("api_replay.json", reports)
     if replay and ev["model_version"] in (replay.get("model_sha"), replay.get("model_version")):
         rows.append((f"API replay of {replay['n']:,} test transactions ({replay['model_version']}, {replay['mode']})",
@@ -75,7 +81,8 @@ def render(reports: Path = config.REPORTS) -> str:
          f"{sp['rows']:,} transactions, {sp['frauds']:,} frauds).", "",
          "| Metric | Value |", "|---|---|"] + [f"| {a} | {b} |" for a, b in rows]
     L += ["", "Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusion matrices, hard cases, "
-          "ablations, plots), [control_effectiveness.csv](reports/control_effectiveness.csv), "
+          "ablations, plots), [explainability.md](reports/explainability.md) (SHAP reason codes, global importance, latency), "
+          "[control_effectiveness.csv](reports/control_effectiveness.csv), "
           "[propensity_model_card.md](reports/propensity_model_card.md).", ""]
 
     f = _load("paysim_findings.json", reports)

@@ -1,0 +1,46 @@
+{
+  "transactions": 300,
+  "selection": "test-period transactions with model score above the step-up threshold",
+  "shap_call_ms": {
+    "p50": 6.561,
+    "p95": 7.222,
+    "p99": 9.552
+  },
+  "model_predict_ms": {
+    "p50": 2.313,
+    "p95": 3.418,
+    "p99": 3.671
+  },
+  "added_ms": {
+    "p50": 6.814,
+    "p95": 8.365,
+    "p99": 9.958
+  },
+  "score_with_reasons_ms": {
+    "p50": 88.3,
+    "p95": 106.661,
+    "p99": 117.379
+  },
+  "score_without_reasons_ms": {
+    "p50": 76.98,
+    "p95": 99.472,
+    "p99": 109.044
+  },
+  "paired_difference_ms": {
+    "p25": -0.93,
+    "median": 9.21,
+    "p75": 21.032
+  },
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logical_cpus": 16,
+    "memory_gb": 15.6,
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.1",
+    "power_source": "battery"
+  },
+  "flagged_decisions_with_codes": 300,
+  "flagged_decisions": 300,
+  "model_version": "9d3749cfc7b9",
+  "registry_version": "fraud-risk-lgbm/1"
+}

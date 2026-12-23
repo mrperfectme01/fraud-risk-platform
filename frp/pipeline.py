@@ -10,12 +10,12 @@ import argparse
 import sys
 import time
 
-from . import config, powerbi_export, propensity, readme_results, sql_profile, train_fraud
+from . import config, explain, powerbi_export, propensity, readme_results, sql_profile, train_fraud
 from .data_sources import find_paysim_raw
 from .download import download_bank, make_synthetic
 from .prepare import prepare_bank, prepare_paysim
 
-STEPS = ["prepare", "profile", "train_fraud", "train_propensity", "powerbi", "readme"]
+STEPS = ["prepare", "profile", "train_fraud", "explain", "train_propensity", "powerbi", "readme"]
 
 
 def main() -> None:
@@ -44,6 +44,8 @@ def main() -> None:
         sql_profile.run()
     if "train_fraud" in steps:
         train_fraud.run()
+    if "explain" in steps:
+        explain.run()
     if "train_propensity" in steps:
         propensity.run()
     if "powerbi" in steps:

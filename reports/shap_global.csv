@@ -1,0 +1,16 @@
+feature,description,mean_abs_shap,mean_abs_shap_fraud,mean_abs_shap_legit
+orig_drained,Empties sender's balance,13.925393,83.069505,0.068913
+amount,Payment amount,5.335357,7.070822,4.987570
+log_amount,Payment amount (log scale),2.121442,2.311650,2.083325
+dest_is_merchant,Recipient is a merchant,1.597822,1.304406,1.656623
+type_CASH_OUT,Type: CASH_OUT,1.444246,1.483863,1.436307
+oldbalanceOrg,Sender's balance before the payment,1.393440,1.246481,1.422891
+hour_of_day,Time of day,1.389801,1.144775,1.438904
+oldbalanceDest,Recipient's balance before the payment,1.271455,1.015034,1.322842
+amount_to_balance,Amount compared with the sender's balance,0.578429,0.829146,0.528185
+orig_zero_balance_pre,Sender balance was zero,0.522136,0.330739,0.560492
+type_PAYMENT,Type: PAYMENT,0.431707,0.375220,0.443027
+type_CASH_IN,Type: CASH_IN,0.393072,0.382260,0.395239
+dest_zero_balance_pre,Recipient balance was zero,0.238103,0.172167,0.251317
+type_TRANSFER,Type: TRANSFER,0.231770,0.570168,0.163955
+type_DEBIT,Type: DEBIT,0.004791,0.005024,0.004745

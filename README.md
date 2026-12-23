@@ -3,7 +3,7 @@
 An end-to-end analytics platform for digital payments:
 
 1. **Fraud analytics:** SQL and Python profiling of mobile-payment fraud (PaySim, 6.36M transactions), with identifiers pseudonymised in line with the DPDP Act, 2023.
-2. **Real-time fraud decisions:** a LightGBM risk model, validated out-of-time, whose thresholds are tuned to fixed false-positive budgets, served by a FastAPI service that loads the production model from an **MLflow model registry** and returns **allow / step_up / block**.
+2. **Real-time fraud decisions:** a LightGBM risk model, validated out-of-time, whose thresholds are tuned to fixed false-positive budgets, served by a FastAPI service that loads the production model from an **MLflow model registry** and returns **allow / step_up / block**, with the **top 3 SHAP reason codes** for every step-up or block.
 3. **Risk & compliance:** rule-based controls mapped to the RBI Master Direction on Digital Payment Security Controls, with every decision written to a **SHA-256 hash-chained, append-only audit trail**.
 4. **Customer 360:** a cross-sell propensity model on UCI Bank Marketing (45,211 customers) that ranks next-best-offer leads for relationship managers.
 5. **KPIs:** Power BI tables and DAX for fraud loss, false-decline rate and campaign conversion.
@@ -53,6 +53,7 @@ docker compose up -d mlflow                     # MLflow tracking server + model
 .\.venv\Scripts\python -m frp.pipeline --synthetic 500000  # no Kaggle: PaySim-schema synthetic data, ~1-2 min
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python -m frp.registry status              # registered versions; which one is production
+.\.venv\Scripts\python -m frp.explain                      # SHAP summary plots, reason-code examples, latency -> reports/
 .\.venv\Scripts\python -m frp.api                          # API on http://127.0.0.1:8000 (interactive docs at /docs)
 .\.venv\Scripts\python scripts\simulate_traffic.py --url http://127.0.0.1:8000   # replay test-period traffic
 ```
@@ -67,19 +68,24 @@ Every report records its data source (real or synthetic) at the top.
  "nameDest": "C38997010", "oldbalanceDest": 0.0, "newbalanceDest": 0.0}
 ```
 `newbalanceOrig` / `newbalanceDest` are optional. They're accepted for PaySim compatibility but not used for decisions.
+`reasons` lists the controls that fired; `reason_codes` lists the model features that pushed the score up (empty for `allow`).
 Response:
 ```json
 {"decision": "block", "risk_score": <0-1>,
  "reasons": [{"control_id": "C02", "control": "Full-balance drain"},
              {"control_id": "M01", "control": "ML risk score: step-up band"},
              {"control_id": "M02", "control": "ML risk score: block band"}],
+ "reason_codes": [{"code": "orig_drained", "description": "Payment empties the sender's entire balance",
+                   "value": 1.0, "contribution": <log-odds>},
+                  {"code": "amount", "description": "Payment amount: 181,000.00", "value": 181000.0, "contribution": <log-odds>},
+                  ...],
  "customer_ref": "Cd39421be13508f63", "model_version": "fraud-risk-lgbm/<registry version>",
  "audit": {"seq": <n>, "hash": "<sha-256>"}, "transaction_id": "...", "latency_ms": <ms>}
 ```
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /v1/score` | validate → pseudonymise IDs → features → model → rules → decision → audit append |
+| `POST /v1/score` | validate → pseudonymise IDs → features → model → rules → decision → SHAP reason codes (step-up / block) → audit append |
 | `GET /v1/controls` | control catalogue with RBI mapping |
 | `GET /v1/audit/verify` | recompute the whole hash chain (HTTP 409 if broken) |
 | `POST /v1/audit/anchor` | publish the head hash outside the DB |
@@ -100,6 +106,12 @@ Response:
 * The API loads the version carrying the `production` alias at startup. Every audit record stores that registry version and its MLflow run ID, and every promotion is written to the audit trail.
 * Rollback: `python -m frp.registry promote --version <previous> --reason "..."`, then restart the API.
 * The pseudonymisation key is never logged to MLflow; a test checks this.
+
+### Explainability: SHAP reason codes (`frp/explain.py`)
+* For every step-up or block, `shap.TreeExplainer` computes each feature's contribution to the model's log-odds, and the API returns the three that push the score up most, each with a plain-English description (for example, "Payment empties the sender's entire balance").
+* The audit record stores the reason codes and their contributions, but not the feature values, keeping the log minimal.
+* Allowed transactions skip the explanation, so they pay no extra latency. A decision made only by a rule may have fewer than three codes when the model score itself is low.
+* `python -m frp.explain` writes the global SHAP summary plot, importance table, real examples and the measured latency to `reports/explainability.md`. The additivity check (base value + contributions = model log-odds) is part of the report and the tests.
 
 ### Controls mapped to the RBI Master Direction (2021)
 
@@ -158,11 +170,12 @@ Fraud: LightGBM model `9d3749cfc7b9`, out-of-time test period (steps 378–743, 
 | Decision engine: false-decline rate / step-up friction on legit | 0.087% / 1.557% |
 | Model scoring latency, single row (p50 / p95) | 2.16 ms / 3.10 ms |
 | Hard cases by pattern: caught at block budget | exactly at the 10,000,000 cap: 98/98; from a zero-balance account: 13/13; neither pattern: 2/3 |
+| SHAP reason codes: latency added per step-up / block decision (p50 / p95 / p99) | 6.81 / 8.37 / 9.96 ms (model scoring alone: 2.31 / 3.42 / 3.67 ms; power: battery) |
 | API replay of 1,000 test transactions (fraud-risk-lgbm/1, http) | 100/100 fraud blocked, 1/900 legit blocked, audit chain valid |
 | Cross-sell propensity: hold-out ROC-AUC | 0.805 (gbm; CV ROC-AUC logreg 0.764, gbm 0.797) |
 | Cross-sell: top-decile lift / conversions captured by top 20% | 4.48x / 63.3% |
 
-Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusion matrices, hard cases, ablations, plots), [control_effectiveness.csv](reports/control_effectiveness.csv), [propensity_model_card.md](reports/propensity_model_card.md).
+Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusion matrices, hard cases, ablations, plots), [explainability.md](reports/explainability.md) (SHAP reason codes, global importance, latency), [control_effectiveness.csv](reports/control_effectiveness.csv), [propensity_model_card.md](reports/propensity_model_card.md).
 
 ### Key findings (read before quoting the fraud numbers)
 * **PaySim fraud is mechanical.** 97.6% of all 8,213 frauds move the account's *exact* full balance; 0 genuine TRANSFER/CASH_OUT payments do. Of the 195 frauds that don't, 145 are exactly 10,000,000 (the simulator's per-transfer cap) and 41 come from zero-balance accounts. Near-perfect overall scores are a property of the simulator, which is why the stricter ablation row above is the meaningful one. Even the non-drain 'hard' cases are mostly separable by the amount cap or a zero-balance origin ([hard_case_breakdown.md](reports/hard_case_breakdown.md)).
@@ -182,12 +195,12 @@ Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusio
 ## Layout
 ```
 frp/            config, privacy, data_sources, download, prepare, sql_profile, features,
-                controls, train_fraud, model_eval, hard_cases, readme_results, registry, propensity,
+                controls, train_fraud, model_eval, hard_cases, explain, readme_results, registry, propensity,
                 scoring, audit, api,
                 powerbi_export, pipeline
 sql/            fraud_profiling.sql
 scripts/        simulate_traffic.py
 tests/          privacy/audit tamper tests, threshold, rules, API end-to-end
 powerbi/        measures.dax, README.md, data/ (generated)
-reports/        model_eval.md + figures, SQL outputs, control effectiveness, privacy records (generated)
+reports/        model_eval.md, explainability.md + figures, SQL outputs, control effectiveness, privacy records (generated)
 ```

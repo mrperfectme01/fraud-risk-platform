@@ -48,3 +48,8 @@ def registry(tmp_path_factory, trained_model_dir):
     promo_audit = AuditTrail(d / "promotions.db")
     reg.promote(version, "test setup", tracking_uri=uri, audit=promo_audit)
     return {"uri": uri, "version": version, "dir": d, "promo_audit": promo_audit, "result": result}
+
+
+def pytest_configure(config):
+    # shap repeats a notice that LightGBM binary output is one array per class; frp.explain handles both forms.
+    config.addinivalue_line("filterwarnings", "ignore:LightGBM binary classifier with TreeExplainer:UserWarning")
