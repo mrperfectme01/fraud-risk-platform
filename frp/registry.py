@@ -39,6 +39,7 @@ class ModelBundle:
     registry_version: str
     run_id: str
     model_sha: str
+    train_window: dict | None = None     # {"first_step", "last_step"}; None for models trained by train_fraud
 
     @property
     def model_version(self) -> str:
@@ -98,7 +99,8 @@ def log_training_run(result: dict, source: str, tracking_uri: str = config.MLFLO
             if (Path(reports_dir) / "figures").exists():
                 mlflow.log_artifacts(str(Path(reports_dir) / "figures"), artifact_path="reports/figures")
         with tempfile.TemporaryDirectory() as tmp:
-            cfg = {k: meta[k] for k in ("thresholds", "fpr_budgets", "features", "model_version", "trained_at_utc")}
+            cfg = {k: meta[k] for k in ("thresholds", "fpr_budgets", "features", "model_version", "trained_at_utc",
+                                        "train_window") if k in meta}
             (Path(tmp) / "decision_config.json").write_text(json.dumps(cfg, indent=2, default=float))
             (Path(tmp) / "mule_watchlist.json").write_text(json.dumps(sorted(result["watchlist"])))
             mlflow.log_artifacts(tmp, artifact_path="decision_config")
@@ -131,9 +133,10 @@ def promote(version: str, reason: str, tracking_uri: str = config.MLFLOW_TRACKIN
 
 
 def load_bundle(tracking_uri: str = config.MLFLOW_TRACKING_URI, model_name: str = config.MODEL_NAME,
-                alias: str = config.PROD_ALIAS) -> ModelBundle:
+                alias: str = config.PROD_ALIAS, version: str | None = None) -> ModelBundle:
+    """Load the version carrying `alias` (default: production), or a specific `version`."""
     client = MlflowClient(tracking_uri)
-    mv = client.get_model_version_by_alias(model_name, alias)
+    mv = client.get_model_version(model_name, str(version)) if version else client.get_model_version_by_alias(model_name, alias)
     mlflow.set_tracking_uri(tracking_uri)
     model = mlflow.lightgbm.load_model(f"models:/{model_name}/{mv.version}")   # pinned: alias can't move mid-load
     cfg_dir = Path(mlflow.artifacts.download_artifacts(run_id=mv.run_id, artifact_path="decision_config",
@@ -142,7 +145,41 @@ def load_bundle(tracking_uri: str = config.MLFLOW_TRACKING_URI, model_name: str 
     return ModelBundle(model=model, thresholds=cfg["thresholds"], fpr_budgets=cfg["fpr_budgets"],
                        features=cfg["features"], watchlist=set(json.loads((cfg_dir / "mule_watchlist.json").read_text())),
                        model_name=model_name, registry_version=str(mv.version), run_id=mv.run_id,
-                       model_sha=cfg["model_version"])
+                       model_sha=cfg["model_version"], train_window=cfg.get("train_window"))
+
+
+def log_candidate(model, decision_config: dict, watchlist: set, params: dict, metrics: dict, tags: dict,
+                  artifact_files: list | None = None, tracking_uri: str = config.MLFLOW_TRACKING_URI,
+                  experiment: str = config.MLFLOW_EXPERIMENT, model_name: str = config.MODEL_NAME) -> tuple[str, str]:
+    """Log a retrained model (frp.monitor) and register it as a candidate. Returns (version, run_id).
+    Production is not changed here; the promotion rule decides that."""
+    mlflow.set_tracking_uri(tracking_uri)
+    mlflow.set_experiment(experiment)
+    with mlflow.start_run(run_name=f"retrain-{decision_config['model_version']}") as run:
+        mlflow.set_tags({**tags, "model_sha": decision_config["model_version"]})
+        mlflow.log_params({**{f"lgbm_{k}": v for k, v in config.LGBM_PARAMS.items()}, **params})
+        mlflow.log_metrics({k: float(v) for k, v in metrics.items() if v is not None})
+        for f in artifact_files or []:
+            mlflow.log_artifact(str(f), artifact_path="drift")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "decision_config.json").write_text(json.dumps(decision_config, indent=2, default=float))
+            (Path(tmp) / "mule_watchlist.json").write_text(json.dumps(sorted(watchlist)))
+            mlflow.log_artifacts(tmp, artifact_path="decision_config")
+        info = mlflow.lightgbm.log_model(model, name="model", registered_model_name=model_name)
+        version = str(info.registered_model_version)
+        print(f"[mlflow] retrain run {run.info.run_id} logged; registered {model_name} version {version} (candidate)")
+    return version, run.info.run_id
+
+
+def tag_version(version: str, tags: dict, tracking_uri: str = config.MLFLOW_TRACKING_URI,
+                model_name: str = config.MODEL_NAME) -> None:
+    client = MlflowClient(tracking_uri)
+    for k, v in tags.items():
+        client.set_model_version_tag(model_name, str(version), k, str(v))
+
+
+def run_param(run_id: str, name: str, tracking_uri: str = config.MLFLOW_TRACKING_URI) -> str | None:
+    return MlflowClient(tracking_uri).get_run(run_id).data.params.get(name)
 
 
 def main() -> None:

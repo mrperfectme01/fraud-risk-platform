@@ -1,5 +1,5 @@
 numpy>=2.0
-pandas>=2.2
+pandas>=2.2,<3     # Evidently 0.7 does not import with pandas 3
 scikit-learn>=1.5
 pyarrow>=17
 joblib>=1.4
@@ -9,6 +9,7 @@ httpx2           # FastAPI test client
 mlflow==3.19.0   # must match the MLflow server image in docker-compose.yml
 lightgbm>=4.7
 shap>=0.46
+evidently==0.7.23   # drift reports (frp/monitor.py); usage telemetry is switched off in code
 matplotlib>=3.9
 pytest>=8.0
 kaggle>=1.6   # PaySim download

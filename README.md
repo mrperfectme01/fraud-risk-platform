@@ -54,6 +54,7 @@ docker compose up -d mlflow                     # MLflow tracking server + model
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python -m frp.registry status              # registered versions; which one is production
 .\.venv\Scripts\python -m frp.explain                      # SHAP summary plots, reason-code examples, latency -> reports/
+.\.venv\Scripts\python -m frp.monitor                      # drift -> retrain -> promote cycle -> reports/drift/
 .\.venv\Scripts\python -m frp.api                          # API on http://127.0.0.1:8000 (interactive docs at /docs)
 .\.venv\Scripts\python scripts\simulate_traffic.py --url http://127.0.0.1:8000   # replay test-period traffic
 ```
@@ -112,6 +113,15 @@ Response:
 * The audit record stores the reason codes and their contributions, but not the feature values, keeping the log minimal.
 * Allowed transactions skip the explanation, so they pay no extra latency. A decision made only by a rule may have fewer than three codes when the model score itself is low.
 * `python -m frp.explain` writes the global SHAP summary plot, importance table, real examples and the measured latency to `reports/explainability.md`. The additivity check (base value + contributions = model log-odds) is part of the report and the tests.
+
+### Drift monitoring and automated retraining (`frp/monitor.py`)
+* `python -m frp.monitor` runs the whole cycle in one command. The PaySim periods after the original validation window are replayed as production batches (72 simulated hours each, configurable).
+* **Drift:** Evidently compares each batch with the production model's own training window: data drift on every model feature (Wasserstein distance for numeric features, Jensen-Shannon for yes/no features) and prediction drift on the model's log-odds. HTML reports go to `reports/drift/`.
+* **Retrain trigger:** at least 30% of features drifted, or prediction drift (both thresholds are in `frp/config.py` and can be set with `FRP_DRIFT_SHARE` / `FRP_PRED_DRIFT`).
+* **Challenger:** LightGBM with the production settings, trained on all labelled history before the batch; the last 15% of that history (by time) sets early stopping and the FPR-budget thresholds. Nothing from the batch itself is used.
+* **Promotion rule:** champion and challenger are scored on the batch (the newest period) at the same 0.1% false-positive rate. The challenger is promoted only if its recall is higher, its precision is not lower and its p95 single-row latency is at most 20% worse (measured interleaved on the same rows).
+* **Logging:** every decision, promoted or rejected, is written to the audit trail (`promotion_decision`), tagged on the MLflow model version and appended to `reports/drift/promotion_log.jsonl`. A promotion moves the `production` alias and is also audited as `model_promotion`; restart the API to serve it.
+* `--no-promote` runs the same cycle without moving production.
 
 ### Controls mapped to the RBI Master Direction (2021)
 
@@ -177,6 +187,10 @@ Fraud: LightGBM model `9d3749cfc7b9`, out-of-time test period (steps 378–743, 
 
 Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusion matrices, hard cases, ablations, plots), [explainability.md](reports/explainability.md) (SHAP reason codes, global importance, latency), [control_effectiveness.csv](reports/control_effectiveness.csv), [propensity_model_card.md](reports/propensity_model_card.md).
 
+### Drift monitoring and retraining
+
+`python -m frp.monitor` replayed 5 later periods of about 72 simulated hours as production (fraud rate 0.14%–1.33% per batch). At most 7% of features drifted in any batch; 2 batches triggered a retrain (0 on data drift, 2 on prediction drift only). 0 of 2 challengers passed the promotion rule. Production stayed `fraud-risk-lgbm/1`. Per-batch drift, every promotion decision and how to open the HTML reports: [drift_summary.md](reports/drift/drift_summary.md).
+
 ### Key findings (read before quoting the fraud numbers)
 * **PaySim fraud is mechanical.** 97.6% of all 8,213 frauds move the account's *exact* full balance; 0 genuine TRANSFER/CASH_OUT payments do. Of the 195 frauds that don't, 145 are exactly 10,000,000 (the simulator's per-transfer cap) and 41 come from zero-balance accounts. Near-perfect overall scores are a property of the simulator, which is why the stricter ablation row above is the meaningful one. Even the non-drain 'hard' cases are mostly separable by the amount cap or a zero-balance origin ([hard_case_breakdown.md](reports/hard_case_breakdown.md)).
 * **Leakage was found and removed.** Post-payment balances look predictive (a balance-arithmetic mismatch in 0.5% of fraud against 90.5% of genuine transfers), but they don't exist when a real-time decision is made. The deployed model excludes them; `model_eval.md` shows the leaky benchmark for comparison.
@@ -189,13 +203,15 @@ Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusio
 * The PaySim CSV used here was a public mirror (Hugging Face) of the Kaggle file (`ealaxi/paysim1`), verified by row count (6,362,620), fraud count (8,213) and flagged count (16).
 * Velocity rules rarely fire on PaySim because customer IDs seldom repeat; they matter in live traffic.
 * **Velocity and daily-limit counters live in API memory, so they reset when the API restarts.** In production they would move to a shared store such as Redis.
+* The retraining cycle assumes a batch's fraud labels are known when the batch ends. Real fraud labels arrive late (chargebacks, customer reports), so a live system would wait for labels to mature before comparing models.
 * The audit chain detects tampering but doesn't prevent it. In production, anchor head hashes to WORM storage or a SIEM.
 * Bank Marketing has a single product (term deposit), so "next-best-offer" is propensity-ranked for that product.
 
 ## Layout
 ```
 frp/            config, privacy, data_sources, download, prepare, sql_profile, features,
-                controls, train_fraud, model_eval, hard_cases, explain, readme_results, registry, propensity,
+                controls, train_fraud, model_eval, hard_cases, explain, monitor, machine, readme_results,
+                registry, propensity,
                 scoring, audit, api,
                 powerbi_export, pipeline
 sql/            fraud_profiling.sql

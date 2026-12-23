@@ -53,3 +53,6 @@ def registry(tmp_path_factory, trained_model_dir):
 def pytest_configure(config):
     # shap repeats a notice that LightGBM binary output is one array per class; frp.explain handles both forms.
     config.addinivalue_line("filterwarnings", "ignore:LightGBM binary classifier with TreeExplainer:UserWarning")
+    # deprecation notices raised inside Evidently's own dependencies (numpy.core, litestar), not by this project
+    config.addinivalue_line("filterwarnings", "ignore::DeprecationWarning:evidently.*")
+    config.addinivalue_line("filterwarnings", "ignore::DeprecationWarning:litestar.*")

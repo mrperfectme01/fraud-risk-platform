@@ -1,0 +1,269 @@
+{
+  "cycle_id": "20261223T110847Z",
+  "start_champion": "fraud-risk-lgbm/1",
+  "end_champion": "fraud-risk-lgbm/1",
+  "batch_steps": 72,
+  "start_step": 378,
+  "share_threshold": 0.3,
+  "prediction_drift_threshold": 0.1,
+  "retrain_on_prediction_drift": true,
+  "max_latency_ratio": 1.2,
+  "promote_enabled": true,
+  "batches": [
+    {
+      "batch": 1,
+      "first_step": 378,
+      "last_step": 449,
+      "rows": 607825,
+      "frauds": 838,
+      "fraud_rate": 0.0013786862995105499,
+      "champion": "fraud-risk-lgbm/1",
+      "reference_window": {
+        "first_step": 1,
+        "last_step": 323
+      },
+      "drifted_features": [
+        "hour_of_day"
+      ],
+      "drift_share": 0.06666666666666667,
+      "evidently_drift_share": 0.06666666666666667,
+      "prediction_drift": false,
+      "prediction_drift_distance": 0.046380278057021475,
+      "html": "batch_01_steps_378-449.html",
+      "reference_rows": 50000,
+      "current_rows": 100000,
+      "retrain": false
+    },
+    {
+      "batch": 2,
+      "first_step": 450,
+      "last_step": 521,
+      "rows": 67320,
+      "frauds": 754,
+      "fraud_rate": 0.011200237670825905,
+      "champion": "fraud-risk-lgbm/1",
+      "reference_window": {
+        "first_step": 1,
+        "last_step": 323
+      },
+      "drifted_features": [
+        "hour_of_day"
+      ],
+      "drift_share": 0.06666666666666667,
+      "evidently_drift_share": 0.06666666666666667,
+      "prediction_drift": true,
+      "prediction_drift_distance": 0.11714554692925834,
+      "html": "batch_02_steps_450-521.html",
+      "reference_rows": 50000,
+      "current_rows": 67320,
+      "retrain": true,
+      "decision": "rejected",
+      "challenger": "fraud-risk-lgbm/5"
+    },
+    {
+      "batch": 3,
+      "first_step": 522,
+      "last_step": 593,
+      "rows": 150483,
+      "frauds": 754,
+      "fraud_rate": 0.005010532751207777,
+      "champion": "fraud-risk-lgbm/1",
+      "reference_window": {
+        "first_step": 1,
+        "last_step": 323
+      },
+      "drifted_features": [
+        "hour_of_day"
+      ],
+      "drift_share": 0.06666666666666667,
+      "evidently_drift_share": 0.06666666666666667,
+      "prediction_drift": false,
+      "prediction_drift_distance": 0.057523910600397174,
+      "html": "batch_03_steps_522-593.html",
+      "reference_rows": 50000,
+      "current_rows": 100000,
+      "retrain": false
+    },
+    {
+      "batch": 4,
+      "first_step": 594,
+      "last_step": 665,
+      "rows": 59854,
+      "frauds": 798,
+      "fraud_rate": 0.013332442276205433,
+      "champion": "fraud-risk-lgbm/1",
+      "reference_window": {
+        "first_step": 1,
+        "last_step": 323
+      },
+      "drifted_features": [
+        "hour_of_day"
+      ],
+      "drift_share": 0.06666666666666667,
+      "evidently_drift_share": 0.06666666666666667,
+      "prediction_drift": true,
+      "prediction_drift_distance": 0.12601256737632396,
+      "html": "batch_04_steps_594-665.html",
+      "reference_rows": 50000,
+      "current_rows": 59854,
+      "retrain": true,
+      "decision": "rejected",
+      "challenger": "fraud-risk-lgbm/6"
+    },
+    {
+      "batch": 5,
+      "first_step": 666,
+      "last_step": 743,
+      "rows": 70262,
+      "frauds": 866,
+      "fraud_rate": 0.012325296746463238,
+      "champion": "fraud-risk-lgbm/1",
+      "reference_window": {
+        "first_step": 1,
+        "last_step": 323
+      },
+      "drifted_features": [
+        "hour_of_day"
+      ],
+      "drift_share": 0.06666666666666667,
+      "evidently_drift_share": 0.06666666666666667,
+      "prediction_drift": false,
+      "prediction_drift_distance": 0.09756525384198853,
+      "html": "batch_05_steps_666-743.html",
+      "reference_rows": 50000,
+      "current_rows": 70262,
+      "retrain": false
+    }
+  ],
+  "decisions": [
+    {
+      "cycle_id": "20261223T110847Z",
+      "batch": 2,
+      "newest_period": "450-521",
+      "champion": "fraud-risk-lgbm/1",
+      "challenger": "fraud-risk-lgbm/5",
+      "challenger_run_id": "7906b33d48dd4189b19a1ff62451de95",
+      "challenger_sha": "a950c782cff8",
+      "decision": "rejected",
+      "checks": [
+        "FAIL: recall at block budget 1.0000 vs 1.0000 (no gain +0.0000)",
+        "PASS: precision 0.9195 vs 0.9195",
+        "PASS: p95 latency ratio 0.92 (limit 1.20)"
+      ],
+      "comparison": {
+        "champion": {
+          "recall": 1.0,
+          "precision": 0.9195121951219513,
+          "fpr": 0.000991497160712676,
+          "tp": 754,
+          "fp": 66,
+          "frauds": 754,
+          "pr_auc": 1.0,
+          "deployed_threshold_recall": 1.0,
+          "deployed_threshold_fpr": 0.0007210888441546735,
+          "latency_ms": {
+            "p50": 1.43580004805699,
+            "p95": 1.750859938329086
+          }
+        },
+        "challenger": {
+          "recall": 1.0,
+          "precision": 0.9195121951219513,
+          "fpr": 0.000991497160712676,
+          "tp": 754,
+          "fp": 66,
+          "frauds": 754,
+          "pr_auc": 1.0,
+          "deployed_threshold_recall": 1.0,
+          "deployed_threshold_fpr": 0.0006009073701288947,
+          "latency_ms": {
+            "p50": 1.3688499457202852,
+            "p95": 1.6129900584928691
+          }
+        }
+      },
+      "challenger_training": {
+        "train_rows": 5112495,
+        "train_frauds": 3963,
+        "val_rows": 902206,
+        "val_frauds": 1078,
+        "val_first_step": 355,
+        "val_last_step": 449,
+        "best_iteration": 238,
+        "fit_seconds": 29.6
+      },
+      "drift_share": 0.06666666666666667,
+      "prediction_drift": true,
+      "at_utc": "2026-12-23T11:09:49+00:00"
+    },
+    {
+      "cycle_id": "20261223T110847Z",
+      "batch": 4,
+      "newest_period": "594-665",
+      "champion": "fraud-risk-lgbm/1",
+      "challenger": "fraud-risk-lgbm/6",
+      "challenger_run_id": "5784ae05ec5f402c8906c62131ba69ae",
+      "challenger_sha": "f988b96cc8ec",
+      "decision": "rejected",
+      "checks": [
+        "FAIL: recall at block budget 0.9987 vs 0.9987 (no gain +0.0000)",
+        "PASS: precision 0.9311 vs 0.9311",
+        "PASS: p95 latency ratio 0.93 (limit 1.20)"
+      ],
+      "comparison": {
+        "champion": {
+          "recall": 0.9987468671679198,
+          "precision": 0.9310747663551402,
+          "fpr": 0.0009990517474939042,
+          "tp": 797,
+          "fp": 59,
+          "frauds": 798,
+          "pr_auc": 0.9995380064084262,
+          "deployed_threshold_recall": 0.9987468671679198,
+          "deployed_threshold_fpr": 0.000812787862367922,
+          "latency_ms": {
+            "p50": 1.501800026744604,
+            "p95": 1.7168749240227044
+          }
+        },
+        "challenger": {
+          "recall": 0.9987468671679198,
+          "precision": 0.9310747663551402,
+          "fpr": 0.0009990517474939042,
+          "tp": 797,
+          "fp": 59,
+          "frauds": 798,
+          "pr_auc": 0.9990674827498371,
+          "deployed_threshold_recall": 0.9987468671679198,
+          "deployed_threshold_fpr": 0.0006942562991059334,
+          "latency_ms": {
+            "p50": 1.429450057912618,
+            "p95": 1.590659999055788
+          }
+        }
+      },
+      "challenger_training": {
+        "train_rows": 5297628,
+        "train_frauds": 4159,
+        "val_rows": 934876,
+        "val_frauds": 2390,
+        "val_first_step": 373,
+        "val_last_step": 593,
+        "best_iteration": 241,
+        "fit_seconds": 32.1
+      },
+      "drift_share": 0.06666666666666667,
+      "prediction_drift": true,
+      "at_utc": "2026-12-23T11:10:46+00:00"
+    }
+  ],
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logical_cpus": 16,
+    "memory_gb": 15.6,
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.1",
+    "power_source": "mains (plugged in)"
+  },
+  "finished_at_utc": "2026-12-23T11:10:51+00:00"
+}

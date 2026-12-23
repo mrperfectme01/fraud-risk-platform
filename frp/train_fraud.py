@@ -238,6 +238,7 @@ def train(df: pd.DataFrame, model_dir: Path = config.MODEL_DIR, baseline_max_row
             "fpr_budgets": {"step_up": config.FPR_BUDGET_STEP_UP, "block": config.FPR_BUDGET_BLOCK},
             "split": {"train_rows": len(tr), "val_rows": len(va), "test_rows": len(te),
                       "test_first_step": int(te["step"].min())},
+            "train_window": {"first_step": int(tr["step"].min()), "last_step": int(tr["step"].max())},
             "metrics": metrics}
     (model_dir / "fraud_model_meta.json").write_text(json.dumps(meta, indent=2, default=float))
     (model_dir / "mule_watchlist.json").write_text(json.dumps(sorted(watchlist)))

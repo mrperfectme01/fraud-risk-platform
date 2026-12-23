@@ -85,6 +85,24 @@ def render(reports: Path = config.REPORTS) -> str:
           "[control_effectiveness.csv](reports/control_effectiveness.csv), "
           "[propensity_model_card.md](reports/propensity_model_card.md).", ""]
 
+    cyc = _load("drift/cycle_summary.json", reports)
+    if cyc:
+        retrains = cyc["decisions"]
+        promoted = [d for d in retrains if d["decision"] == "promoted"]
+        drifted = sum(b["retrain"] for b in cyc["batches"])
+        bs = cyc["batches"]
+        by_data = sum(b["retrain"] and b["drift_share"] >= cyc["share_threshold"] for b in bs)
+        moved = (f"Production moved from `{cyc['start_champion']}` to `{cyc['end_champion']}`."
+                 if cyc["start_champion"] != cyc["end_champion"] else f"Production stayed `{cyc['end_champion']}`.")
+        L += ["### Drift monitoring and retraining", "",
+              f"`python -m frp.monitor` replayed {len(bs)} later periods of about {cyc['batch_steps']} simulated hours as "
+              f"production (fraud rate {min(b['fraud_rate'] for b in bs):.2%}–{max(b['fraud_rate'] for b in bs):.2%} per "
+              f"batch). At most {max(b['drift_share'] for b in bs):.0%} of features drifted in any batch; {drifted} "
+              f"batches triggered a retrain ({by_data} on data drift, {drifted - by_data} on prediction drift only). "
+              f"{len(promoted)} of {len(retrains)} challengers passed the promotion rule. {moved} Per-batch drift, "
+              "every promotion decision and how to open the HTML reports: "
+              "[drift_summary.md](reports/drift/drift_summary.md).", ""]
+
     f = _load("paysim_findings.json", reports)
     if f:
         L += ["### Key findings (read before quoting the fraud numbers)",

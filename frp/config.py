@@ -63,3 +63,18 @@ IMBALANCE_CANDIDATES = ("1", "sqrt", "ratio")
 def ensure_dirs() -> None:
     for d in (DATA_RAW, DATA_PROCESSED, AUDIT_DIR, REPORTS, POWERBI_DATA, MODEL_DIR):
         d.mkdir(parents=True, exist_ok=True)
+
+# Drift monitoring and retraining (frp/monitor.py). Later periods of PaySim are replayed as "production"
+# batches; each batch is compared with the production model's training data.
+DRIFT_BATCH_STEPS = int(os.environ.get("FRP_DRIFT_BATCH_STEPS", 72))            # 72 simulated hours = 3 days
+DRIFT_SHARE_THRESHOLD = float(os.environ.get("FRP_DRIFT_SHARE", 0.3))           # retrain if >= 30% of features drift
+DRIFT_DISTANCE_THRESHOLD = 0.1          # per column: Wasserstein (numeric, normed) / Jensen-Shannon (binary)
+PREDICTION_DRIFT_THRESHOLD = float(os.environ.get("FRP_PRED_DRIFT", 0.1))      # Wasserstein on the model's log-odds
+RETRAIN_ON_PREDICTION_DRIFT = os.environ.get("FRP_RETRAIN_ON_PRED_DRIFT", "1") == "1"
+DRIFT_REFERENCE_ROWS = 50_000           # sample of the training window used as the drift reference
+DRIFT_CURRENT_MAX_ROWS = 100_000        # cap on rows per batch sent to Evidently
+RETRAIN_VAL_FRAC = 0.15                 # last 15% of the history (by time) = validation for early stopping/thresholds
+# Promotion rule (agreed): beat the champion on recall at the block FPR budget on the newest period,
+# without lower precision there, and without a p95 single-row scoring latency more than 20% worse.
+PROMOTION_MAX_LATENCY_RATIO = float(os.environ.get("FRP_PROMO_MAX_LATENCY_RATIO", 1.2))
+PROMOTION_MIN_RECALL_GAIN = float(os.environ.get("FRP_PROMO_MIN_RECALL_GAIN", 0.0))   # strictly greater by default
