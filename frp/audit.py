@@ -47,6 +47,7 @@ class AuditTrail:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.anchors_path = Path(anchors_path) if anchors_path else self.path.with_suffix(".anchors.jsonl")
         self._lock = threading.Lock()
+        self._writer: sqlite3.Connection | None = None   # one write connection, reused by append()
         con = self._connect()
         try:
             con.executescript(_SCHEMA)
@@ -58,10 +59,24 @@ class AuditTrail:
         con.execute("PRAGMA journal_mode=WAL")
         return con
 
+    def _write_connection(self) -> sqlite3.Connection:
+        """Opened once and kept: connecting per append costs more than the insert itself. Writes are
+        serialised by self._lock (threads) and BEGIN IMMEDIATE (other processes)."""
+        if self._writer is None:
+            self._writer = sqlite3.connect(self.path, timeout=30, isolation_level=None, check_same_thread=False)
+            self._writer.execute("PRAGMA journal_mode=WAL")
+        return self._writer
+
+    def close(self) -> None:
+        with self._lock:
+            if self._writer is not None:
+                self._writer.close()
+                self._writer = None
+
     def append(self, event_type: str, payload: dict) -> dict:
         body = canonical(payload)
         with self._lock:
-            con = self._connect()
+            con = self._write_connection()
             try:
                 con.execute("BEGIN IMMEDIATE")
                 row = con.execute("SELECT seq, hash FROM audit_log ORDER BY seq DESC LIMIT 1").fetchone()
@@ -71,10 +86,9 @@ class AuditTrail:
                 con.execute("INSERT INTO audit_log VALUES (?,?,?,?,?,?)", (seq, ts, event_type, body, prev, h))
                 con.execute("COMMIT")
             except Exception:
-                con.execute("ROLLBACK")
+                if con.in_transaction:
+                    con.execute("ROLLBACK")
                 raise
-            finally:
-                con.close()
         return {"seq": seq, "hash": h, "prev_hash": prev, "ts_utc": ts}
 
     def head(self) -> dict:

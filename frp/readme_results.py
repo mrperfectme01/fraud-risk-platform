@@ -97,6 +97,14 @@ def render(reports: Path = config.REPORTS) -> str:
               f"{a['successful_requests_recorded_by_locust']:,} successful requests, chain "
               f"{'valid' if a['valid'] else 'INVALID'}. Machine: {machine.one_line(lt['machine'])}. "
               "Details: [load_test.md](reports/load_test.md).", ""]
+        base = _load("load_test_baseline.json", reports)
+        if base:
+            b1, n1 = base["levels"][0], lt["levels"][0]
+            bp, nk = (max(x["rps"] for x in r["levels"]) for r in (base, lt))
+            L += [f"Before the single-row feature path and the reused audit connection ([load_test_baseline.md]"
+                  f"(reports/load_test_baseline.md), same machine and settings): 1 user p50 / p95 / p99 "
+                  f"{b1['p50_ms']:.0f} / {b1['p95_ms']:.0f} / {b1['p99_ms']:.0f} ms (now {n1['p50_ms']:.0f} / "
+                  f"{n1['p95_ms']:.0f} / {n1['p99_ms']:.0f} ms); peak {bp:.1f} requests/s (now {nk:.1f}).", ""]
 
     cyc = _load("drift/cycle_summary.json", reports)
     if cyc:

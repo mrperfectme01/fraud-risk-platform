@@ -67,6 +67,26 @@ def build_features(df: pd.DataFrame, features: list[str] = FEATURES) -> pd.DataF
     return X[features]
 
 
+def build_feature_row(txn: dict, features: list[str] = FEATURES) -> pd.DataFrame:
+    """One transaction -> the same features as build_features, without per-column pandas work (the API
+    scores one payment at a time, where that overhead dominated). tests/test_feature_row.py checks the
+    two give identical values on thousands of rows."""
+    amt = float(txn["amount"])
+    old_o, old_d = float(txn["oldbalanceOrg"]), float(txn["oldbalanceDest"])
+    new_o, new_d = float(txn.get("newbalanceOrig", 0.0)), float(txn.get("newbalanceDest", 0.0))
+    typ = str(txn["type"])
+    v = {"orig_zero_balance_pre": float(old_o == 0), "dest_zero_balance_pre": float(old_d == 0),
+         "amount": amt, "log_amount": float(np.log1p(amt)), "oldbalanceOrg": old_o, "newbalanceOrig": new_o,
+         "oldbalanceDest": old_d, "newbalanceDest": new_d,
+         "err_balance_orig": new_o + amt - old_o, "err_balance_dest": old_d + amt - new_d,
+         "amount_to_balance": amt / (old_o + 1.0),
+         "orig_drained": float(old_o > 0 and abs(amt - old_o) < 0.01),
+         "orig_zero_balance": float(old_o == 0 and new_o == 0), "dest_zero_both": float(old_d == 0 and new_d == 0),
+         "dest_is_merchant": float(str(txn["nameDest"]).startswith("M")), "hour_of_day": float(int(txn["step"]) % 24),
+         **{f"type_{t}": float(typ == t) for t in TX_TYPES}}
+    return pd.DataFrame(np.array([[v[f] for f in features]], dtype=float), columns=features)
+
+
 def add_behavioural_state(df: pd.DataFrame) -> pd.DataFrame:
     """Batch equivalent of the API's in-memory state: outflow count for the customer in the
     current hour (including this txn) and cumulative outflow amount for the customer that day.

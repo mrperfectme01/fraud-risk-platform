@@ -60,16 +60,16 @@ Sample: all 4,008 test-period frauds and 20,000 random legitimate test-period tr
 
 Measured on 300 test-period transactions with model score above the step-up threshold, one transaction at a time.
 
-Machine: 13th Gen Intel(R) Core(TM) i5-1340P, 16 logical CPUs, 15.6 GB RAM, Windows 11 (10.0.26300), Python 3.12.1, power: battery.
+Machine: 13th Gen Intel(R) Core(TM) i5-1340P, 16 logical CPUs, 15.6 GB RAM, Windows 11 (10.0.26300), Python 3.12.1, power: mains (plugged in).
 
 | Measurement | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|
-| **Added by reason codes: SHAP step inside full scoring** | **6.81** | **8.37** | **9.96** |
-| SHAP reason codes, one row on its own | 6.56 | 7.22 | 9.55 |
-| Model predict_proba, one row | 2.31 | 3.42 | 3.67 |
-| Full scoring with reason codes | 88.30 | 106.66 | 117.38 |
-| Full scoring without reason codes | 76.98 | 99.47 | 109.04 |
+| **Added by reason codes: SHAP step inside full scoring** | **7.19** | **8.15** | **8.95** |
+| SHAP reason codes, one row on its own | 6.57 | 7.46 | 7.67 |
+| Model predict_proba, one row | 1.29 | 2.82 | 3.38 |
+| Full scoring with reason codes | 14.05 | 18.77 | 20.86 |
+| Full scoring without reason codes | 9.96 | 11.91 | 14.57 |
 
-Cross-check: scoring each transaction with and without reason codes (random order per pair) gives a per-transaction difference of 9.21 ms at the median (interquartile range -0.93 to 21.03 ms).
+Cross-check: scoring each transaction with and without reason codes (random order per pair) gives a per-transaction difference of 5.29 ms at the median (interquartile range 3.16 to 7.42 ms).
 
-Full scoring includes pseudonymisation, feature building, the model, the rule engine and the audit write. On this machine its total varies by tens of milliseconds between runs, mostly in feature building and the rule engine, which are written for large batches and are slow for a single row (to be looked at with the Phase 5 load test). That noise is why the added latency is timed directly rather than as the difference of two totals. Explanations run only for step-up and block decisions, so allowed traffic pays nothing.
+Full scoring includes pseudonymisation, feature building, the model, the rule engine and the audit write. Totals on a laptop vary between runs (CPU power management, background load), which is why the added latency is timed directly rather than as the difference of two totals. Explanations run only for step-up and block decisions, so allowed traffic pays nothing.

@@ -145,6 +145,7 @@ def measure_latency(bundle, te: pd.DataFrame, n: int = 300) -> dict:
             t_on.append(r_on["latency_ms"]), t_off.append(r_off["latency_ms"])
             if r_on["decision"] in ("step_up", "block"):
                 n_codes.append(len(r_on["reason_codes"]))
+        on.audit.close(), off.audit.close()      # release the files before the temp folder is removed
     stats = lambda a: {"p50": _pct(a, 50), "p95": _pct(a, 95), "p99": _pct(a, 99)}  # noqa: E731
     diff = np.array(t_on) - np.array(t_off)
     return {"transactions": len(sample), "selection": "test-period transactions with model score above the step-up threshold",
@@ -306,11 +307,10 @@ def _write_md(r: dict, glob: pd.DataFrame, out_dir: Path) -> None:
           f"Cross-check: scoring each transaction with and without reason codes (random order per pair) gives a "
           f"per-transaction difference of {pd_['median']:.2f} ms at the median (interquartile range {pd_['p25']:.2f} to "
           f"{pd_['p75']:.2f} ms).", "",
-          "Full scoring includes pseudonymisation, feature building, the model, the rule engine and the audit write. On "
-          "this machine its total varies by tens of milliseconds between runs, mostly in feature building and the rule "
-          "engine, which are written for large batches and are slow for a single row (to be looked at with the Phase 5 "
-          "load test). That noise is why the added latency is timed directly rather than as the difference of two totals. "
-          "Explanations run only for step-up and block decisions, so allowed traffic pays nothing.", ""]
+          "Full scoring includes pseudonymisation, feature building, the model, the rule engine and the audit write. "
+          "Totals on a laptop vary between runs (CPU power management, background load), which is why the added latency "
+          "is timed directly rather than as the difference of two totals. Explanations run only for step-up and block "
+          "decisions, so allowed traffic pays nothing.", ""]
     (out_dir / "explainability.md").write_text("\n".join(L), encoding="utf-8")
 
 

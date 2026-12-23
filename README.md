@@ -187,7 +187,7 @@ Fraud: LightGBM model `9d3749cfc7b9`, out-of-time test period (steps 378–743, 
 | Decision engine: false-decline rate / step-up friction on legit | 0.087% / 1.557% |
 | Model scoring latency, single row (p50 / p95) | 2.16 ms / 3.10 ms |
 | Hard cases by pattern: caught at block budget | exactly at the 10,000,000 cap: 98/98; from a zero-balance account: 13/13; neither pattern: 2/3 |
-| SHAP reason codes: latency added per step-up / block decision (p50 / p95 / p99) | 6.81 / 8.37 / 9.96 ms (model scoring alone: 2.31 / 3.42 / 3.67 ms; power: battery) |
+| SHAP reason codes: latency added per step-up / block decision (p50 / p95 / p99) | 7.19 / 8.15 / 8.95 ms (model scoring alone: 1.29 / 2.82 / 3.38 ms; power: mains (plugged in)) |
 | API replay of 1,000 test transactions (fraud-risk-lgbm/1, http) | 100/100 fraud blocked, 1/900 legit blocked, audit chain valid |
 | Cross-sell propensity: hold-out ROC-AUC | 0.805 (gbm; CV ROC-AUC logreg 0.764, gbm 0.797) |
 | Cross-sell: top-decile lift / conversions captured by top 20% | 4.48x / 63.3% |
@@ -198,13 +198,15 @@ Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusio
 
 | Users (requests in flight) | Requests/s | p50 ms | p95 ms | p99 ms | Error rate |
 |---|---|---|---|---|---|
-| 1 | 39.3 | 25 | 28 | 33 | 0.00% |
-| 5 | 48.9 | 100 | 120 | 130 | 0.00% |
-| 10 | 33.4 | 290 | 360 | 450 | 0.00% |
-| 25 | 37.7 | 590 | 900 | 1200 | 0.00% |
-| 50 | 41.4 | 1200 | 1200 | 1500 | 0.00% |
+| 1 | 128.7 | 7 | 10 | 13 | 0.00% |
+| 5 | 162.9 | 29 | 43 | 52 | 0.00% |
+| 10 | 141.2 | 69 | 94 | 120 | 0.00% |
+| 25 | 114.2 | 210 | 310 | 400 | 0.00% |
+| 50 | 103.3 | 480 | 780 | 920 | 0.00% |
 
-Locust, 60 s per level, model `fraud-risk-lgbm/1`; API: uvicorn, 1 process, 1 worker, access log off; scoring runs in the threadpool; audit trail in SQLite (WAL). Audit trail: 11,781 entries for 11,781 successful requests, chain valid. Machine: 13th Gen Intel(R) Core(TM) i5-1340P, 16 logical CPUs, 15.6 GB RAM, Windows 11 (10.0.26300), Python 3.12.1, power: mains (plugged in). Details: [load_test.md](reports/load_test.md).
+Locust, 60 s per level, model `fraud-risk-lgbm/1`; API: uvicorn, 1 process, 1 worker, access log off; scoring runs in the threadpool; audit trail in SQLite (WAL). Audit trail: 38,371 entries for 38,371 successful requests, chain valid. Machine: 13th Gen Intel(R) Core(TM) i5-1340P, 16 logical CPUs, 15.6 GB RAM, Windows 11 (10.0.26300), Python 3.12.1, power: mains (plugged in). Details: [load_test.md](reports/load_test.md).
+
+Before the single-row feature path and the reused audit connection ([load_test_baseline.md](reports/load_test_baseline.md), same machine and settings): 1 user p50 / p95 / p99 25 / 28 / 33 ms (now 7 / 10 / 13 ms); peak 48.9 requests/s (now 162.9).
 
 ### Drift monitoring and retraining
 

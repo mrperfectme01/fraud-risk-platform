@@ -13,7 +13,7 @@ from . import config
 from .audit import AuditTrail
 from .controls import CONTROLS, decide
 from .explain import ReasonExplainer
-from .features import OUTFLOW_TYPES, TX_TYPES, build_features
+from .features import OUTFLOW_TYPES, TX_TYPES, build_feature_row
 from .privacy import pseudonymise
 
 REQUIRED_NUMERIC = ["amount", "oldbalanceOrg", "oldbalanceDest"]
@@ -84,7 +84,7 @@ class FraudScorer:
         is_out = txn["type"] in OUTFLOW_TYPES
         hour_cnt, day_cum = self.state.peek(cust, txn["step"], float(txn["amount"])) if is_out else (0, 0.0)
         df = pd.DataFrame([row | {"hour_txn_count": hour_cnt, "day_cum_amount": day_cum}])
-        X = build_features(df, self.bundle.features)
+        X = build_feature_row(row, self.bundle.features)
         score = float(self.model.predict_proba(X)[:, 1][0])
         decisions, reasons, _ = decide(df, np.array([score]), self.t_step, self.t_block, self.watchlist)
         decision = str(decisions[0])
