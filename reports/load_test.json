@@ -1,0 +1,114 @@
+{
+  "generated_at_utc": "20261223T112456Z",
+  "host": "http://127.0.0.1:51113",
+  "started_api": true,
+  "model_version": "fraud-risk-lgbm/1",
+  "model_sha": "9d3749cfc7b9",
+  "settings": {
+    "levels_users": [
+      1,
+      5,
+      10,
+      25,
+      50
+    ],
+    "seconds_per_level": 60,
+    "spawn_rate": "all users at once",
+    "think_time_s": 0.0,
+    "cooldown_s": 5,
+    "api": "uvicorn, 1 process, 1 worker, access log off; scoring runs in the threadpool; audit trail in SQLite (WAL)",
+    "locust": "same machine as the API, one process"
+  },
+  "payloads": {
+    "transactions": 5000,
+    "frauds": 34,
+    "fraud_share": 0.0068,
+    "first_step": 378,
+    "last_step": 738
+  },
+  "levels": [
+    {
+      "users": 1,
+      "seconds": 60,
+      "wall_seconds": 62.1,
+      "requests": 2305,
+      "failures": 0,
+      "error_rate": 0.0,
+      "rps": 39.3185535050822,
+      "p50_ms": 25.0,
+      "p95_ms": 28.0,
+      "p99_ms": 33.0,
+      "avg_ms": 25.20138117017067,
+      "max_ms": 69.24520002212375
+    },
+    {
+      "users": 5,
+      "seconds": 60,
+      "wall_seconds": 62.2,
+      "requests": 2877,
+      "failures": 0,
+      "error_rate": 0.0,
+      "rps": 48.91211915188931,
+      "p50_ms": 100.0,
+      "p95_ms": 120.0,
+      "p99_ms": 130.0,
+      "avg_ms": 101.91405919332091,
+      "max_ms": 333.2767999963835
+    },
+    {
+      "users": 10,
+      "seconds": 60,
+      "wall_seconds": 61.9,
+      "requests": 1966,
+      "failures": 0,
+      "error_rate": 0.0,
+      "rps": 33.363086181790536,
+      "p50_ms": 290.0,
+      "p95_ms": 360.0,
+      "p99_ms": 450.0,
+      "avg_ms": 299.01386281724837,
+      "max_ms": 549.8633999377489
+    },
+    {
+      "users": 25,
+      "seconds": 60,
+      "wall_seconds": 61.6,
+      "requests": 2207,
+      "failures": 0,
+      "error_rate": 0.0,
+      "rps": 37.72703664614572,
+      "p50_ms": 590.0,
+      "p95_ms": 900.0,
+      "p99_ms": 1200.0,
+      "avg_ms": 661.1230457167313,
+      "max_ms": 1616.93080002442
+    },
+    {
+      "users": 50,
+      "seconds": 60,
+      "wall_seconds": 62.3,
+      "requests": 2426,
+      "failures": 0,
+      "error_rate": 0.0,
+      "rps": 41.40552764025622,
+      "p50_ms": 1200.0,
+      "p95_ms": 1200.0,
+      "p99_ms": 1500.0,
+      "avg_ms": 1200.2676431977775,
+      "max_ms": 2132.785000023432
+    }
+  ],
+  "audit": {
+    "valid": true,
+    "entries_added": 11781,
+    "successful_requests_recorded_by_locust": 11781
+  },
+  "machine": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logical_cpus": 16,
+    "memory_gb": 15.6,
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.1",
+    "power_source": "mains (plugged in)"
+  }
+}

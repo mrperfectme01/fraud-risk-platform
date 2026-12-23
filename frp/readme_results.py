@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import config
+from . import config, machine
 
 START, END = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
 
@@ -84,6 +84,19 @@ def render(reports: Path = config.REPORTS) -> str:
           "ablations, plots), [explainability.md](reports/explainability.md) (SHAP reason codes, global importance, latency), "
           "[control_effectiveness.csv](reports/control_effectiveness.csv), "
           "[propensity_model_card.md](reports/propensity_model_card.md).", ""]
+
+    lt = _load("load_test.json", reports)
+    if lt:
+        L += ["### Load test (`POST /v1/score`)", "",
+              "| Users (requests in flight) | Requests/s | p50 ms | p95 ms | p99 ms | Error rate |", "|---|---|---|---|---|---|"]
+        L += [f"| {x['users']} | {x['rps']:.1f} | {x['p50_ms']:.0f} | {x['p95_ms']:.0f} | {x['p99_ms']:.0f} | "
+              f"{x['error_rate']:.2%} |" for x in lt["levels"]]
+        a = lt["audit"]
+        L += ["", f"Locust, {lt['settings']['seconds_per_level']} s per level, model `{lt['model_version']}`; API: "
+              f"{lt['settings']['api']}. Audit trail: {a['entries_added']:,} entries for "
+              f"{a['successful_requests_recorded_by_locust']:,} successful requests, chain "
+              f"{'valid' if a['valid'] else 'INVALID'}. Machine: {machine.one_line(lt['machine'])}. "
+              "Details: [load_test.md](reports/load_test.md).", ""]
 
     cyc = _load("drift/cycle_summary.json", reports)
     if cyc:

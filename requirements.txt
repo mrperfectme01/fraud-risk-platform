@@ -11,6 +11,7 @@ lightgbm>=4.7
 shap>=0.46
 evidently==0.7.23   # drift reports (frp/monitor.py); usage telemetry is switched off in code
 matplotlib>=3.9
+locust>=2.30       # load test (loadtest/locustfile.py)
 pytest>=8.0
 kaggle>=1.6   # PaySim download
 six           # undeclared dependency of the kaggle package

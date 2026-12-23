@@ -55,6 +55,7 @@ docker compose up -d mlflow                     # MLflow tracking server + model
 .\.venv\Scripts\python -m frp.registry status              # registered versions; which one is production
 .\.venv\Scripts\python -m frp.explain                      # SHAP summary plots, reason-code examples, latency -> reports/
 .\.venv\Scripts\python -m frp.monitor                      # drift -> retrain -> promote cycle -> reports/drift/
+.\.venv\Scripts\python -m frp.loadtest                     # Locust at 1/5/10/25/50 users -> reports/load_test.md
 .\.venv\Scripts\python -m frp.api                          # API on http://127.0.0.1:8000 (interactive docs at /docs)
 .\.venv\Scripts\python scripts\simulate_traffic.py --url http://127.0.0.1:8000   # replay test-period traffic
 ```
@@ -123,6 +124,12 @@ Response:
 * **Logging:** every decision, promoted or rejected, is written to the audit trail (`promotion_decision`), tagged on the MLflow model version and appended to `reports/drift/promotion_log.jsonl`. A promotion moves the `production` alias and is also audited as `model_promotion`; restart the API to serve it.
 * `--no-promote` runs the same cycle without moving production.
 
+### Load testing (`loadtest/locustfile.py`, `frp/loadtest.py`)
+* `python -m frp.loadtest` starts the API (one uvicorn process, access log off) with its own audit trail, then runs Locust at 1, 5, 10, 25 and 50 concurrent users for 60 s each. Each user sends random test-period PaySim transactions back to back.
+* It records requests/s, p50/p95/p99 latency and error rate per level, plus the machine and settings, in `reports/load_test.md`.
+* After the run it re-verifies the audit chain and checks that every successful request added an audit entry.
+* `--host http://...` runs the same levels against an API you started yourself; the locustfile also works with Locust's own web UI.
+
 ### Controls mapped to the RBI Master Direction (2021)
 
 | ID | Control | Action | Direction area |
@@ -187,6 +194,18 @@ Fraud: LightGBM model `9d3749cfc7b9`, out-of-time test period (steps 378–743, 
 
 Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusion matrices, hard cases, ablations, plots), [explainability.md](reports/explainability.md) (SHAP reason codes, global importance, latency), [control_effectiveness.csv](reports/control_effectiveness.csv), [propensity_model_card.md](reports/propensity_model_card.md).
 
+### Load test (`POST /v1/score`)
+
+| Users (requests in flight) | Requests/s | p50 ms | p95 ms | p99 ms | Error rate |
+|---|---|---|---|---|---|
+| 1 | 39.3 | 25 | 28 | 33 | 0.00% |
+| 5 | 48.9 | 100 | 120 | 130 | 0.00% |
+| 10 | 33.4 | 290 | 360 | 450 | 0.00% |
+| 25 | 37.7 | 590 | 900 | 1200 | 0.00% |
+| 50 | 41.4 | 1200 | 1200 | 1500 | 0.00% |
+
+Locust, 60 s per level, model `fraud-risk-lgbm/1`; API: uvicorn, 1 process, 1 worker, access log off; scoring runs in the threadpool; audit trail in SQLite (WAL). Audit trail: 11,781 entries for 11,781 successful requests, chain valid. Machine: 13th Gen Intel(R) Core(TM) i5-1340P, 16 logical CPUs, 15.6 GB RAM, Windows 11 (10.0.26300), Python 3.12.1, power: mains (plugged in). Details: [load_test.md](reports/load_test.md).
+
 ### Drift monitoring and retraining
 
 `python -m frp.monitor` replayed 5 later periods of about 72 simulated hours as production (fraud rate 0.14%–1.33% per batch). At most 7% of features drifted in any batch; 2 batches triggered a retrain (0 on data drift, 2 on prediction drift only). 0 of 2 challengers passed the promotion rule. Production stayed `fraud-risk-lgbm/1`. Per-batch drift, every promotion decision and how to open the HTML reports: [drift_summary.md](reports/drift/drift_summary.md).
@@ -203,6 +222,7 @@ Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusio
 * The PaySim CSV used here was a public mirror (Hugging Face) of the Kaggle file (`ealaxi/paysim1`), verified by row count (6,362,620), fraud count (8,213) and flagged count (16).
 * Velocity rules rarely fire on PaySim because customer IDs seldom repeat; they matter in live traffic.
 * **Velocity and daily-limit counters live in API memory, so they reset when the API restarts.** In production they would move to a shared store such as Redis.
+* One API process tops out at the throughput in the load-test table, because Python runs the scoring one request at a time. More worker processes would need the velocity counters in a shared store first; otherwise each worker would count separately.
 * The retraining cycle assumes a batch's fraud labels are known when the batch ends. Real fraud labels arrive late (chargebacks, customer reports), so a live system would wait for labels to mature before comparing models.
 * The audit chain detects tampering but doesn't prevent it. In production, anchor head hashes to WORM storage or a SIEM.
 * Bank Marketing has a single product (term deposit), so "next-best-offer" is propensity-ranked for that product.
@@ -210,12 +230,13 @@ Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusio
 ## Layout
 ```
 frp/            config, privacy, data_sources, download, prepare, sql_profile, features,
-                controls, train_fraud, model_eval, hard_cases, explain, monitor, machine, readme_results,
+                controls, train_fraud, model_eval, hard_cases, explain, monitor, loadtest, machine, readme_results,
                 registry, propensity,
                 scoring, audit, api,
                 powerbi_export, pipeline
 sql/            fraud_profiling.sql
 scripts/        simulate_traffic.py
+loadtest/       locustfile.py
 tests/          privacy/audit tamper tests, threshold, rules, API end-to-end
 powerbi/        measures.dax, README.md, data/ (generated)
 reports/        model_eval.md, explainability.md + figures, SQL outputs, control effectiveness, privacy records (generated)
