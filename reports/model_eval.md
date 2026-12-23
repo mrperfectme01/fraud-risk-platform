@@ -1,10 +1,10 @@
 # Fraud model evaluation (out-of-time)
 
 * **Data:** PaySim (Kaggle: ealaxi/paysim1)
-* **Production model:** LightGBM, version `9d3749cfc7b9`, trained 2026-12-23T05:50:02+00:00, 667 trees, 15 features known at authorisation time
+* **Production model:** LightGBM, version `9d3749cfc7b9`, trained 2026-12-23T09:53:33+00:00, 667 trees, 15 features known at authorisation time
 * **FP budgets (from `frp/config.py`):** step-up 1.00% of legit traffic, block 0.10%. Thresholds are chosen on the validation period and applied unchanged to the test period.
 * **Reproduce:** `python -m frp.pipeline --steps train_fraud` (writes this file, `model_eval.json` and `figures/`)
-* Generated 2026-12-23T05:50:08+00:00
+* Generated 2026-12-23T09:53:38+00:00
 
 ## Data split (by `step`, no shuffling)
 
@@ -57,7 +57,7 @@ The post-payment benchmark uses balances that only exist after the payment posts
 
 ## Hard cases: fraud that does not drain the full balance
 
-97.16% of test-period fraud moves the account's exact available balance, which 0.000% of legitimate test transactions do. Overall scores are near-perfect for that reason, so the remaining **114 hard frauds** are evaluated separately, against all legitimate test transactions, at the same thresholds.
+97.16% of test-period fraud moves the account's exact available balance, which 0.000% of legitimate test transactions do. Overall scores are near-perfect for that reason, so the remaining **114 hard frauds** are evaluated separately, against all legitimate test transactions, at the same thresholds. Most of them are still separable by another simulator pattern (the per-transfer amount cap, or a zero-balance account): see [hard_case_breakdown.md](hard_case_breakdown.md).
 
 | Model | Hard frauds | PR-AUC (hard) | Recall @ step-up | Recall @ block | Precision @ block |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ Per-control results: `control_effectiveness.csv`. Feature importance: `fraud_fea
 
 ## Scoring latency (production model)
 
-Single-row `predict_proba`, as the API calls it, over 300 test rows on the training machine: p50 2.05 ms, p95 2.32 ms. Model inference only; API overhead is measured in the load test.
+Single-row `predict_proba`, as the API calls it, over 300 test rows on the training machine: p50 2.16 ms, p95 3.10 ms. Model inference only; API overhead is measured in the load test.
 
 ## Figures
 

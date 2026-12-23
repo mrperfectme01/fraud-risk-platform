@@ -1,7 +1,7 @@
 """Replay test-period transactions through the scoring API, then verify the audit chain.
 
   python scripts/simulate_traffic.py                       # in-process (no server needed)
-  python scripts/simulate_traffic.py --url http://127.0.0.1:5000
+  python scripts/simulate_traffic.py --url http://127.0.0.1:8000
 """
 from __future__ import annotations
 
@@ -55,10 +55,12 @@ def main() -> None:
             except urllib.error.HTTPError as e:
                 return json.loads(e.read())
     else:
+        from fastapi.testclient import TestClient
+
         from frp.api import create_app
-        client = create_app().test_client()
-        post = lambda body: client.post("/v1/score", json=body).get_json()  # noqa: E731
-        verify = lambda: client.get("/v1/audit/verify").get_json()          # noqa: E731
+        client = TestClient(create_app())
+        post = lambda body: client.post("/v1/score", json=body).json()  # noqa: E731
+        verify = lambda: client.get("/v1/audit/verify").json()          # noqa: E731
 
     results = []
     for i, row in enumerate(txns.to_dict("records")):
@@ -74,9 +76,9 @@ def main() -> None:
     audit = verify()
     print("audit chain:", audit)
     health = (json.loads(urllib.request.urlopen(a.url + "/health").read()) if a.url
-              else client.get("/health").get_json())
+              else client.get("/health").json())
     fraud, legit = res["isFraud"] == 1, res["isFraud"] == 0
-    out = {"model_version": health["model_version"], "mode": "http" if a.url else "in-process", "n": len(res),
+    out = {"model_version": health["model_version"], "model_sha": health.get("model_sha"), "mode": "http" if a.url else "in-process", "n": len(res),
            "fraud": int(fraud.sum()), "legit": int(legit.sum()),
            "fraud_blocked": int((fraud & (res.decision == "block")).sum()),
            "fraud_stepped_up": int((fraud & (res.decision == "step_up")).sum()),

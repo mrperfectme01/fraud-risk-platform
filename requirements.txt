@@ -3,7 +3,10 @@ pandas>=2.2
 scikit-learn>=1.5
 pyarrow>=17
 joblib>=1.4
-flask>=3.0
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx2           # FastAPI test client
+mlflow==3.19.0   # must match the MLflow server image in docker-compose.yml
 lightgbm>=4.7
 matplotlib>=3.9
 pytest>=8.0

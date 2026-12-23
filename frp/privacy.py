@@ -31,6 +31,18 @@ def _salt(salt: str | None) -> bytes:
     return s.encode()
 
 
+MIN_SALT_LENGTH = 32
+
+
+def require_salt() -> None:
+    """Fail closed: services must not run with a missing, development or short pseudonymisation key."""
+    s = config.PII_SALT
+    if not s or s == config.DEV_SALT or len(s) < MIN_SALT_LENGTH:
+        raise RuntimeError(
+            f"FRP_PII_SALT is missing, is the development key, or is shorter than {MIN_SALT_LENGTH} characters. "
+            "Set it as an environment variable; it must never be stored in code, config files or MLflow.")
+
+
 def pseudonymise(value: str, salt: str | None = None) -> str:
     """Deterministic keyed token. Keeps PaySim's C (customer) / M (merchant) prefix, which is a
     non-identifying attribute the model and rules use."""

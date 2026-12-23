@@ -1,7 +1,7 @@
 {
   "source": "PaySim (Kaggle: ealaxi/paysim1)",
   "model_version": "9d3749cfc7b9",
-  "trained_at_utc": "2026-12-23T05:50:02+00:00",
+  "trained_at_utc": "2026-12-23T09:53:33+00:00",
   "fpr_budgets": {
     "step_up": 0.01,
     "block": 0.001
@@ -273,8 +273,8 @@
       },
       "Benchmark: + post-payment balances (not deployable)": {
         "thresholds": {
-          "step_up": 2.869634331894907e-07,
-          "block": 5.165888653287718e-06
+          "step_up": 2.8696343318904927e-07,
+          "block": 5.165888653284194e-06
         },
         "val_pr_auc": 1.0,
         "roc_auc": 0.9999997784278558,
@@ -301,7 +301,7 @@
         },
         "hard_subset": {
           "frauds": 114,
-          "pr_auc": 0.9862567900281218,
+          "pr_auc": 0.9862567900281219,
           "at_step_up_budget": {
             "recall": 1.0,
             "fpr": 0.010206390041930375,
@@ -486,7 +486,7 @@
         "val_hard_pr_auc": 1.0,
         "val_hard_frauds": 5,
         "val_recall_at_block": 1.0,
-        "fit_seconds": 251.1328194141388
+        "fit_seconds": 87.1021933555603
       },
       {
         "candidate": "sqrt",
@@ -496,7 +496,7 @@
         "val_hard_pr_auc": 1.0,
         "val_hard_frauds": 5,
         "val_recall_at_block": 1.0,
-        "fit_seconds": 397.5295214653015
+        "fit_seconds": 111.76398515701294
       },
       {
         "candidate": "ratio",
@@ -506,7 +506,7 @@
         "val_hard_pr_auc": 0.1724137931034483,
         "val_hard_frauds": 5,
         "val_recall_at_block": 1.0,
-        "fit_seconds": 46.74862027168274
+        "fit_seconds": 16.189382791519165
       }
     ],
     "chosen_imbalance": {
@@ -517,11 +517,11 @@
       "val_hard_pr_auc": 1.0,
       "val_hard_frauds": 5,
       "val_recall_at_block": 1.0,
-      "fit_seconds": 251.1328194141388
+      "fit_seconds": 87.1021933555603
     },
     "scoring_latency_ms": {
-      "p50": 2.0498999510891736,
-      "p95": 2.3245500051416457,
+      "p50": 2.1640000049956143,
+      "p95": 3.0966300517320637,
       "n": 300
     },
     "split": {

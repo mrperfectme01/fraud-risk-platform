@@ -1,13 +1,11 @@
 """Real-time scoring: validate -> pseudonymise -> features -> model -> rules -> decision -> audit."""
 from __future__ import annotations
 
-import json
 import threading
 import time
 import uuid
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 
@@ -64,15 +62,14 @@ class BehaviourState:
 
 
 class FraudScorer:
-    def __init__(self, model_dir: Path | None = None, audit_db: Path | None = None):
-        model_dir = Path(model_dir or config.MODEL_DIR)
-        if not (model_dir / "fraud_model.joblib").exists():
-            raise FileNotFoundError(f"No trained model in {model_dir}. Run: python -m frp.pipeline")
-        self.model = joblib.load(model_dir / "fraud_model.joblib")
-        self.meta = json.loads((model_dir / "fraud_model_meta.json").read_text())
-        self.watchlist = set(json.loads((model_dir / "mule_watchlist.json").read_text()))
-        self.t_step = self.meta["thresholds"]["step_up"]
-        self.t_block = self.meta["thresholds"]["block"]
+    """Scores one transaction with a model bundle loaded from the MLflow registry (see registry.load_bundle)."""
+
+    def __init__(self, bundle, audit_db: Path | None = None):
+        self.bundle = bundle
+        self.model = bundle.model
+        self.watchlist = bundle.watchlist
+        self.t_step = bundle.thresholds["step_up"]
+        self.t_block = bundle.thresholds["block"]
         self.audit = AuditTrail(audit_db or config.AUDIT_DB)
         self.state = BehaviourState()
 
@@ -85,7 +82,7 @@ class FraudScorer:
         is_out = txn["type"] in OUTFLOW_TYPES
         hour_cnt, day_cum = self.state.peek(cust, txn["step"], float(txn["amount"])) if is_out else (0, 0.0)
         df = pd.DataFrame([row | {"hour_txn_count": hour_cnt, "day_cum_amount": day_cum}])
-        score = float(self.model.predict_proba(build_features(df))[:, 1][0])
+        score = float(self.model.predict_proba(build_features(df, self.bundle.features))[:, 1][0])
         decisions, reasons, _ = decide(df, np.array([score]), self.t_step, self.t_block, self.watchlist)
         decision = str(decisions[0])
         reason_ids = [r for r in str(reasons[0]).split(";") if r]
@@ -95,14 +92,15 @@ class FraudScorer:
             "transaction_id": txn_id, "customer_ref": cust, "dest_ref": dest, "type": txn["type"],
             "amount": float(txn["amount"]), "step": txn["step"], "risk_score": round(score, 6),
             "decision": decision, "controls_fired": reason_ids,
-            "model_version": self.meta["model_version"]})
+            "model_version": self.bundle.model_version, "model_run_id": self.bundle.run_id,
+            "model_sha": self.bundle.model_sha})
         return {
             "transaction_id": txn_id,
             "decision": decision,
             "risk_score": round(score, 6),
             "reasons": [{"control_id": r, "control": CONTROL_NAMES[r]} for r in reason_ids],
             "customer_ref": cust,
-            "model_version": self.meta["model_version"],
+            "model_version": self.bundle.model_version,
             "audit": {"seq": audit_entry["seq"], "hash": audit_entry["hash"]},
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         }

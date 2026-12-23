@@ -248,16 +248,29 @@ def train(df: pd.DataFrame, model_dir: Path = config.MODEL_DIR, baseline_max_row
         f"recall@0.1% {prod['at_block_budget']['recall']:.4f} | hard recall@0.1% "
         f"{prod['hard_subset']['at_block_budget']['recall']:.4f} (n={int(hard_te.sum())}) | "
         f"p95 scoring {latency['p95']:.2f} ms")
-    return {"meta": meta, "scored_test": scored, "controls": effectiveness(hits, yte, amt_te), "importance": importance,
+    return {"meta": meta, "model": model, "watchlist": watchlist, "scored_test": scored, "controls": effectiveness(hits, yte, amt_te), "importance": importance,
             "scores_te": s_te, "y_te": yte, "hard_te": hard_te,
             "curves": {"LightGBM (production)": s_te, "HistGradientBoosting": hgb.predict_proba(Ate[FEATURES])[:, 1],
                        "Logistic regression": lr.predict_proba(Ate[FEATURES].to_numpy(float))[:, 1]}}
 
 
-def run() -> None:
+def run(log_to_mlflow: bool = True) -> str | None:
+    """Train, write reports, then log and register the model in MLflow. The first registered model
+    becomes production; later ones stay candidates until promoted (Phase 4 automates that)."""
+    from . import hard_cases, registry
     from .model_eval import write_reports
+    if log_to_mlflow:
+        registry.check_server()
     df = pd.read_parquet(config.PAYSIM_MASKED)
     source = json.loads(config.PAYSIM_META.read_text())["source"] if config.PAYSIM_META.exists() else "unknown"
-    write_reports(train(df), source, df)
-    from . import hard_cases
+    result = train(df)
+    write_reports(result, source, df)
     hard_cases.run()
+    if not log_to_mlflow:
+        return None
+    version = registry.log_training_run(result, source)
+    if registry.production_version() is None:
+        registry.promote(version, "first registered model")
+    else:
+        print(f"[mlflow] version {version} registered as a candidate; production is unchanged")
+    return version

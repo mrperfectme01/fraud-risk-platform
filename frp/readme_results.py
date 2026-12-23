@@ -58,8 +58,8 @@ def render(reports: Path = config.REPORTS) -> str:
         rows.append(("Hard cases by pattern: caught at block budget",
                      "; ".join(f"{k}: {v['caught_at_block']}/{v['frauds']}" for k, v in g.items())))
     replay = _load("api_replay.json", reports)
-    if replay and replay.get("model_version") == ev["model_version"]:
-        rows.append((f"API replay of {replay['n']:,} test transactions",
+    if replay and ev["model_version"] in (replay.get("model_sha"), replay.get("model_version")):
+        rows.append((f"API replay of {replay['n']:,} test transactions ({replay['model_version']}, {replay['mode']})",
                      f"{replay['fraud_blocked']}/{replay['fraud']} fraud blocked, {replay['legit_blocked']}/"
                      f"{replay['legit']} legit blocked, audit chain {'valid' if replay['audit_valid'] else 'INVALID'}"))
     prop = _load("propensity_metrics.json", reports)

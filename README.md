@@ -3,7 +3,7 @@
 An end-to-end analytics platform for digital payments:
 
 1. **Fraud analytics:** SQL and Python profiling of mobile-payment fraud (PaySim, 6.36M transactions), with identifiers pseudonymised in line with the DPDP Act, 2023.
-2. **Real-time fraud decisions:** a LightGBM risk model, validated out-of-time, whose thresholds are tuned to fixed false-positive budgets, served by a Flask REST API that returns **allow / step_up / block**.
+2. **Real-time fraud decisions:** a LightGBM risk model, validated out-of-time, whose thresholds are tuned to fixed false-positive budgets, served by a FastAPI service that loads the production model from an **MLflow model registry** and returns **allow / step_up / block**.
 3. **Risk & compliance:** rule-based controls mapped to the RBI Master Direction on Digital Payment Security Controls, with every decision written to a **SHA-256 hash-chained, append-only audit trail**.
 4. **Customer 360:** a cross-sell propensity model on UCI Bank Marketing (45,211 customers) that ranks next-best-offer leads for relationship managers.
 5. **KPIs:** Power BI tables and DAX for fraud loss, false-decline rate and campaign conversion.
@@ -22,7 +22,7 @@ _Dashboard screenshots were taken on 2026-12-13 with the previous HistGradientBo
 
 ```
 raw CSV ──► prepare (HMAC pseudonymise, minimise) ──► parquet ──┬─► SQLite + SQL profiling ──► reports/sql
-                                                                ├─► fraud model + thresholds ──► models/ ──► Flask API ──► audit chain
+                                                                ├─► fraud model + thresholds ──► MLflow registry ──► FastAPI ──► audit chain
                                                                 ├─► propensity model ──► RM lead list
                                                                 └─► Power BI tables (powerbi/data) + measures.dax
 ```
@@ -33,7 +33,10 @@ raw CSV ──► prepare (HMAC pseudonymise, minimise) ──► parquet ──
 cd fraud-risk-platform
 py -3.12 -m venv .venv                         # Python 3.12
 .\.venv\Scripts\pip install -r requirements.txt
-$env:FRP_PII_SALT = "<long-random-secret>"      # pseudonymisation key; keep it out of the repo
+# Pseudonymisation key: at least 32 random characters, kept outside the repo. The API refuses to start without it.
+$b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+[Environment]::SetEnvironmentVariable("FRP_PII_SALT", [Convert]::ToBase64String($b), "User")   # then reopen the terminal
+docker compose up -d mlflow                     # MLflow tracking server + model registry on http://localhost:5000
 ```
 
 ### Get the data
@@ -46,11 +49,12 @@ $env:FRP_PII_SALT = "<long-random-secret>"      # pseudonymisation key; keep it 
 
 ### Run
 ```powershell
-.\.venv\Scripts\python -m frp.pipeline                     # real PaySim
+.\.venv\Scripts\python -m frp.pipeline                     # real PaySim; logs and registers the model in MLflow
 .\.venv\Scripts\python -m frp.pipeline --synthetic 500000  # no Kaggle: PaySim-schema synthetic data, ~1-2 min
 .\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python -m frp.api                          # API on http://127.0.0.1:5000
-.\.venv\Scripts\python scripts\simulate_traffic.py --url http://127.0.0.1:5000   # replay test-period traffic
+.\.venv\Scripts\python -m frp.registry status              # registered versions; which one is production
+.\.venv\Scripts\python -m frp.api                          # API on http://127.0.0.1:8000 (interactive docs at /docs)
+.\.venv\Scripts\python scripts\simulate_traffic.py --url http://127.0.0.1:8000   # replay test-period traffic
 ```
 Every report records its data source (real or synthetic) at the top.
 
@@ -65,12 +69,12 @@ Every report records its data source (real or synthetic) at the top.
 `newbalanceOrig` / `newbalanceDest` are optional. They're accepted for PaySim compatibility but not used for decisions.
 Response:
 ```json
-{"decision": "block", "risk_score": 0.921359,
+{"decision": "block", "risk_score": <0-1>,
  "reasons": [{"control_id": "C02", "control": "Full-balance drain"},
              {"control_id": "M01", "control": "ML risk score: step-up band"},
              {"control_id": "M02", "control": "ML risk score: block band"}],
- "customer_ref": "Cd39421be13508f63", "model_version": "74d0185e9a3a",
- "audit": {"seq": 1, "hash": "22f902f9..."}, "transaction_id": "...", "latency_ms": 43.3}
+ "customer_ref": "Cd39421be13508f63", "model_version": "fraud-risk-lgbm/<registry version>",
+ "audit": {"seq": <n>, "hash": "<sha-256>"}, "transaction_id": "...", "latency_ms": <ms>}
 ```
 
 | Endpoint | Purpose |
@@ -79,7 +83,7 @@ Response:
 | `GET /v1/controls` | control catalogue with RBI mapping |
 | `GET /v1/audit/verify` | recompute the whole hash chain (HTTP 409 if broken) |
 | `POST /v1/audit/anchor` | publish the head hash outside the DB |
-| `GET /health` | model version, thresholds, FPR budgets |
+| `GET /health` | served registry version and MLflow run, thresholds, FPR budgets |
 
 ## How each part works
 
@@ -89,6 +93,13 @@ Response:
 * **LightGBM** is the production model, compared against HistGradientBoosting and logistic regression. Class imbalance is handled with `scale_pos_weight`, chosen on validation (see `reports/model_eval.md`).
 * Because PaySim fraud almost always drains the full balance, results are also reported on the **hard cases** (fraud that doesn't) and for **ablations** with the drain features removed.
 * **Threshold tuning:** on the validation period, choose the score threshold that challenges at most **1%** of legitimate transactions (step-up) and blocks at most **0.1%** (block). Then report fraud recall at those thresholds on the untouched test period. Budgets are set in `frp/config.py` or with the `FRP_FPR_*` env vars.
+
+### Experiment tracking and model registry (`frp/registry.py`)
+* Every training run is logged to MLflow: parameters, headline metrics, `model_eval.md`, plots, the decision config (thresholds, features, mule watchlist) and the LightGBM model.
+* The model is registered as `fraud-risk-lgbm`. The first version becomes `production`; later versions stay candidates until promoted. MLflow *aliases* are used because the old "Production" stage is deprecated.
+* The API loads the version carrying the `production` alias at startup. Every audit record stores that registry version and its MLflow run ID, and every promotion is written to the audit trail.
+* Rollback: `python -m frp.registry promote --version <previous> --reason "..."`, then restart the API.
+* The pseudonymisation key is never logged to MLflow; a test checks this.
 
 ### Controls mapped to the RBI Master Direction (2021)
 
@@ -145,9 +156,9 @@ Fraud: LightGBM model `9d3749cfc7b9`, out-of-time test period (steps 378–743, 
 | Ablation, no drain features: recall at block budget (all / hard) | 92.91% / 99.12% |
 | **Ablation, no drain features and no origin balance: recall at block budget (all / hard)** | **50.80% / 65.79%** |
 | Decision engine: false-decline rate / step-up friction on legit | 0.087% / 1.557% |
-| Model scoring latency, single row (p50 / p95) | 2.05 ms / 2.32 ms |
+| Model scoring latency, single row (p50 / p95) | 2.16 ms / 3.10 ms |
 | Hard cases by pattern: caught at block budget | exactly at the 10,000,000 cap: 98/98; from a zero-balance account: 13/13; neither pattern: 2/3 |
-| API replay of 1,000 test transactions | 100/100 fraud blocked, 1/900 legit blocked, audit chain valid |
+| API replay of 1,000 test transactions (fraud-risk-lgbm/1, http) | 100/100 fraud blocked, 1/900 legit blocked, audit chain valid |
 | Cross-sell propensity: hold-out ROC-AUC | 0.805 (gbm; CV ROC-AUC logreg 0.764, gbm 0.797) |
 | Cross-sell: top-decile lift / conversions captured by top 20% | 4.48x / 63.3% |
 
@@ -171,7 +182,8 @@ Full details: [model_eval.md](reports/model_eval.md) (model comparison, confusio
 ## Layout
 ```
 frp/            config, privacy, data_sources, download, prepare, sql_profile, features,
-                controls, train_fraud, model_eval, readme_results, propensity, scoring, audit, api,
+                controls, train_fraud, model_eval, hard_cases, readme_results, registry, propensity,
+                scoring, audit, api,
                 powerbi_export, pipeline
 sql/            fraud_profiling.sql
 scripts/        simulate_traffic.py

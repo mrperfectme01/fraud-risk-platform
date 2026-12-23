@@ -44,6 +44,12 @@ DRAIN_RATIO = 0.95
 
 RANDOM_STATE = 42
 
+# MLflow tracking server and model registry. The service loads the version with PROD_ALIAS.
+MLFLOW_TRACKING_URI = os.environ.get("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
+MLFLOW_EXPERIMENT = os.environ.get("FRP_MLFLOW_EXPERIMENT", "fraud-risk")
+MODEL_NAME = os.environ.get("FRP_MODEL_NAME", "fraud-risk-lgbm")
+PROD_ALIAS = "production"   # MLflow aliases replace the deprecated "Production" stage
+
 # LightGBM production model. Trees stop early on validation log-loss (weighted like training).
 LGBM_PARAMS = dict(n_estimators=2000, learning_rate=0.1, num_leaves=63, min_child_samples=100,
                    subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0,

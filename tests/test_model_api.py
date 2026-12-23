@@ -35,27 +35,30 @@ def _txn(**kw):
     return t | kw
 
 
-def test_api_end_to_end(trained_model_dir, tmp_path):
-    from frp.api import create_app
-    model_dir, _ = trained_model_dir
-    client = create_app(model_dir, tmp_path / "audit.db").test_client()
+def test_api_end_to_end(registry, tmp_path):
+    from fastapi.testclient import TestClient
 
-    assert client.get("/health").get_json()["status"] == "ok"
-    ok = client.post("/v1/score", json=_txn()).get_json()
+    from frp.api import create_app
+    client = TestClient(create_app(tracking_uri=registry["uri"], audit_db=tmp_path / "audit.db"))
+
+    health = client.get("/health").json()
+    assert health["status"] == "ok"
+    assert health["model_sha"] == registry["result"]["meta"]["model_version"]
+    ok = client.post("/v1/score", json=_txn()).json()
     assert ok["decision"] == "allow" and ok["audit"]["seq"] == 1
     assert "C100000001" not in str(ok)                    # raw ID never echoed
 
     drain = client.post("/v1/score", json=_txn(type="TRANSFER", amount=181_000.0, oldbalanceOrg=181_000.0,
-                                               newbalanceOrig=0.0, nameDest="C300000003")).get_json()
+                                               newbalanceOrig=0.0, nameDest="C300000003")).json()
     assert drain["decision"] in ("step_up", "block")
 
     for i in range(11):                                   # velocity -> block
-        r = client.post("/v1/score", json=_txn(nameOrig="C999", transaction_id=f"v{i}")).get_json()
+        r = client.post("/v1/score", json=_txn(nameOrig="C999", transaction_id=f"v{i}")).json()
     assert r["decision"] == "block" and any(x["control_id"] == "C04" for x in r["reasons"])
 
     bad = client.post("/v1/score", json=_txn(type="BITCOIN", amount=-5))
     assert bad.status_code == 400
 
-    v = client.get("/v1/audit/verify").get_json()
+    v = client.get("/v1/audit/verify").json()
     assert v["valid"] and v["entries"] == 13
-    assert len(client.get("/v1/controls").get_json()) >= 8
+    assert len(client.get("/v1/controls").json()) >= 8

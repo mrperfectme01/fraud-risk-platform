@@ -1,6 +1,7 @@
 {
-  "model_version": "9d3749cfc7b9",
-  "mode": "in-process",
+  "model_version": "fraud-risk-lgbm/1",
+  "model_sha": "9d3749cfc7b9",
+  "mode": "http",
   "n": 1000,
   "fraud": 100,
   "legit": 900,
@@ -9,8 +10,8 @@
   "fraud_allowed": 0,
   "legit_blocked": 1,
   "legit_stepped_up": 9,
-  "latency_ms_p50": 73.14,
-  "latency_ms_p95": 76.15100000000001,
+  "latency_ms_p50": 105.375,
+  "latency_ms_p95": 129.11399999999998,
   "audit_valid": true,
-  "audit_entries": 2000
+  "audit_entries": 4001
 }
